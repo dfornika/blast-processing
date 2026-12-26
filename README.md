@@ -81,12 +81,22 @@ vouch for:
 - `list` and `remove GAME` do what they say.
 - A log or names file beside the game (`GAME.code-log.tsv`, `GAME.cdl`,
   `GAME.debug.edn`) is picked up by `add`. Add a game again to use a longer log.
+- `add-listing` adds games from
+  [disassembly listings](https://github.com/cyneprepou4uk/NES-Games-Disassembly),
+  with no ROM needed, and with names for the routines.
 - The collection is a folder with one text file for each game. **It has the
   games' machine code in it, so don't share it.** Git ignores the usual
   folder, `collection/`, but not one you choose with `--collection`.
 
 Searching needs BLAST+: `conda env create -f environment.yml`, then activate
 it, or say where it is with `--blast-bin`.
+
+## What we've found
+
+- [A family of three](docs/a-family-of-three.md): one music player, followed
+  through three homebrew games.
+- [A Nintendo heirloom](docs/a-nintendo-heirloom.md): what *Super Mario Bros. 2*
+  and *3* share, and how far back it goes.
 
 ## A subroutine as a protein
 
