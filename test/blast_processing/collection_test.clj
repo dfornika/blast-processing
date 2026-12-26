@@ -91,10 +91,11 @@
           bigger (routine "g|2" (concat (repeat 3 (assoc lda :mnemonic :nop)) kinds))
           asked (atom nil)
           hits (with-redefs [blast/search (fn [_ queries _ & options]
-                                            (reset! asked [queries options])
-                                            [{:query "g|1" :subject "g|1" :evalue 1e-9}
-                                             {:query "g|1" :subject "g|2" :evalue 1e-3}
-                                             {:query "g|1" :subject "g|2" :evalue 1e-5}])]
+                                            (when-not (some #{"-comp_based_stats"} options)
+                                              (reset! asked [queries options])
+                                              [{:query "g|1" :subject "g|1" :evalue 1e-9}
+                                               {:query "g|1" :subject "g|2" :evalue 1e-3}
+                                               {:query "g|1" :subject "g|2" :evalue 1e-5}]))]
                  (search/search nil [query] [query bigger] 0.01))]
       (is (str/starts-with? (first @asked) ">g|1"))
       (is (= ["-evalue" "0.01"] (second @asked)))
@@ -102,3 +103,18 @@
       (is (= "10 of 10 the same (of 10 and 13), E = 1e-05" (search/describe (first hits))))
       (is (= "                                        3 more before"
              (second (search/side-by-side (first hits) {})))))))
+
+(deftest repetitive-relatives
+  (testing "what only the less cautious search finds has to line up well"
+    (let [sta (fn [register] {:mnemonic :sta :mode :abs :operand register :bytes [0x8D (bit-and register 255) 0x40] :addr 0})
+          routine (fn [id listing] {:id id :game "g" :listing (vec listing)})
+          registers (map sta (range 0x4000 0x400A))
+          query (routine "g|1" registers)
+          longer (routine "g|2" (concat registers [(sta 0x4011) (sta 0x4015)]))
+          backwards (routine "g|3" (reverse registers))
+          hits (with-redefs [blast/search (fn [_ _ _ & options]
+                                            (when (some #{"-comp_based_stats"} options)
+                                              (for [s ["g|1" "g|2" "g|3"]] {:query "g|1" :subject s :evalue 1e-9})))]
+                 (search/search nil [query] [query longer backwards] 0.01))]
+      (is (= ["g|2"] (map (comp :id :found) hits)))
+      (is (= "10 of 10 the same (of 10 and 12)" (search/describe (first hits))) "with no E-value"))))
