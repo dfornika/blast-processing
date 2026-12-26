@@ -1,0 +1,19 @@
+---
+// The figures an article can ask for, with <!-- figure: name -->
+import Barcodes from './Barcodes.astro';
+import Genes from './Genes.astro';
+import RomMap from './RomMap.astro';
+import Synteny from './Synteny.astro';
+import Tree from './Tree.astro';
+import { trees } from '../lib/data';
+interface Props { name: string }
+const { name } = Astro.props;
+if (!['barcodes', 'genes', 'synteny', 'metroid-map', 'tiles-tree', 'players-tree', 'capcom-tree'].includes(name)) throw new Error(`No figure called ${name}`);
+---
+{name === 'barcodes' && <Barcodes />}
+{name === 'genes' && <Genes />}
+{name === 'synteny' && <Synteny />}
+{name === 'metroid-map' && <figure class="figure"><RomMap id="metroid" /><figcaption><strong><i>Metroid</i>'s eight banks of 16 KB.</strong> The first is the title and ending, the next five are areas of the planet, then graphics, then the game itself.</figcaption></figure>}
+{name === 'tiles-tree' && <figure class="figure"><Tree tree={trees.tiles} /><figcaption><strong>Who has the tile-drawing routine.</strong> The longer the path between two games, the more their versions differ. The tree is worked out from that alone, not from dates.</figcaption></figure>}
+{name === 'players-tree' && <figure class="figure"><Tree tree={trees.players} /><figcaption><strong>The music player's family tree.</strong> The longer the path between two games, the more their versions differ. The 1984 games are left out, as they only have a scrap of it.</figcaption></figure>}
+{name === 'capcom-tree' && <figure class="figure"><Tree tree={trees.capcom} /><figcaption><strong>Capcom's games, by how much code they share.</strong> Games that share more are joined further to the right. The long lines at the end are what's special to each game.</figcaption></figure>}

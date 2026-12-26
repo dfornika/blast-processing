@@ -1,0 +1,20 @@
+---
+// Every bank of a cartridge, as a strip, with 64 bytes in each cell.
+import { maps } from '../lib/data';
+interface Props { id: string }
+const banks = maps[Astro.props.id];
+const kinds: [string, string, string][] = [['s', 'Sound', 'var(--orange)'], ['p', 'Picture', 'var(--blue)'], ['j', 'Controllers', 'var(--aqua)'], ['c', 'Other code', 'var(--grey-1)']];
+const h = 12, step = 16;
+const paths = kinds.map(([k, name, colour]) => {
+  let d = '';
+  banks.forEach((bank, y) => { for (const m of bank.matchAll(new RegExp(`${k}+`, 'g'))) d += `M${m.index} ${y * step}h${m[0].length}v${h}h-${m[0].length}z`; });
+  return { name, colour, d };
+});
+const height = banks.length * step - (step - h);
+---
+<ul class="legend">{paths.map((p) => <li><i style={`--c:${p.colour}`} />{p.name}</li>)}<li><i style="--c:var(--faint);box-shadow:inset 0 0 0 1px var(--line)" />Data, or not found</li></ul>
+<svg viewBox={`0 0 256 ${height}`} preserveAspectRatio="none" style={`width:100%;height:${height}px`} role="img" aria-label={`A map of ${banks.length} banks of 16 KB, showing what the code in each part does`}>
+  {banks.map((_, y) => <rect x="0" y={y * step} width="256" height={h} data-tip={`Bank ${y} of ${banks.length - 1}`} />)}
+  {paths.map((p) => <path d={p.d} fill={p.colour} />)}
+</svg>
+<style>rect { fill: var(--faint); } svg { shape-rendering: crispEdges; } path { pointer-events: none; }</style>

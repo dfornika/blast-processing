@@ -1,0 +1,1882 @@
+[
+ {
+  "id": "1943-the-battle-of-midway",
+  "title": "1943",
+  "dev": "Capcom",
+  "pub": "Capcom",
+  "year": "1988",
+  "art": "1943 (Japan) (FamicomBox)"
+ },
+ {
+  "id": "3-d-battles-of-world-runner-the",
+  "title": "3-D WorldRunner",
+  "dev": "Square",
+  "pub": "Acclaim",
+  "year": "1987",
+  "art": "3-D WorldRunner (USA)"
+ },
+ {
+  "id": "720",
+  "title": "720 Degrees",
+  "dev": null,
+  "pub": "Mindscape",
+  "year": "1989",
+  "art": "720 Degrees (USA)"
+ },
+ {
+  "id": "abadox-the-deadly-inner-war",
+  "title": "Abadox",
+  "dev": "ITL",
+  "pub": "Milton Bradley Co.",
+  "year": "1989",
+  "art": "Abadox (Japan)"
+ },
+ {
+  "id": "addams-family-the-pugsley-s-scavenger-hunt",
+  "title": "The Addams Family: Pugsley's Scavenger Hunt",
+  "dev": "Ocean Software",
+  "pub": "Ocean",
+  "year": "1993",
+  "art": "Addams Family, The - Pugsley's Scavenger Hunt (USA)"
+ },
+ {
+  "id": "advanced-dungeons-dragons-dragon-strike",
+  "title": "Advanced Dungeons & Dragons: DragonStrike",
+  "dev": "Westwood Studios",
+  "pub": "FCI",
+  "year": "1992",
+  "art": "Advanced Dungeons _ Dragons - DragonStrike (USA)"
+ },
+ {
+  "id": "advanced-dungeons-dragons-pool-of-radiance",
+  "title": "Advanced Dungeons & Dragons: Pool of Radiance",
+  "dev": "Strategic Simulations",
+  "pub": "FCI",
+  "year": "1992",
+  "art": "Advanced Dungeons _ Dragons - Pool of Radiance (USA)"
+ },
+ {
+  "id": "adventure-island",
+  "title": "Adventure Island",
+  "dev": "Hudson Soft",
+  "pub": "Hudson",
+  "year": "1988",
+  "art": "Adventure Island (USA)"
+ },
+ {
+  "id": "adventures-of-lolo-2",
+  "title": "Adventures of Lolo II",
+  "dev": "HAL Laboratory",
+  "pub": "HAL Laboratory",
+  "year": "1990",
+  "art": "Adventures of Lolo II (Japan)"
+ },
+ {
+  "id": "adventures-of-lolo-3",
+  "title": "Adventures of Lolo 3",
+  "dev": "HAL Laboratory",
+  "pub": "HAL Laboratory",
+  "year": "1991",
+  "art": "Adventures of Lolo 3 (USA)"
+ },
+ {
+  "id": "adventures-of-lolo",
+  "title": "Adventures of Lolo",
+  "dev": "HAL Laboratory",
+  "pub": "HAL Laboratory",
+  "year": "1989",
+  "art": "Adventures of Lolo (USA)"
+ },
+ {
+  "id": "airwolf",
+  "title": "Airwolf",
+  "dev": "Beam Software",
+  "pub": "Acclaim",
+  "year": "1989",
+  "art": "Airwolf (USA) (Acclaim)"
+ },
+ {
+  "id": "alfred-chicken",
+  "title": "Alfred Chicken",
+  "dev": "Twilight",
+  "pub": "Mindscape",
+  "year": "1994",
+  "art": "Alfred Chicken (USA)"
+ },
+ {
+  "id": "alien-3",
+  "title": "Alien 3",
+  "dev": "Probe Software",
+  "pub": "LJN",
+  "year": "1993",
+  "art": "Alien 3 (USA)"
+ },
+ {
+  "id": "amagon",
+  "title": "Amagon",
+  "dev": "Aicom",
+  "pub": "Sammy",
+  "year": "1989",
+  "art": "Amagon (USA)"
+ },
+ {
+  "id": "american-gladiators",
+  "title": "American Gladiators",
+  "dev": null,
+  "pub": "GameTek",
+  "year": "1991",
+  "art": "American Gladiators (USA)"
+ },
+ {
+  "id": "arch-rivals-a-basketbrawl",
+  "title": "Arch Rivals: A Basketbrawl!",
+  "dev": "Midway",
+  "pub": "Acclaim",
+  "year": "1990",
+  "art": "Arch Rivals - A Basketbrawl! (USA)"
+ },
+ {
+  "id": "arkanoid",
+  "title": "Arkanoid",
+  "dev": "Taito",
+  "pub": "Taito",
+  "year": "1987",
+  "art": "Arkanoid (USA)"
+ },
+ {
+  "id": "astyanax",
+  "title": "Astyanax",
+  "dev": "Jaleco",
+  "pub": "Jaleco",
+  "year": "1990",
+  "art": "Astyanax (USA)"
+ },
+ {
+  "id": "attack-of-the-killer-tomatoes",
+  "title": "Attack of the Killer Tomatoes",
+  "dev": "Imagineer",
+  "pub": "THQ",
+  "year": "1992",
+  "art": "Attack of the Killer Tomatoes (USA)"
+ },
+ {
+  "id": "bad-dudes",
+  "title": "Bad Dudes",
+  "dev": "Data East",
+  "pub": "Ocean",
+  "year": "1990",
+  "art": "Bad Dudes (USA)"
+ },
+ {
+  "id": "bad-street-brawler",
+  "title": "Bad Street Brawler",
+  "dev": "Beam Software",
+  "pub": "Mattel",
+  "year": "1989",
+  "art": "Bad Street Brawler (USA)"
+ },
+ {
+  "id": "bandit-kings-of-ancient-china",
+  "title": "Bandit Kings of Ancient China",
+  "dev": "Koei",
+  "pub": "Koei",
+  "year": "1990",
+  "art": "Bandit Kings of Ancient China (USA)"
+ },
+ {
+  "id": "base-wars",
+  "title": "Cyber Stadium Series: Base Wars",
+  "dev": "Konami",
+  "pub": "Ultra Games",
+  "year": "1991",
+  "art": "Cyber Stadium Series - Base Wars (USA)"
+ },
+ {
+  "id": "baseball-simulator-1-000",
+  "title": "Baseball Simulator 1.000",
+  "dev": "Culture Brain",
+  "pub": "Culture Brain",
+  "year": "1990",
+  "art": "Baseball Simulator 1.000 (USA)"
+ },
+ {
+  "id": "baseball-stars-ii",
+  "title": "Baseball Stars II",
+  "dev": "Pixel",
+  "pub": "Romstar Incorporated",
+  "year": "1992",
+  "art": "Baseball Stars II (USA)"
+ },
+ {
+  "id": "baseball-stars",
+  "title": "Baseball Stars",
+  "dev": "SNK",
+  "pub": "SNK",
+  "year": "1989",
+  "art": "Baseball Stars (USA)"
+ },
+ {
+  "id": "bases-loaded-3",
+  "title": "Bases Loaded 3",
+  "dev": "Tose",
+  "pub": "Jaleco",
+  "year": "1991",
+  "art": "Bases Loaded 3 (USA)"
+ },
+ {
+  "id": "bases-loaded-4",
+  "title": "Bases Loaded 4",
+  "dev": "Jaleco",
+  "pub": "Jaleco",
+  "year": "1993",
+  "art": "Bases Loaded 4 (USA)"
+ },
+ {
+  "id": "bases-loaded-ii",
+  "title": "Bases Loaded II: Second Season",
+  "dev": "Jaleco",
+  "pub": "Jaleco",
+  "year": "1990",
+  "art": "Bases Loaded II - Second Season (USA)"
+ },
+ {
+  "id": "batman-return-of-the-joker",
+  "title": "Batman: Return of the Joker",
+  "dev": "Sunsoft",
+  "pub": "Sunsoft",
+  "year": "1991",
+  "art": "Batman - Return of the Joker (USA)"
+ },
+ {
+  "id": "batman",
+  "title": "Batman",
+  "dev": "Sunsoft",
+  "pub": "Sunsoft",
+  "year": "1989",
+  "art": "Batman (Japan)"
+ },
+ {
+  "id": "battle-city",
+  "title": "BattleCity",
+  "dev": "Namco",
+  "pub": "Namco",
+  "year": "1985",
+  "art": "BattleCity (World) (Namcot Collection, Namco Museum Archives Vol 2)"
+ },
+ {
+  "id": "battle-of-olympus-the",
+  "title": "The Battle of Olympus",
+  "dev": "Infinity Ward",
+  "pub": "Brøderbund Software",
+  "year": "1989",
+  "art": "Battle of Olympus, The (USA)"
+ },
+ {
+  "id": "battle-tank",
+  "title": "Garry Kitchen's Battletank",
+  "dev": "Absolute Entertainment",
+  "pub": "Absolute Entertainment",
+  "year": "1990",
+  "art": "Garry Kitchen's Battletank (USA)"
+ },
+ {
+  "id": "battletoads-double-dragon-the-ultimate-team",
+  "title": "Battletoads-Double Dragon",
+  "dev": "Rare",
+  "pub": "Nintendo",
+  "year": "1993",
+  "art": "Battletoads-Double Dragon (USA)"
+ },
+ {
+  "id": "best-of-the-best-championship-karate",
+  "title": "Best of the Best: Championship Karate",
+  "dev": "Loriciels",
+  "pub": "Loriciels",
+  "year": "1992",
+  "art": "Best of the Best - Championship Karate (USA)"
+ },
+ {
+  "id": "bill-elliott-s-nascar-challenge",
+  "title": "Bill Elliott's NASCAR Challenge",
+  "dev": "Distinctive Software",
+  "pub": "Konami",
+  "year": "1991",
+  "art": "Bill Elliott's NASCAR Challenge (USA)"
+ },
+ {
+  "id": "bill-ted-s-excellent-video-game-adventure",
+  "title": "Bill & Ted's Excellent Video Game Adventure",
+  "dev": "LJN",
+  "pub": "LJN",
+  "year": "1991",
+  "art": "Bill _ Ted's Excellent Video Game Adventure (USA)"
+ },
+ {
+  "id": "bionic-commando",
+  "title": "Bionic Commando",
+  "dev": "Capcom",
+  "pub": "Capcom",
+  "year": "1988",
+  "art": "Bionic Commando (USA)"
+ },
+ {
+  "id": "blades-of-steel",
+  "title": "Blades of Steel",
+  "dev": "Konami",
+  "pub": "Konami",
+  "year": "1988",
+  "art": "Blades of Steel (USA)"
+ },
+ {
+  "id": "blue-marlin-the",
+  "title": "The Blue Marlin",
+  "dev": "Hot-B",
+  "pub": "Hot-B",
+  "year": "1992",
+  "art": "Blue Marlin, The (USA)"
+ },
+ {
+  "id": "blues-brothers-the",
+  "title": "The Blues Brothers",
+  "dev": "Titus",
+  "pub": "Titus",
+  "year": "1992",
+  "art": "Blues Brothers, The (USA)"
+ },
+ {
+  "id": "bomberman-ii",
+  "title": "Bomberman II",
+  "dev": "Hudson Soft",
+  "pub": "Hudson",
+  "year": "1993",
+  "art": "Bomberman II (USA)"
+ },
+ {
+  "id": "bonk-s-adventure",
+  "title": "Bonk's Adventure",
+  "dev": "Red Company",
+  "pub": "Hudson",
+  "year": "1994",
+  "art": "Bonk's Adventure (USA)"
+ },
+ {
+  "id": "boy-and-his-blob-a-trouble-on-blobolonia",
+  "title": "David Crane's A Boy and His Blob: Trouble on Blobolonia",
+  "dev": "Imagineer",
+  "pub": "Nintendo",
+  "year": "1990",
+  "art": "David Crane's A Boy and His Blob - Trouble on Blobolonia (USA)"
+ },
+ {
+  "id": "bubble-bobble",
+  "title": "Bubble Bobble",
+  "dev": "Taito",
+  "pub": "Taito",
+  "year": "1988",
+  "art": "Bubble Bobble (USA)"
+ },
+ {
+  "id": "bugs-bunny-birthday-blowout-the",
+  "title": "The Bugs Bunny Birthday Blowout",
+  "dev": "Kemco",
+  "pub": "Kemco",
+  "year": "1990",
+  "art": "Bugs Bunny Birthday Blowout, The (USA)"
+ },
+ {
+  "id": "bugs-bunny-crazy-castle",
+  "title": "The Bugs Bunny Crazy Castle",
+  "dev": "Kemco",
+  "pub": "Kemco",
+  "year": "1989",
+  "art": "Bugs Bunny Crazy Castle, The (USA)"
+ },
+ {
+  "id": "burai-fighter",
+  "title": "Burai Fighter",
+  "dev": "Disco",
+  "pub": "Nintendo",
+  "year": "1990",
+  "art": "Burai Fighter (USA)"
+ },
+ {
+  "id": "cabal",
+  "title": "Cabal",
+  "dev": "Rare",
+  "pub": "Milton Bradley Co.",
+  "year": "1990",
+  "art": "Cabal (USA)"
+ },
+ {
+  "id": "california-games",
+  "title": "California Games",
+  "dev": "Rare",
+  "pub": "Milton Bradley Co.",
+  "year": "1989",
+  "art": "California Games (USA)"
+ },
+ {
+  "id": "captain-america-and-the-avengers",
+  "title": "Captain America and the Avengers",
+  "dev": "Data East",
+  "pub": "Data East",
+  "year": "1991",
+  "art": "Captain America and the Avengers (USA)"
+ },
+ {
+  "id": "castlevania-3",
+  "title": "Castlevania III: Dracula's Curse",
+  "dev": "Konami",
+  "pub": "Konami",
+  "year": "1990",
+  "art": "Castlevania III - Dracula's Curse (USA)"
+ },
+ {
+  "id": "championship-pool",
+  "title": "Championship Pool",
+  "dev": "Bitmasters",
+  "pub": "Mindscape",
+  "year": "1993",
+  "art": "Championship Pool (USA)"
+ },
+ {
+  "id": "chip-n-dale-rescue-rangers",
+  "title": "Chip 'n Dale: Rescue Rangers",
+  "dev": "Capcom",
+  "pub": "Capcom",
+  "year": "1990",
+  "art": "Chip 'n Dale Rescue Rangers (USA)"
+ },
+ {
+  "id": "clash-at-demonhead",
+  "title": "Clash at Demonhead",
+  "dev": "Vic Tokai",
+  "pub": "Vic Tokai",
+  "year": "1990",
+  "art": "Clash at Demonhead (USA)"
+ },
+ {
+  "id": "cobra-triangle",
+  "title": "Cobra Triangle",
+  "dev": "Rare",
+  "pub": "Nintendo",
+  "year": "1989",
+  "art": "Cobra Triangle (USA)"
+ },
+ {
+  "id": "code-name-viper",
+  "title": "Code Name: Viper",
+  "dev": "Capcom",
+  "pub": "Capcom",
+  "year": "1990",
+  "art": "Code Name- Viper (USA)"
+ },
+ {
+  "id": "conquest-of-the-crystal-palace",
+  "title": "Conquest of the Crystal Palace",
+  "dev": "Quest",
+  "pub": "Asmik",
+  "year": "1990",
+  "art": "Conquest of the Crystal Palace (USA)"
+ },
+ {
+  "id": "contra-force",
+  "title": "Contra Force",
+  "dev": "Konami",
+  "pub": "Konami",
+  "year": "1992",
+  "art": "Contra Force (USA)"
+ },
+ {
+  "id": "crash-n-the-boys-street-challenge",
+  "title": "Crash 'n' the Boys: Street Challenge",
+  "dev": "Technos",
+  "pub": "Technos Japan Corp.",
+  "year": "1992",
+  "art": "Crash 'n' the Boys - Street Challenge (USA)"
+ },
+ {
+  "id": "danny-sullivan-s-indy-heat",
+  "title": "Danny Sullivan's Indy Heat",
+  "dev": "Leland Corp",
+  "pub": "Tradewest",
+  "year": "1992",
+  "art": "Danny Sullivan's Indy Heat (USA)"
+ },
+ {
+  "id": "darkman",
+  "title": "Darkman",
+  "dev": "Ocean Software",
+  "pub": "Ocean",
+  "year": "1991",
+  "art": "Darkman (USA)"
+ },
+ {
+  "id": "darkwing-duck",
+  "title": "Darkwing Duck",
+  "dev": "Capcom",
+  "pub": "Capcom",
+  "year": "1992",
+  "art": "Darkwing Duck (USA)"
+ },
+ {
+  "id": "day-dreamin-davey",
+  "title": "Day Dreamin' Davey",
+  "dev": "Sculptured Software",
+  "pub": "HAL Laboratory",
+  "year": "1992",
+  "art": "Day Dreamin' Davey (USA)"
+ },
+ {
+  "id": "days-of-thunder",
+  "title": "Days of Thunder",
+  "dev": "Beam Software",
+  "pub": "Mindscape",
+  "year": "1990",
+  "art": "Days of Thunder (USA)"
+ },
+ {
+  "id": "defender-ii",
+  "title": "Defender II",
+  "dev": "HAL Laboratory",
+  "pub": "HAL Laboratory",
+  "year": "1988",
+  "art": "Defender II (USA)"
+ },
+ {
+  "id": "defenders-of-dynatron-city",
+  "title": "Defenders of Dynatron City",
+  "dev": "LucasArts",
+  "pub": "JVC",
+  "year": "1992",
+  "art": "Defenders of Dynatron City (USA)"
+ },
+ {
+  "id": "desert-commander",
+  "title": "Desert Commander",
+  "dev": "Kemco",
+  "pub": "Kemco",
+  "year": "1989",
+  "art": "Desert Commander (USA)"
+ },
+ {
+  "id": "destiny-of-an-emperor",
+  "title": "Destiny of an Emperor",
+  "dev": "Capcom",
+  "pub": "Capcom",
+  "year": "1990",
+  "art": "Destiny of an Emperor (USA)"
+ },
+ {
+  "id": "dick-tracy",
+  "title": "Dick Tracy",
+  "dev": "Realtime Associates",
+  "pub": "Bandai",
+  "year": "1991",
+  "art": "Dick Tracy (USA)"
+ },
+ {
+  "id": "digger-the-legend-of-the-lost-city",
+  "title": "Digger T. Rock: The Legend of the Lost City",
+  "dev": "Rare",
+  "pub": "Milton Bradley Co.",
+  "year": "1990",
+  "art": "Digger T. Rock - The Legend of the Lost City (USA)"
+ },
+ {
+  "id": "dirty-harry-the-war-against-drugs",
+  "title": "Dirty Harry",
+  "dev": "Mindscape",
+  "pub": "Mindscape",
+  "year": "1990",
+  "art": "Dirty Harry (USA)"
+ },
+ {
+  "id": "donkey-kong-3",
+  "title": "Donkey Kong 3",
+  "dev": "Nintendo",
+  "pub": "Nintendo",
+  "year": "1986",
+  "art": "Donkey Kong 3 (World)"
+ },
+ {
+  "id": "donkey-kong-jr-math",
+  "title": "Donkey Kong Jr. Math",
+  "dev": "Nintendo",
+  "pub": "Nintendo",
+  "year": "1985",
+  "art": "Donkey Kong Jr. Math (USA, Europe)"
+ },
+ {
+  "id": "double-dragon-ii",
+  "title": "Double Dragon II: The Revenge",
+  "dev": "Technos Japan Corp.",
+  "pub": "Acclaim",
+  "year": "1990",
+  "art": "Double Dragon II - The Revenge (USA)"
+ },
+ {
+  "id": "double-dragon-iii-the-sacred-stones",
+  "title": "Double Dragon III: The Sacred Stones",
+  "dev": "Technos Japan Corp.",
+  "pub": "Acclaim",
+  "year": "1991",
+  "art": "Double Dragon III - The Sacred Stones (USA)"
+ },
+ {
+  "id": "double-dragon",
+  "title": "Double Dragon",
+  "dev": "Technos Japan Corp.",
+  "pub": "Tradewest",
+  "year": "1988",
+  "art": "Double Dragon (USA)"
+ },
+ {
+  "id": "dr-mario",
+  "title": "Dr. Mario",
+  "dev": "Nintendo",
+  "pub": "Nintendo",
+  "year": "1990",
+  "art": "Dr. Mario (USA) (Beta)"
+ },
+ {
+  "id": "dragon-fighter",
+  "title": "Dragon Fighter",
+  "dev": "Natsume",
+  "pub": "SOFEL Co., Ltd.",
+  "year": "1992",
+  "art": "Dragon Fighter (USA)"
+ },
+ {
+  "id": "dragon-power",
+  "title": "Dragon Power",
+  "dev": "Tose",
+  "pub": "Bandai",
+  "year": "1988",
+  "art": "Dragon Power (USA)"
+ },
+ {
+  "id": "dragon-spirit-the-new-legend",
+  "title": "Dragon Spirit: The New Legend",
+  "dev": "Now Production",
+  "pub": "Bandai",
+  "year": "1990",
+  "art": "Dragon Spirit - The New Legend (USA)"
+ },
+ {
+  "id": "duck-tales",
+  "title": "DuckTales",
+  "dev": "Capcom",
+  "pub": "Capcom",
+  "year": "1989",
+  "art": "DuckTales (USA)"
+ },
+ {
+  "id": "dungeon-magic-sword-of-the-elements",
+  "title": "Dungeon Magic: Sword of the Elements",
+  "dev": "Natsume",
+  "pub": "Taito",
+  "year": "1990",
+  "art": "Dungeon Magic - Sword of the Elements (USA)"
+ },
+ {
+  "id": "dusty-diamond-s-all-star-softball",
+  "title": "Dusty Diamond's All-Star Softball",
+  "dev": "Tonkin House",
+  "pub": "Brøderbund Software",
+  "year": "1990",
+  "art": "Dusty Diamond's All-Star Softball (USA)"
+ },
+ {
+  "id": "dynowarz-the-destruction-of-spondylus",
+  "title": "Dynowarz: The Destruction of Spondylus",
+  "dev": "Advance Communication Company",
+  "pub": "Bandai",
+  "year": "1990",
+  "art": "Dynowarz - The Destruction of Spondylus (USA)"
+ },
+ {
+  "id": "elevator-action",
+  "title": "Elevator Action",
+  "dev": "Micronics",
+  "pub": "Taito",
+  "year": "1987",
+  "art": "Elevator Action (USA)"
+ },
+ {
+  "id": "excitebike",
+  "title": "Excitebike",
+  "dev": "Nintendo",
+  "pub": "Nintendo",
+  "year": "1985",
+  "art": "Excitebike (World) (Switch Online)"
+ },
+ {
+  "id": "f-15-strike-eagle",
+  "title": "F-15 Strike Eagle",
+  "dev": "MicroProse",
+  "pub": "MicroProse",
+  "year": "1992",
+  "art": "F-15 Strike Eagle (USA)"
+ },
+ {
+  "id": "faria-a-world-of-mystery-danger",
+  "title": "Faria: A World of Mystery & Danger!",
+  "dev": "Game Arts",
+  "pub": "NEXOFT Corporation",
+  "year": "1991",
+  "art": "Faria - A World of Mystery _ Danger! (USA)"
+ },
+ {
+  "id": "felix-the-cat",
+  "title": "Felix the Cat",
+  "dev": "Shimada Kikaku",
+  "pub": "Hudson",
+  "year": "1992",
+  "art": "Felix the Cat (USA)"
+ },
+ {
+  "id": "ferrari-grand-prix-challenge",
+  "title": "Ferrari Grand Prix Challenge",
+  "dev": "System 3 Software",
+  "pub": "Acclaim",
+  "year": "1992",
+  "art": "Ferrari Grand Prix Challenge (USA)"
+ },
+ {
+  "id": "fire-n-ice",
+  "title": "Fire 'n Ice",
+  "dev": "Tecmo",
+  "pub": "Tecmo",
+  "year": "1993",
+  "art": "Fire 'n Ice (USA)"
+ },
+ {
+  "id": "fist-of-the-north-star",
+  "title": "Fist of the North Star",
+  "dev": "Shouei System",
+  "pub": "Taxan USA Corp.",
+  "year": "1989",
+  "art": "Fist of the North Star (USA)"
+ },
+ {
+  "id": "flintstones-the-the-rescue-of-dino-hoppy",
+  "title": "The Flintstones: The Rescue of Dino & Hoppy",
+  "dev": "SOL",
+  "pub": "Taito",
+  "year": "1991",
+  "art": "Flintstones, The - The Rescue of Dino _ Hoppy (USA)"
+ },
+ {
+  "id": "flying-warriors",
+  "title": "Flying Warriors",
+  "dev": "Culture Brain",
+  "pub": "Culture Brain",
+  "year": "1991",
+  "art": "Flying Warriors (USA)"
+ },
+ {
+  "id": "formula-one-built-to-win",
+  "title": "Formula One: Built to Win",
+  "dev": "Winky Soft",
+  "pub": "SETA Corporation",
+  "year": "1990",
+  "art": "Formula One - Built to Win (USA)"
+ },
+ {
+  "id": "frankenstein-the-monster-returns",
+  "title": "Frankenstein: The Monster Returns",
+  "dev": "Tose",
+  "pub": "Bandai",
+  "year": "1991",
+  "art": "Frankenstein - The Monster Returns (USA)"
+ },
+ {
+  "id": "freedom-force",
+  "title": "Freedom Force",
+  "dev": "Sunsoft",
+  "pub": "Sunsoft",
+  "year": "1988",
+  "art": "Freedom Force (USA)"
+ },
+ {
+  "id": "friday-the-13th",
+  "title": "Friday the 13th",
+  "dev": "Pack In Video",
+  "pub": "LJN",
+  "year": "1989",
+  "art": "Friday the 13th (USA)"
+ },
+ {
+  "id": "g-i-joe-the-atlantis-factor",
+  "title": "G.I. Joe: The Atlantis Factor",
+  "dev": "Kindle Imagine Develop",
+  "pub": "Capcom",
+  "year": "1992",
+  "art": "G.I. Joe - The Atlantis Factor (USA)"
+ },
+ {
+  "id": "g-i-joe",
+  "title": "G.I. Joe: A Real American Hero",
+  "dev": "Kindle Imagine Develop",
+  "pub": "Taxan USA Corp.",
+  "year": "1991",
+  "art": "G.I. Joe - A Real American Hero (USA)"
+ },
+ {
+  "id": "galaga-demons-of-death",
+  "title": "Galaga",
+  "dev": "Namco",
+  "pub": "Bandai",
+  "year": "1988",
+  "art": "Galaga (World) (Namcot Collection, Namco Museum Archives Vol 2)"
+ },
+ {
+  "id": "galaxy-5000",
+  "title": "Galaxy 5000: Racing in the 51st Century",
+  "dev": null,
+  "pub": "Activision",
+  "year": "1991",
+  "art": "Galaxy 5000 - Racing in the 51st Century (USA)"
+ },
+ {
+  "id": "gargoyle-s-quest-ii-the-demon-darkness",
+  "title": "Gargoyle's Quest II",
+  "dev": "Capcom",
+  "pub": "Capcom",
+  "year": "1992",
+  "art": "Gargoyle's Quest II (USA)"
+ },
+ {
+  "id": "gauntlet-ii",
+  "title": "Gauntlet II",
+  "dev": "Eastridge Technology",
+  "pub": "Mindscape",
+  "year": "1990",
+  "art": "Gauntlet II (USA)"
+ },
+ {
+  "id": "gauntlet",
+  "title": "Gauntlet",
+  "dev": "Tengen",
+  "pub": "Tengen",
+  "year": "1988",
+  "art": "Gauntlet (USA)"
+ },
+ {
+  "id": "gemfire",
+  "title": "Gemfire",
+  "dev": "Koei",
+  "pub": "Koei",
+  "year": "1992",
+  "art": "Gemfire (USA)"
+ },
+ {
+  "id": "genghis-khan",
+  "title": "Genghis Khan",
+  "dev": "Koei",
+  "pub": "Infogrames",
+  "year": "1990",
+  "art": "Genghis Khan (USA)"
+ },
+ {
+  "id": "george-foreman-s-ko-boxing",
+  "title": "George Foreman's KO Boxing",
+  "dev": "Beam Software",
+  "pub": "Acclaim",
+  "year": "1992",
+  "art": "George Foreman's KO Boxing (USA)"
+ },
+ {
+  "id": "ghostbusters-ii",
+  "title": "Ghostbusters II",
+  "dev": "Imagineering",
+  "pub": "Activision",
+  "year": "1990",
+  "art": "Ghostbusters II (USA)"
+ },
+ {
+  "id": "ghostbusters",
+  "title": "Ghostbusters",
+  "dev": "Bits Laboratory",
+  "pub": "Activision",
+  "year": "1988",
+  "art": "Ghostbusters (USA)"
+ },
+ {
+  "id": "ghosts-n-goblins",
+  "title": "Ghosts'n Goblins",
+  "dev": "Capcom",
+  "pub": "Capcom",
+  "year": "1986",
+  "art": "Ghosts'n Goblins (USA)"
+ },
+ {
+  "id": "ghoul-school",
+  "title": "Ghoul School",
+  "dev": "Imagineer",
+  "pub": "Electro Brain Corp.",
+  "year": "1992",
+  "art": "Ghoul School (USA)"
+ },
+ {
+  "id": "goal",
+  "title": "Goal!",
+  "dev": "Jaleco",
+  "pub": "Jaleco",
+  "year": "1989",
+  "art": "Goal! (USA)"
+ },
+ {
+  "id": "gold-medal-challenge-92",
+  "title": "Capcom's Gold Medal Challenge '92",
+  "dev": "Capcom",
+  "pub": "Capcom",
+  "year": "1992",
+  "art": "Capcom's Gold Medal Challenge '92 (USA)"
+ },
+ {
+  "id": "golf-grand-slam",
+  "title": "Golf Grand Slam",
+  "dev": "Tose",
+  "pub": "Atlus",
+  "year": "1991",
+  "art": "Golf Grand Slam (USA)"
+ },
+ {
+  "id": "golgo-13-top-secret-episode",
+  "title": "Golgo 13: Top Secret Episode",
+  "dev": "Vic Tokai",
+  "pub": "Vic Tokai",
+  "year": "1988",
+  "art": "Golgo 13 - Top Secret Episode (USA)"
+ },
+ {
+  "id": "goonies-ii-the",
+  "title": "The Goonies II",
+  "dev": "Konami",
+  "pub": "Konami",
+  "year": "1987",
+  "art": "Goonies II, The (USA)"
+ },
+ {
+  "id": "gotcha-the-sport",
+  "title": "Gotcha!: The Sport!",
+  "dev": "LJN",
+  "pub": "LJN",
+  "year": "1987",
+  "art": "Gotcha! - The Sport! (USA)"
+ },
+ {
+  "id": "gradius",
+  "title": "Gradius",
+  "dev": "Konami",
+  "pub": "Konami",
+  "year": "1986",
+  "art": "Gradius (USA)"
+ },
+ {
+  "id": "gremlins-2-the-new-batch",
+  "title": "Gremlins 2: The New Batch",
+  "dev": "Sunsoft",
+  "pub": "Sunsoft",
+  "year": "1990",
+  "art": "Gremlins 2 - The New Batch (USA)"
+ },
+ {
+  "id": "guardian-legend-the",
+  "title": "The Guardian Legend",
+  "dev": "Compile",
+  "pub": "Nintendo",
+  "year": "1989",
+  "art": "Guardian Legend, The (USA)"
+ },
+ {
+  "id": "guerrilla-war",
+  "title": "Guerrilla War",
+  "dev": "SNK",
+  "pub": "SNK",
+  "year": "1989",
+  "art": "Guerrilla War (USA)"
+ },
+ {
+  "id": "gun-nac",
+  "title": "Gun Nac",
+  "dev": "Compile",
+  "pub": "ASCII Corporation",
+  "year": "1991",
+  "art": "Gun Nac (USA)"
+ },
+ {
+  "id": "gun-smoke",
+  "title": "Gun.Smoke",
+  "dev": "Capcom",
+  "pub": "Capcom",
+  "year": "1988",
+  "art": "Gun.Smoke (USA)"
+ },
+ {
+  "id": "gyruss",
+  "title": "Gyruss",
+  "dev": "Konami",
+  "pub": "Ultra Games",
+  "year": "1989",
+  "art": "Gyruss (USA)"
+ },
+ {
+  "id": "harlem-globetrotters",
+  "title": "Harlem Globetrotters",
+  "dev": "Softie",
+  "pub": "GameTek",
+  "year": "1991",
+  "art": "Harlem Globetrotters (USA)"
+ },
+ {
+  "id": "hatris",
+  "title": "Hatris",
+  "dev": "Bullet Proof Software",
+  "pub": "Bullet Proof Software",
+  "year": "1992",
+  "art": "Hatris (USA)"
+ },
+ {
+  "id": "heavy-barrel",
+  "title": "Heavy Barrel",
+  "dev": "Data East",
+  "pub": "Data East",
+  "year": "1990",
+  "art": "Heavy Barrel (USA)"
+ },
+ {
+  "id": "heavy-shreddin",
+  "title": "Heavy Shreddin'",
+  "dev": "Parker Brothers",
+  "pub": "Parker Brothers",
+  "year": "1990",
+  "art": "Heavy Shreddin' (USA)"
+ },
+ {
+  "id": "home-alone-2-lost-in-new-york",
+  "title": "Home Alone 2: Lost in New York",
+  "dev": "Imagineer",
+  "pub": "THQ",
+  "year": "1992",
+  "art": "Home Alone 2 - Lost in New York (USA)"
+ },
+ {
+  "id": "hook",
+  "title": "Hook",
+  "dev": "Painting by Numbers",
+  "pub": "Ocean",
+  "year": "1992",
+  "art": "Hook (USA)"
+ },
+ {
+  "id": "hoops",
+  "title": "Hoops",
+  "dev": "Aicom",
+  "pub": "Jaleco",
+  "year": "1989",
+  "art": "Hoops (USA)"
+ },
+ {
+  "id": "hudson-s-adventure-island-ii",
+  "title": "Adventure Island II",
+  "dev": "Now Production",
+  "pub": "Hudson",
+  "year": "1991",
+  "art": "Adventure Island II (USA)"
+ },
+ {
+  "id": "hudson-s-adventure-island-iii",
+  "title": "Adventure Island III",
+  "dev": "Hudson Soft",
+  "pub": "Hudson",
+  "year": "1992",
+  "art": "Adventure Island III (Europe) (Proto)"
+ },
+ {
+  "id": "hunt-for-red-october-the",
+  "title": "The Hunt for Red October",
+  "dev": "Beam Software",
+  "pub": "HiTech Software",
+  "year": "1991",
+  "art": "Hunt for Red October, The (USA)"
+ },
+ {
+  "id": "hydlide",
+  "title": "Hydlide",
+  "dev": "FCI",
+  "pub": "FCI",
+  "year": "1989",
+  "art": "Hydlide (USA)"
+ },
+ {
+  "id": "i-can-remember",
+  "title": "Fisher-Price: I Can Remember",
+  "dev": "Beam Software",
+  "pub": "GameTek",
+  "year": "1990",
+  "art": "Fisher-Price - I Can Remember (USA)"
+ },
+ {
+  "id": "ice-climber",
+  "title": "Ice Climber",
+  "dev": "Nintendo",
+  "pub": "Nintendo",
+  "year": "1985",
+  "art": "Ice Climber (USA)"
+ },
+ {
+  "id": "ice-hockey",
+  "title": "Ice Hockey",
+  "dev": "Nintendo",
+  "pub": "Nintendo",
+  "year": "1988",
+  "art": "Ice Hockey (USA)"
+ },
+ {
+  "id": "ikari-iii-the-rescue",
+  "title": "Ikari III: The Rescue",
+  "dev": "SNK",
+  "pub": "SNK",
+  "year": "1991",
+  "art": "Ikari III - The Rescue (USA)"
+ },
+ {
+  "id": "ikari-warriors-ii-victory-road",
+  "title": "Ikari Warriors II: Victory Road",
+  "dev": "SNK",
+  "pub": "SNK",
+  "year": "1988",
+  "art": "Ikari Warriors II- Victory Road (USA)"
+ },
+ {
+  "id": "ikari-warriors",
+  "title": "Ikari Warriors",
+  "dev": "Micronics",
+  "pub": "SNK",
+  "year": "1987",
+  "art": "Ikari Warriors (USA)"
+ },
+ {
+  "id": "image-fight",
+  "title": "ImageFight",
+  "dev": "Lenar",
+  "pub": "Irem",
+  "year": "1990",
+  "art": "Image Fight (USA)"
+ },
+ {
+  "id": "immortal-the",
+  "title": "The Immortal",
+  "dev": "Sandcastle",
+  "pub": "Electronic Arts",
+  "year": "1990",
+  "art": "Immortal, The (USA)"
+ },
+ {
+  "id": "incredible-crash-dummies-the",
+  "title": "The Incredible Crash Dummies",
+  "dev": "Software Creations",
+  "pub": "LJN",
+  "year": "1994",
+  "art": "Incredible Crash Dummies, The (USA)"
+ },
+ {
+  "id": "indiana-jones-and-the-last-crusade",
+  "title": "Indiana Jones and the Last Crusade",
+  "dev": "Software Creations",
+  "pub": "Taito",
+  "year": "1991",
+  "art": "Indiana Jones and the Last Crusade (USA) (Taito)"
+ },
+ {
+  "id": "indiana-jones-and-the-temple-of-doom",
+  "title": "Indiana Jones and the Temple of Doom",
+  "dev": "Tengen",
+  "pub": "Mindscape",
+  "year": "1988",
+  "art": "Indiana Jones and the Temple of Doom (USA)"
+ },
+ {
+  "id": "iron-tank-the-invasion-of-normandy",
+  "title": "Iron Tank: The Invasion of Normandy",
+  "dev": "SNK",
+  "pub": "SNK",
+  "year": "1988",
+  "art": "Iron Tank - The Invasion of Normandy (USA)"
+ },
+ {
+  "id": "ironsword-wizards-warriors-ii",
+  "title": "IronSword: Wizards & Warriors II",
+  "dev": "Rare",
+  "pub": "Acclaim",
+  "year": "1989",
+  "art": "IronSword - Wizards _ Warriors II (USA)"
+ },
+ {
+  "id": "isolated-warrior",
+  "title": "Isolated Warrior",
+  "dev": "Kid",
+  "pub": "Nintendo",
+  "year": "1991",
+  "art": "Isolated Warrior (USA)"
+ },
+ {
+  "id": "ivan-ironman-stewart-s-super-off-road",
+  "title": "Ivan 'Ironman' Stewart's Super Off Road",
+  "dev": "Leland Corp",
+  "pub": "Tradewest",
+  "year": "1990",
+  "art": "Ivan 'Ironman' Stewart's Super Off Road (USA)"
+ },
+ {
+  "id": "jackie-chan-s-action-kung-fu",
+  "title": "Jackie Chan's Action Kung Fu",
+  "dev": "Now Production",
+  "pub": "Hudson",
+  "year": "1990",
+  "art": "Jackie Chan's Action Kung Fu (USA)"
+ },
+ {
+  "id": "james-bond-jr",
+  "title": "James Bond Jr",
+  "dev": "Eurocom",
+  "pub": "THQ",
+  "year": "1991",
+  "art": "James Bond Jr (USA)"
+ },
+ {
+  "id": "jeopardy-25th-anniversary-edition",
+  "title": "Jeopardy! 25th Anniversary Edition",
+  "dev": "Rare",
+  "pub": "GameTek",
+  "year": "1990",
+  "art": "Jeopardy! 25th Anniversary Edition (USA)"
+ },
+ {
+  "id": "jeopardy-junior-edition",
+  "title": "Jeopardy! Junior Edition",
+  "dev": "Rare",
+  "pub": "GameTek",
+  "year": "1989",
+  "art": "Jeopardy! Junior Edition (USA)"
+ },
+ {
+  "id": "jetsons-the-cogswell-s-caper",
+  "title": "The Jetsons: Cogswell's Caper",
+  "dev": "Natsume",
+  "pub": "Taito",
+  "year": "1992",
+  "art": "Jetsons, The - Cogswell's Caper (USA)"
+ },
+ {
+  "id": "jim-henson-s-muppet-adventure-chaos-at-the-carnival",
+  "title": "Muppet Adventure: Chaos at the Carnival",
+  "dev": "Mind's Eye",
+  "pub": "HiTech Software",
+  "year": "1990",
+  "art": "Muppet Adventure - Chaos at the Carnival (USA)"
+ },
+ {
+  "id": "joe-mac-caveman-ninja",
+  "title": "Joe & Mac",
+  "dev": "Elite Systems",
+  "pub": "Elite",
+  "year": "1992",
+  "art": "Joe _ Mac (USA)"
+ },
+ {
+  "id": "john-elway-s-quarterback",
+  "title": "John Elway's Quarterback",
+  "dev": "Rare",
+  "pub": "Tradewest",
+  "year": "1989",
+  "art": "John Elway's Quarterback (USA)"
+ },
+ {
+  "id": "jordan-vs-bird-one-on-one",
+  "title": "Jordan vs Bird: One on One",
+  "dev": "Electronic Arts",
+  "pub": "Milton Bradley Co.",
+  "year": "1989",
+  "art": "Jordan vs Bird - One on One (USA)"
+ },
+ {
+  "id": "journey-to-silius",
+  "title": "Journey to Silius",
+  "dev": "Tokai Engineering",
+  "pub": "Sunsoft",
+  "year": "1990",
+  "art": "Journey to Silius (USA)"
+ },
+ {
+  "id": "jurassic-park",
+  "title": "Jurassic Park",
+  "dev": "Ocean Software",
+  "pub": "Ocean",
+  "year": "1993",
+  "art": "Jurassic Park (USA)"
+ },
+ {
+  "id": "kabuki-quantum-fighter",
+  "title": "Kabuki: Quantum Fighter",
+  "dev": "Human",
+  "pub": "HAL Laboratory",
+  "year": "1991",
+  "art": "Kabuki - Quantum Fighter (USA)"
+ },
+ {
+  "id": "kick-master",
+  "title": "KickMaster",
+  "dev": "Kindle Imagine Develop",
+  "pub": "Taito",
+  "year": "1992",
+  "art": "KickMaster (USA)"
+ },
+ {
+  "id": "kickle-cubicle",
+  "title": "Kickle Cubicle",
+  "dev": "Irem",
+  "pub": "Nintendo",
+  "year": "1990",
+  "art": "Kickle Cubicle (USA)"
+ },
+ {
+  "id": "kid-kool-and-the-quest-for-the-7-wonder-herbs",
+  "title": "Kid Kool and the Quest for the Seven Wonder Herbs",
+  "dev": "Vic Tokai",
+  "pub": "Vic Tokai",
+  "year": "1990",
+  "art": "Kid Kool and the Quest for the Seven Wonder Herbs (USA)"
+ },
+ {
+  "id": "kid-niki-radical-ninja",
+  "title": "Kid Niki: Radical Ninja",
+  "dev": "Irem",
+  "pub": "Data East",
+  "year": "1987",
+  "art": "Kid Niki - Radical Ninja (USA)"
+ },
+ {
+  "id": "king-s-knight",
+  "title": "King's Knight",
+  "dev": "Square",
+  "pub": "Square",
+  "year": "1989",
+  "art": "King's Knight (USA)"
+ },
+ {
+  "id": "king-s-quest-v",
+  "title": "King's Quest V",
+  "dev": "Novotrade",
+  "pub": "Konami",
+  "year": "1992",
+  "art": "King's Quest V (USA)"
+ },
+ {
+  "id": "kings-of-the-beach",
+  "title": "Kings of the Beach: Professional Beach Volleyball",
+  "dev": "Electronic Arts",
+  "pub": "Ultra Games",
+  "year": "1990",
+  "art": "Kings of the Beach (USA)"
+ },
+ {
+  "id": "kiwi-kraze-a-bird-brained-adventure",
+  "title": "Kiwi Kraze: A Bird-Brained Adventure!",
+  "dev": "Taito",
+  "pub": "Taito",
+  "year": "1991",
+  "art": "Kiwi Kraze - A Bird-Brained Adventure! (USA)"
+ },
+ {
+  "id": "klash-ball",
+  "title": "KlashBall",
+  "dev": "SOFEL",
+  "pub": "SOFEL Co., Ltd.",
+  "year": "1991",
+  "art": "KlashBall (USA)"
+ },
+ {
+  "id": "knight-rider",
+  "title": "Knight Rider",
+  "dev": "Pack In Video",
+  "pub": "Acclaim",
+  "year": "1989",
+  "art": "Knight Rider (USA)"
+ },
+ {
+  "id": "krion-conquest-the",
+  "title": "The Krion Conquest",
+  "dev": "Vic Tokai",
+  "pub": "Vic Tokai",
+  "year": "1991",
+  "art": "Krion Conquest, The (USA)"
+ },
+ {
+  "id": "kunio-kun-no-nekketsu-soccer-league",
+  "title": "Kunio-kun no Nekketsu Soccer League",
+  "dev": "Technos Japan Corp.",
+  "pub": "Technos Japan Corp.",
+  "year": "1993",
+  "art": "Kunio-kun no Nekketsu Soccer League (Japan)"
+ },
+ {
+  "id": "laser-invasion",
+  "title": "Laser Invasion",
+  "dev": "Konami",
+  "pub": "Konami",
+  "year": "1991",
+  "art": "Laser Invasion (USA)"
+ },
+ {
+  "id": "last-action-hero",
+  "title": "Last Action Hero",
+  "dev": "Teeny Weeny Games",
+  "pub": "Sony Imagesoft",
+  "year": "1993",
+  "art": "Last Action Hero (USA)"
+ },
+ {
+  "id": "last-ninja-the",
+  "title": "The Last Ninja",
+  "dev": "Jaleco",
+  "pub": "Beam Software",
+  "year": "1991",
+  "art": "Last Ninja, The (USA)"
+ },
+ {
+  "id": "legend-of-the-ghost-lion",
+  "title": "Ghost Lion",
+  "dev": "Kemco",
+  "pub": "Kemco",
+  "year": "1992",
+  "art": "Ghost Lion (USA)"
+ },
+ {
+  "id": "lemmings",
+  "title": "Lemmings",
+  "dev": "Ocean Software",
+  "pub": "Sunsoft",
+  "year": "1992",
+  "art": "Lemmings (USA)"
+ },
+ {
+  "id": "life-force",
+  "title": "Life Force",
+  "dev": "Konami",
+  "pub": "Konami",
+  "year": "1988",
+  "art": "Life Force (USA)"
+ },
+ {
+  "id": "little-nemo-the-dream-master",
+  "title": "Little Nemo: The Dream Master",
+  "dev": "Capcom",
+  "pub": "Capcom",
+  "year": "1990",
+  "art": "Little Nemo - The Dream Master (USA)"
+ },
+ {
+  "id": "little-samson",
+  "title": "Little Samson",
+  "dev": "Sur de Wave",
+  "pub": "Taito",
+  "year": "1992",
+  "art": "Little Samson (USA)"
+ },
+ {
+  "id": "lode-runner",
+  "title": "Lode Runner",
+  "dev": "Hudson Soft",
+  "pub": "Brøderbund Software",
+  "year": "1987",
+  "art": "Lode Runner (USA)"
+ },
+ {
+  "id": "lone-ranger-the",
+  "title": "The Lone Ranger",
+  "dev": "Konami",
+  "pub": "Konami",
+  "year": "1991",
+  "art": "Lone Ranger, The (USA)"
+ },
+ {
+  "id": "loopz",
+  "title": "Loopz",
+  "dev": "B.I.T.S.",
+  "pub": "Mindscape",
+  "year": "1990",
+  "art": "Loopz (USA)"
+ },
+ {
+  "id": "low-g-man-the-low-gravity-man",
+  "title": "Low G Man: The Low Gravity Man",
+  "dev": "Kid",
+  "pub": "Nintendo",
+  "year": "1990",
+  "art": "Low G Man - The Low Gravity Man (USA)"
+ },
+ {
+  "id": "m-c-kids",
+  "title": "M.C. Kids",
+  "dev": "Virgin Games",
+  "pub": "Virgin Interactive",
+  "year": "1992",
+  "art": "M.C. Kids (USA)"
+ },
+ {
+  "id": "m-u-l-e",
+  "title": "M.U.L.E.",
+  "dev": "Ozark Softscape",
+  "pub": "Mindscape",
+  "year": "1990",
+  "art": "M.U.L.E. (USA)"
+ },
+ {
+  "id": "mafat-conspiracy-golgo-13",
+  "title": "The Mafat Conspiracy",
+  "dev": "Vic Tokai",
+  "pub": "Vic Tokai",
+  "year": "1990",
+  "art": "Mafat Conspiracy, The (USA)"
+ },
+ {
+  "id": "magic-of-scheherazade-the",
+  "title": "The Magic of Scheherazade",
+  "dev": "Culture Brain",
+  "pub": "Culture Brain",
+  "year": "1989",
+  "art": "Magic of Scheherazade, The (USA)"
+ },
+ {
+  "id": "maniac-mansion",
+  "title": "Maniac Mansion",
+  "dev": "Realtime Associates",
+  "pub": "Jaleco",
+  "year": "1990",
+  "art": "Maniac Mansion (USA)"
+ },
+ {
+  "id": "mappy-land",
+  "title": "Mappy-Land",
+  "dev": "Taxan USA Corp.",
+  "pub": "Namco",
+  "year": "1989",
+  "art": "Mappy-Land (USA)"
+ },
+ {
+  "id": "mappy",
+  "title": "Mappy",
+  "dev": "Namco",
+  "pub": "Namco",
+  "year": "1984",
+  "art": "Mappy (World) (Namcot Collection, Namco Museum Archives Vol 1)"
+ },
+ {
+  "id": "marble-madness",
+  "title": "Marble Madness",
+  "dev": "Milton Bradley",
+  "pub": "Atari",
+  "year": "1989",
+  "art": "Marble Madness (USA)"
+ },
+ {
+  "id": "mario-s-time-machine",
+  "title": "Mario's Time Machine",
+  "dev": "Radical Entertainment",
+  "pub": "The Software Toolworks",
+  "year": "1994",
+  "art": "Mario's Time Machine (USA)"
+ },
+ {
+  "id": "megaman2",
+  "title": "Mega Man 2",
+  "dev": "Capcom",
+  "pub": "Capcom",
+  "year": "1989",
+  "art": "Mega Man 2 (USA)"
+ },
+ {
+  "id": "megaman3",
+  "title": "Mega Man 3",
+  "dev": "Capcom",
+  "pub": "Capcom",
+  "year": "1990",
+  "art": "Mega Man 3 (USA)"
+ },
+ {
+  "id": "mendel-palace",
+  "title": "Mendel Palace",
+  "dev": "Game Freak",
+  "pub": "Hudson",
+  "year": "1990",
+  "art": "Mendel Palace (USA)"
+ },
+ {
+  "id": "metal-gear",
+  "title": "Metal Gear",
+  "dev": "Konami",
+  "pub": "Konami",
+  "year": "1988",
+  "art": "Metal Gear (USA)"
+ },
+ {
+  "id": "metal-mech-man-machine",
+  "title": "MetalMech: Man & Machine",
+  "dev": "Sculptured Software",
+  "pub": "Jaleco",
+  "year": "1991",
+  "art": "MetalMech - Man _ Machine (USA)"
+ },
+ {
+  "id": "metal-storm",
+  "title": "Metal Storm",
+  "dev": "Tamtex",
+  "pub": "Irem",
+  "year": "1991",
+  "art": "Metal Storm (USA)"
+ },
+ {
+  "id": "metroid",
+  "title": "Metroid",
+  "dev": "Nintendo",
+  "pub": "Nintendo",
+  "year": "1986",
+  "art": "Metroid (USA)"
+ },
+ {
+  "id": "might-and-magic",
+  "title": "Might & Magic: Secret of the Inner Sanctum",
+  "dev": "New World Computing",
+  "pub": "New World Computing",
+  "year": "1992",
+  "art": "Might _ Magic - Secret of the Inner Sanctum (USA)"
+ },
+ {
+  "id": "millipede",
+  "title": "Millipede",
+  "dev": "HAL Laboratory",
+  "pub": "HAL Laboratory",
+  "year": "1988",
+  "art": "Millipede (USA)"
+ },
+ {
+  "id": "monopoly",
+  "title": "Monopoly",
+  "dev": "Parker Brothers",
+  "pub": "Arcadia Systems",
+  "year": "1991",
+  "art": "Monopoly (USA)"
+ },
+ {
+  "id": "monster-truck-rally",
+  "title": "Monster Truck Rally",
+  "dev": "Realtime Associates",
+  "pub": "Intv Corp",
+  "year": "1991",
+  "art": "Monster Truck Rally (USA)"
+ },
+ {
+  "id": "motor-city-patrol",
+  "title": "Motor City Patrol",
+  "dev": "Source Research & Development",
+  "pub": "Matchbox International Ltd",
+  "year": "1992",
+  "art": "Motor City Patrol (USA)"
+ },
+ {
+  "id": "narc",
+  "title": "NARC",
+  "dev": "Williams",
+  "pub": "Acclaim",
+  "year": "1990",
+  "art": "NARC (USA)"
+ },
+ {
+  "id": "nes-open-tournament-golf",
+  "title": "NES Open Tournament Golf",
+  "dev": "Nintendo",
+  "pub": "Nintendo",
+  "year": "1991",
+  "art": "NES Open Tournament Golf (USA)"
+ },
+ {
+  "id": "nightmare-on-elm-street-a",
+  "title": "A Nightmare on Elm Street",
+  "dev": "Rare",
+  "pub": "LJN",
+  "year": "1990",
+  "art": "Nightmare on Elm Street, A (USA)"
+ },
+ {
+  "id": "nightshade",
+  "title": "Nightshade",
+  "dev": "Beam Software",
+  "pub": "Ultra Games",
+  "year": "1992",
+  "art": "Nightshade (USA)"
+ },
+ {
+  "id": "ninja-gaiden-ii-the-dark-sword-of-chaos",
+  "title": "Ninja Gaiden II: The Dark Sword of Chaos",
+  "dev": "Tecmo",
+  "pub": "Tecmo",
+  "year": "1990",
+  "art": "Ninja Gaiden II - The Dark Sword of Chaos (USA)"
+ },
+ {
+  "id": "ninja-gaiden-iii-the-ancient-ship-of-doom",
+  "title": "Ninja Gaiden III: The Ancient Ship of Doom",
+  "dev": "Tecmo",
+  "pub": "Tecmo",
+  "year": "1991",
+  "art": "Ninja Gaiden III - The Ancient Ship of Doom (USA)"
+ },
+ {
+  "id": "nintendo-world-cup",
+  "title": "Nintendo World Cup",
+  "dev": "Technos Japan Corp.",
+  "pub": "Nintendo",
+  "year": "1990",
+  "art": "Nintendo World Cup (USA)"
+ },
+ {
+  "id": "nobunaga-s-ambition-2",
+  "title": "Nobunaga's Ambition II",
+  "dev": "Koei",
+  "pub": "Koei",
+  "year": "1991",
+  "art": "Nobunaga's Ambition II (USA)"
+ },
+ {
+  "id": "north-south",
+  "title": "North and South",
+  "dev": "Kemco",
+  "pub": "Infogrames",
+  "year": "1990",
+  "art": "North and South (USA)"
+ },
+ {
+  "id": "nuts-milk",
+  "title": "Nuts & Milk",
+  "dev": "Hudson Soft",
+  "pub": "Hudson",
+  "year": "1984",
+  "art": "Nuts _ Milk (Japan)"
+ },
+ {
+  "id": "pac-man",
+  "title": "Pac-Man",
+  "dev": "Namco",
+  "pub": "Tengen",
+  "year": "1991",
+  "art": "Pac-Man (USA) (Namco)"
+ },
+ {
+  "id": "robocop-3",
+  "title": "RoboCop 3",
+  "dev": "Ocean Software",
+  "pub": "Ocean",
+  "year": "1992",
+  "art": "RoboCop 3 (USA)"
+ },
+ {
+  "id": "smb1",
+  "title": "Super Mario Bros.",
+  "dev": "Nintendo",
+  "pub": "Nintendo",
+  "year": "1985",
+  "art": "Super Mario Bros. (World)"
+ },
+ {
+  "id": "smb2",
+  "title": "Super Mario Bros. 2",
+  "dev": "Nintendo",
+  "pub": "Nintendo",
+  "year": "1988",
+  "art": "Super Mario Bros. 2 (USA)"
+ },
+ {
+  "id": "smb3",
+  "title": "Super Mario Bros. 3",
+  "dev": "Nintendo",
+  "pub": "Nintendo",
+  "year": "1990",
+  "art": "Super Mario Bros. 3 (USA)"
+ },
+ {
+  "id": "solstice",
+  "title": "Solstice",
+  "dev": "Software Creations",
+  "pub": "Nintendo",
+  "year": "1990",
+  "art": "Solstice (Japan)"
+ },
+ {
+  "id": "son-son",
+  "title": "Son Son",
+  "dev": "Capcom",
+  "pub": "Capcom",
+  "year": "1986",
+  "art": "Son Son (Japan)"
+ },
+ {
+  "id": "street-fighter-3",
+  "title": "Street Fighter III",
+  "dev": null,
+  "pub": "Unlicensed",
+  "year": null,
+  "art": null
+ },
+ {
+  "id": "super-c",
+  "title": "Super C",
+  "dev": "Konami",
+  "pub": "Konami",
+  "year": "1990",
+  "art": "Super C (USA)"
+ },
+ {
+  "id": "tecmo-world-cup-soccer",
+  "title": "Tecmo World Cup Soccer",
+  "dev": "Tecmo",
+  "pub": "Tecmo",
+  "year": "1990",
+  "art": "Tecmo World Cup Soccer (Japan)"
+ },
+ {
+  "id": "tennis",
+  "title": "Tennis",
+  "dev": "Nintendo",
+  "pub": "Nintendo",
+  "year": "1985",
+  "art": "Tennis (USA) (e-Reader Edition)"
+ },
+ {
+  "id": "the-legend-of-zelda",
+  "title": "The Legend of Zelda",
+  "dev": "Nintendo",
+  "pub": "Nintendo",
+  "year": "1987",
+  "art": "Legend of Zelda, The (USA)"
+ },
+ {
+  "id": "the-little-mermaid",
+  "title": "The Little Mermaid",
+  "dev": "Capcom",
+  "pub": "Capcom",
+  "year": "1991",
+  "art": "Little Mermaid, The (USA)"
+ },
+ {
+  "id": "yie-ar-kung-fu",
+  "title": "Yie Ar Kung-Fu",
+  "dev": "Konami",
+  "pub": "Konami",
+  "year": "1985",
+  "art": "Yie Ar Kung-Fu (Japan) (En) (Rev 1.2)"
+ }
+]

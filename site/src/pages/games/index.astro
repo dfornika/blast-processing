@@ -1,0 +1,41 @@
+---
+import Box from '../../components/Box.astro';
+import Page from '../../layouts/Page.astro';
+import { company, gameHref, games } from '../../lib/data';
+---
+<Page title="Games" description={`The ${games.length} NES games we've compared.`}>
+  <div class="wrap">
+    <h1>{games.length} games</h1>
+    <label class="ui">Find a game or company <input type="search" id="find" autocomplete="off" /></label>
+    <p id="none" class="ui" role="status" hidden>No game or company here matches that.</p>
+    <ul id="games">
+      {games.map((g) => (
+        <li data-find={`${g.title} ${g.dev ?? ''} ${g.pub ?? ''} ${g.year ?? ''}`.toLowerCase()}>
+          <a href={gameHref(g.id)}><Box game={g} width={132} /><b>{g.title}</b><small>{company(g)}{g.year && `, ${g.year}`}</small></a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Page>
+<script>
+  const find = document.getElementById('find') as HTMLInputElement;
+  const items = [...document.querySelectorAll<HTMLElement>('#games li')];
+  const filter = () => {
+    const words = find.value.toLowerCase().split(/\s+/).filter(Boolean);
+    let shown = 0;
+    for (const li of items) { li.hidden = !words.every((w) => li.dataset.find!.includes(w)); if (!li.hidden) shown++; }
+    document.getElementById('none')!.hidden = shown > 0;
+  };
+  find.addEventListener('input', filter);
+  filter();
+</script>
+<style>
+  h1 { padding-block: 2.6rem 1rem; }
+  input { font: inherit; display: block; width: min(100%, 24rem); margin-top: .3rem; padding: .55rem .7rem; border: 1px solid var(--grey-1); border-radius: 4px; background: var(--card); color: var(--ink); }
+  ul { list-style: none; padding: 0; margin: 1.6rem 0 0; display: grid; gap: 1.5rem 1rem; grid-template-columns: repeat(auto-fill, minmax(7.4rem, 1fr)); }
+  li[hidden] { display: none; }
+  a { color: var(--ink); text-decoration: none; display: grid; gap: .15rem; font: 400 .88rem/1.25 var(--display); }
+  a :global(.box) { margin-bottom: .35rem; }
+  a:hover b { text-decoration: underline; }
+  b { font-weight: 680; overflow-wrap: anywhere; } small { color: var(--soft); }
+</style>

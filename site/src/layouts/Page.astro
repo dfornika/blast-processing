@@ -1,0 +1,81 @@
+---
+import '@fontsource-variable/archivo/standard.css';
+import '@fontsource-variable/archivo/standard-italic.css';
+import '@fontsource-variable/source-serif-4/index.css';
+import '@fontsource-variable/source-serif-4/wght-italic.css';
+import '@fontsource/ibm-plex-mono/400.css';
+import '../styles/global.css';
+import { href } from '../lib/data';
+
+interface Props { title?: string; description: string }
+const { title, description } = Astro.props;
+const here = Astro.url.pathname;
+const nav: [string, string][] = [['/stories/', 'Stories'], ['/sharing/', 'Who shares code'], ['/games/', 'Games']];
+const full = title ? `${title} - Blast Processing` : 'Blast Processing';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{full}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={full} />
+    <meta property="og:description" content={description} />
+    <link rel="icon" href={href('/icon.svg')} type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="skip ui" href="#main">Skip to the page</a>
+    <header class="top">
+      <div class="wrap">
+        <a class="brand" href={href('/')}>Blast<i>/</i>Processing</a>
+        <nav aria-label="Main">
+          {nav.map(([to, name]) => <a href={href(to)} aria-current={here.startsWith(href(to)) ? 'page' : undefined}>{name}</a>)}
+        </nav>
+      </div>
+    </header>
+    <main id="main"><slot /></main>
+    <footer>
+      <div class="wrap ui soft">
+        <p>
+          <a href="https://github.com/dfornika/blast-processing">The code is on GitHub</a>. There are no games on this site, and none of their code beyond
+          a few short quotes.
+        </p>
+        <p>
+          Maps come from <a href="https://github.com/weisserw/romatlas">ROMAtlas</a>, and listings from{' '}
+          <a href="https://github.com/cyneprepou4uk/NES-Games-Disassembly">cyneprepou4uk</a> and{' '}
+          <a href="https://github.com/nmikstas/metroid-disassembly">nmikstas</a>. Credits and years are from the{' '}
+          <a href="https://github.com/libretro/libretro-database">libretro database</a>{' '}
+          (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>), with a few corrections. Box art belongs to its
+          publishers, and is shown from the <a href="https://github.com/libretro-thumbnails/libretro-thumbnails">libretro thumbnails</a>.
+        </p>
+      </div>
+    </footer>
+    <div class="tip" id="tip" role="status" hidden></div>
+    <script>
+      // One tooltip for every chart. Anything with data-tip has one.
+      const tip = document.getElementById('tip')!;
+      const show = (text: string, x: number, y: number) => {
+        tip.textContent = text;
+        tip.hidden = false;
+        const box = tip.getBoundingClientRect();
+        tip.style.left = `${Math.max(8, Math.min(x + 14, innerWidth - box.width - 8))}px`;
+        tip.style.top = `${y + 18 + box.height > innerHeight ? y - box.height - 12 : y + 18}px`;
+      };
+      const tipOf = (e: Event) => (e.target instanceof Element ? e.target.closest<Element>('[data-tip]') : null);
+      document.addEventListener('pointermove', (e) => {
+        const on = tipOf(e);
+        if (on) show(on.getAttribute('data-tip')!, e.clientX, e.clientY);
+        else tip.hidden = true;
+      });
+      document.addEventListener('focusin', (e) => {
+        const on = tipOf(e);
+        if (!on || !on.matches(':focus-visible')) return;
+        const box = on.getBoundingClientRect();
+        show(on.getAttribute('data-tip')!, box.left + box.width / 2, box.top + Math.min(box.height, 40));
+      });
+      document.addEventListener('focusout', () => (tip.hidden = true));
+      document.addEventListener('scroll', () => (tip.hidden = true), { passive: true });
+    </script>
+  </body>
+</html>

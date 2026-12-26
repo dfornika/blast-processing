@@ -1,0 +1,52 @@
+---
+// The routine that reads the controllers, one column for each game, lined up
+// at the first place it reads $4016.
+import { barcodes, byCompany, company, gameHref, games } from '../lib/data';
+interface Props { hero?: boolean }
+const { hero = false } = Astro.props;
+
+const colours: [string, string, string][] = [
+  ['H', 'Talking to the hardware', 'var(--orange)'], ['B', 'Working with bits', 'var(--blue)'],
+  ['J', 'Jumping about', 'var(--aqua)'], ['M', 'Moving bytes', 'var(--grey-1)'], ['A', 'Counting', 'var(--grey-2)'],
+];
+const lanes = byCompany(games.filter((g) => barcodes[g.id])).flatMap(([, gs]) =>
+  gs.sort((a, b) => barcodes[a.id].jobs.localeCompare(barcodes[b.id].jobs)));
+const lead = 6, rows = 40, w = 5, h = 7;
+const paths = Object.fromEntries(colours.map(([k]) => [k, '']));
+lanes.forEach((g, x) => {
+  const { jobs, start } = barcodes[g.id];
+  [...jobs].forEach((job, i) => {
+    const y = i - Math.min(start, 60) + lead;
+    if (y >= 0 && y < rows) paths[job] += `M${x * w} ${y * h}h4v6h-4z`;
+  });
+});
+const width = lanes.length * w, height = rows * h;
+---
+{hero ? (
+  <div class="gel" aria-hidden="true">
+    <svg viewBox={`0 0 ${width} ${height}`} preserveAspectRatio="xMinYMin slice">
+      {colours.map(([k, , c]) => <path d={paths[k]} fill={c} />)}
+    </svg>
+  </div>
+) : (
+  <figure class="figure breakout">
+    <ul class="legend">{colours.map(([, name, c]) => <li><i style={`--c:${c}`} />{name}</li>)}</ul>
+    <div class="scroll" tabindex="0" role="group" aria-label="Barcodes of 223 games">
+      <svg viewBox={`0 0 ${width} ${height}`} width={width} height={height} style="min-width:100%">
+        {colours.map(([k, , c]) => <path d={paths[k]} fill={c} />)}
+        {lanes.map((g, x) => (
+          <a href={gameHref(g.id)} tabindex="-1" aria-label={g.title}>
+            <rect class="lane" x={x * w - .5} y="0" width={w} height={height} data-tip={`${g.title}\n${company(g)}${g.year ? `, ${g.year}` : ''}`} />
+          </a>
+        ))}
+      </svg>
+    </div>
+    <figcaption><strong>How {lanes.length} games read the controllers.</strong> A square is an instruction, coloured by what sort of job it does. The columns are lined up at the first read of the controller, and long routines are cut short. Point at one to see the game.</figcaption>
+  </figure>
+)}
+<style>
+  .gel { overflow: hidden; }
+  .gel svg { width: 100%; height: 100%; min-width: 60rem; display: block; }
+  .lane { fill: transparent; }
+  .lane:hover { fill: color-mix(in srgb, var(--ink) 18%, transparent); }
+</style>

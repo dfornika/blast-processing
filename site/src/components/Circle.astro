@@ -1,0 +1,86 @@
+---
+// Every game around a circle, grouped by company, with a line between two
+// that share a lot of code.
+import { byCompany, game, gameHref, games, relatives, sameMaker, type Game } from '../lib/data';
+const least = 150;
+const groups = byCompany(games);
+const big = groups.filter(([, gs]) => gs.length >= 3);
+const rest = groups.filter(([, gs]) => gs.length < 3).flatMap(([, gs]) => gs);
+const arcs: [string, Game[]][] = [...big, ['Everyone else', rest]];
+
+const R = 330, C = 430, pad = 2.2;
+const total = games.length + arcs.length * pad;
+const angle = (n: number) => (2 * Math.PI * n) / total - Math.PI / 2;
+const at = (a: number, r: number) => `${(C + r * Math.cos(a)).toFixed(1)} ${(C + r * Math.sin(a)).toFixed(1)}`;
+let n = 0;
+const place = new Map<string, number>();
+const sectors = arcs.map(([name, gs]) => {
+  const from = angle(n);
+  gs.forEach((g) => place.set(g.id, angle(n++ + .5)));
+  const to = angle(n);
+  n += pad;
+  const mid = (from + to) / 2, left = Math.cos(mid) < 0;
+  return { name, gs, mid, left, label: gs.length >= 3,
+    d: `M${at(from, R + 12)}A${R + 12} ${R + 12} 0 ${to - from > Math.PI ? 1 : 0} 1 ${at(to, R + 12)}` };
+});
+const links = new Map<string, { a: string; b: string; runs: number }>();
+for (const [a, list] of Object.entries(relatives))
+  for (const { game: b, runs } of list) if (runs >= least) links.set([a, b].sort().join('|'), { a, b, runs });
+const lines = [...links.values()].sort((x, y) => x.runs - y.runs).map((l) => {
+  const a = place.get(l.a)!, b = place.get(l.b)!;
+  const apart = Math.abs(((a - b + 3 * Math.PI) % (2 * Math.PI)) - Math.PI);
+  const pull = R * (1 - Math.min(1, .25 + apart / 2));
+  return { ...l, same: sameMaker(game(l.a), game(l.b)), d: `M${at(a, R)}C${at(a, pull)} ${at(b, pull)} ${at(b, R)}`, width: Math.min(7, .7 + Math.sqrt(l.runs) / 16) };
+});
+const across = lines.filter((l) => !l.same).length;
+const connected = new Map<string, number>();
+for (const l of lines) for (const g of [l.a, l.b]) connected.set(g, (connected.get(g) ?? 0) + 1);
+---
+<figure class="figure" id="circle">
+  <div class="bar">
+    <ul class="legend"><li><i style="--c:var(--blue)" />Same company</li><li><i style="--c:var(--orange)" />Different companies</li></ul>
+    <label class="ui">Show one game
+      <select><option value="">All of them</option>{games.filter((g) => connected.has(g.id)).map((g) => <option value={g.id}>{g.title}</option>)}</select>
+    </label>
+  </div>
+  <svg viewBox="-40 -40 940 940" role="img" aria-label={`${lines.length} pairs of games that share a lot of code, ${across} of them by different companies`}>
+    <g class="lines">{lines.map((l) => <path class:list={{ across: !l.same }} data-a={l.a} data-b={l.b} d={l.d} stroke-width={l.width.toFixed(1)} data-tip={`${game(l.a).title}\n${game(l.b).title}\n${l.runs.toLocaleString('en')} shared runs`} />)}</g>
+    {sectors.map((s) => <path class="arc" d={s.d} />)}
+    {sectors.flatMap((s) => s.gs).map((g) => (
+      <a href={gameHref(g.id)} tabindex="-1" aria-label={g.title}><circle class="dot" cx={at(place.get(g.id)!, R + 3).split(' ')[0]} cy={at(place.get(g.id)!, R + 3).split(' ')[1]} r="4.5" data-id={g.id} data-tip={`${g.title}\n${[...new Set([g.dev, g.pub])].filter(Boolean).join(', for ')}`} /></a>
+    ))}
+    {sectors.filter((s) => s.label).map((s) => (
+      <text class:list={{ small: s.gs.length < 5 }} text-anchor={s.left ? 'end' : 'start'} dominant-baseline="middle" transform={`translate(${at(s.mid, R + 21)}) rotate(${((s.mid * 180) / Math.PI + (s.left ? 180 : 0)).toFixed(1)})`}>{s.name}</text>
+    ))}
+  </svg>
+  <figcaption><strong>{lines.length} pairs of games that share at least {least} runs of code.</strong> A run is 12 instructions in a row, and thicker lines mean more of them. Point at a dot to see one game's lines, or choose it from the list.</figcaption>
+</figure>
+<script>
+  const root = document.getElementById('circle')!;
+  const select = root.querySelector('select')!;
+  const paths = [...root.querySelectorAll<SVGPathElement>('.lines path')];
+  const pick = (id: string | undefined) => {
+    root.classList.toggle('picked', !!id);
+    for (const p of paths) p.classList.toggle('on', !!id && (p.dataset.a === id || p.dataset.b === id));
+    for (const d of root.querySelectorAll<SVGElement>('.dot')) d.classList.toggle('on', d.dataset.id === id);
+  };
+  select.addEventListener('change', () => pick(select.value));
+  root.addEventListener('pointerover', (e) => {
+    const dot = e.target instanceof Element ? e.target.closest<SVGElement>('.dot') : null;
+    pick(dot?.dataset.id ?? select.value);
+  });
+</script>
+<style>
+  .bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem 1.5rem; align-items: baseline; }
+  select { font: inherit; max-width: 15rem; padding: .35rem .5rem; margin-left: .4rem; background: var(--card); color: var(--ink); border: 1px solid var(--grey-1); border-radius: 4px; }
+  svg { width: 100%; max-width: 50rem; margin-inline: auto; }
+  .lines path { fill: none; stroke: var(--blue); stroke-opacity: .42; }
+  .lines .across { stroke: var(--orange); stroke-opacity: .75; }
+  :global(.picked) .lines path { stroke-opacity: .05; }
+  :global(.picked) .lines path:global(.on), .lines path:hover { stroke-opacity: 1; }
+  .arc { fill: none; stroke: var(--ink); stroke-width: 3; }
+  .dot { fill: var(--card); stroke: var(--grey-1); stroke-width: 1.5; }
+  .dot:hover, .dot:global(.on) { fill: var(--ink); stroke: var(--ink); }
+  text { font: 600 13.5px var(--display); fill: var(--ink); }
+  @media (max-width: 40rem) { text { font-size: 27px; } .small { display: none; } }
+</style>

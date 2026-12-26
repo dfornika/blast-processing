@@ -11,7 +11,9 @@
             [blast-processing.rom :as rom]
             [blast-processing.scan :as scan]
             [blast-processing.search :as search]
+            [blast-processing.site :as site]
             [blast-processing.swaps :as swaps]
+            [clojure.data.json :as json]
             [clojure.edn :as edn]
             [clojure.java.io :as io]
             [clojure.string :as str]
@@ -68,6 +70,9 @@
 
   clojure -M:run race [--blosum BLOSUM62]
       See how the learned scores do on companies they weren't learned from.
+
+  clojure -M:run site-data ROMS [--out site/src/data]
+      Work out the website's data again, from the collection.
 
   clojure -M:run benchmark GAME.nes GAME.nes ... [--blast-bin DIR]
       Search each game for the others' named routines with BLAST. Each game
@@ -242,6 +247,14 @@
       (search-routines games queries settings)
       (search-game games wanted settings))))
 
+(defn site-data [args]
+  (let [[[roms & extra] options] (parse-args args #{"--collection" "--out"})
+        _ (when (or (nil? roms) extra) (throw (ex-info "site-data needs a folder of ROMs" {:usage true})))
+        folder (get options "--out" "site/src/data")
+        credits (json/read-str (slurp (io/file folder "games.json")) :key-fn keyword)]
+    (site/write! (site/build (collection/games (collection-dir options)) credits roms) folder)
+    (println "wrote the website's data to" folder)))
+
 (defn scan-roms [args]
   (let [[[pattern folder & extra] _] (parse-args args #{})
         _ (when (or (nil? folder) extra)
@@ -327,11 +340,12 @@
       "remove" (remove-game args)
       "search" (search args)
       "scan" (scan-roms args)
+      "site-data" (site-data args)
       "matrix" (show-matrix args)
       "learn" (learn args)
       "race" (run-race args)
       "benchmark" (benchmark args)
-      (throw (ex-info "Say what to do: annotate, add, add-listing, add-atlas, add-metroid, list, remove, search, scan, matrix, learn, race or benchmark" {:usage true})))
+      (throw (ex-info "Say what to do: annotate, add, add-listing, add-atlas, add-metroid, list, remove, search, scan, matrix, learn, race, benchmark or site-data" {:usage true})))
     (shutdown-agents)
     (catch clojure.lang.ExceptionInfo e
       (binding [*out* *err*]

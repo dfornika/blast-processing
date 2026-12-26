@@ -36,7 +36,9 @@
   [(matrix/kind instruction)
    (when (spelling/hardware instruction) (if (< operand 0x4000) (bit-and operand 7) operand))])
 
-(defn- shapes [routine] (mapv shape (:listing routine)))
+(defn shapes
+  "A routine as the shapes of its instructions."
+  [routine] (mapv shape (:listing routine)))
 
 (defn pick
   "The routines `text` asks for: GAME for all of a game's, or GAME:ROUTINE
