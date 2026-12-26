@@ -10,8 +10,10 @@
 (def usage
   "Usage:
 
-  clojure -M:run annotate GAME.nes [--cdl GAME.cdl] [--names GAME.debug.edn] [--out out]
-      Write GAME.gff3 and GAME.faa, and with a log, GAME.bedgraph.
+  clojure -M:run annotate GAME.nes [--log LOG] [--names GAME.debug.edn] [--out out]
+      Write GAME.gff3 and GAME.faa, and with a log, GAME.bedgraph. The log can
+      be a .cdl file from FCEUX or Mesen 2, or a full log from nes-cljs, which
+      also makes GAME.bed.
 
   clojure -M:run benchmark GAME.nes GAME.nes ... [--blast-bin DIR]
       Search each game for the others' named routines with BLAST. Each game
@@ -28,16 +30,16 @@
             (throw (ex-info (str "Unknown option, or one with no value: " a) {:usage true})))
           :else (recur more (conj files a) options))))
 
-(defn- load-game [path cdl-path names-path]
+(defn- load-game [path log-path names-path]
   (let [game (rom/load-rom path)
-        log (when cdl-path (cdl/parse (rom/read-file cdl-path) game))]
+        log (when log-path (cdl/parse (rom/read-file log-path) game))]
     {:rom game :log log
      :routines (rom/find-routines game log (when names-path (rom/load-names names-path)))}))
 
 (defn annotate [args]
-  (let [[[path & extra] options] (parse-args args #{"--cdl" "--names" "--out"})
+  (let [[[path & extra] options] (parse-args args #{"--log" "--names" "--out"})
         _ (when (or (nil? path) extra) (throw (ex-info "annotate takes one game" {:usage true})))
-        {:keys [rom log routines]} (load-game path (options "--cdl") (options "--names"))
+        {:keys [rom log routines]} (load-game path (options "--log") (options "--names"))
         out (io/file (get options "--out" "out"))
         write (fn [extension text]
                 (let [f (io/file out (str (:id rom) extension))]
@@ -47,7 +49,8 @@
     (println (count routines) "subroutines" (if log (str "(with a log from " (name (:kind log)) ")") "(no log)"))
     (write ".gff3" (formats/gff3 rom routines log))
     (write ".faa" (formats/protein-fasta routines))
-    (when log (write ".bedgraph" (formats/bedgraph rom log)))))
+    (when log (write ".bedgraph" (formats/bedgraph rom log)))
+    (when (= :nes-cljs (:kind log)) (write ".bed" (formats/bed rom log)))))
 
 (defn benchmark [args]
   (let [[paths options] (parse-args args #{"--blast-bin"})

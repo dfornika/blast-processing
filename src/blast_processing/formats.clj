@@ -6,7 +6,8 @@
   (:require [blast-processing.spelling :as spelling]
             [clojure.string :as str]
             [nes.bytes :as bytes]
-            [nes.code-log :as cl]))
+            [nes.code-log :as cl]
+            [nes.code-log-files :as files]))
 
 (defn- lines [xs] (str (str/join "\n" xs) "\n"))
 
@@ -67,7 +68,8 @@
      (str "# SHA-1 of the ROM without its header: " (:sha1 rom))
      (str "# mapper: " (:mapper rom))]
     (for [{:keys [id name cpu-addr found-by tags] :as routine} routines
-          :let [pieces (blocks routine)
+          :let [calls (when (:calls log) (bytes/word-at (:calls log) (:prg-offset routine)))
+                pieces (blocks routine)
                 start (first (first pieces))
                 end (second (peek pieces))]
           line (cons (gff-line rom "subroutine" start end
@@ -77,7 +79,8 @@
                                 ["instructions" (count (:listing routine))]
                                 ["found_by" (seq (sort (map clojure.core/name found-by)))]
                                 ["touches" (seq (sort (map clojure.core/name tags)))]
-                                ["ran" (when log (coverage routine log))]])
+                                ["ran" (when log (coverage routine log))]
+                                ["calls" calls]])
                      (when (next pieces)
                        (map-indexed (fn [i [s e]]
                                       (gff-line rom "code_block" s e
@@ -105,15 +108,29 @@
                             (spelling/protein listing)))))
 
 ;; ---------------------------------------------------------------------------
-;; bedGraph
+;; bedGraph and BED: both count from 0 and leave out the end, as we do
 
 (defn bedgraph
   "What the log saw, as a track: 1 ran as code, 2 read as data, 3 both.
-  Parts never touched are left out. bedGraph counts from 0 and leaves out
-  the end, as we do."
+  Parts never touched are left out."
   [rom log]
   (lines
    (cons (str "track type=bedGraph name=\"" (:id rom) "\" description=\"1 code, 2 data, 3 both\"")
          (for [[start end value] (runs (bytes/size (:prg rom)) #(bit-and 3 (bytes/at (:flags log) %)))
                :when (pos? value)]
            (str/join "\t" [(sequence-id rom) start end value])))))
+
+(defn bed
+  "A nes-cljs log as BED: a line for each row, named after what was seen and
+  its marks, as in `code:instruction,main`. The score is how many times a
+  JSR went there, up to the 1000 that BED allows."
+  [rom log]
+  (let [[_ & rows] (remove #(str/starts-with? % "#")
+                           (str/split-lines (files/table log {:sha1 (:sha1 rom) :mapper (:mapper rom)})))]
+    (lines
+     (for [row rows
+           :let [[offset size _ seen marks calls] (str/split row #"\t")
+                 start (parse-long offset)]]
+       (str/join "\t" [(sequence-id rom) start (+ start (parse-long size))
+                       (if (seq marks) (str seen ":" marks) seen)
+                       (min 1000 (parse-long calls)) "."])))))

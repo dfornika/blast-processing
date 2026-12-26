@@ -11,7 +11,7 @@ resemblances.
 
 ## What it does
 
-An emulator can record a **code/data log** (a `.cdl` file) while you play:
+An emulator can record a **code/data log** while you play:
 which bytes of the ROM ran as code, and which were read as data. Give this a
 ROM, and a log if you have one, and it writes:
 
@@ -20,15 +20,18 @@ ROM, and a log if you have one, and it writes:
 | `GAME.gff3` | where each subroutine is, what hardware it touches, and how much of it ran |
 | `GAME.faa` | each subroutine as a protein, one letter per instruction |
 | `GAME.bedgraph` | which parts of the ROM ran or were read (needs a log) |
+| `GAME.bed` | the log itself, instruction by instruction (needs a full log from nes-cljs) |
 
 None of them contains the ROM. ROMs and logs are kept out of git too.
 
 ```
-clojure -M:run annotate game.nes --cdl game.cdl
+clojure -M:run annotate game.nes --log game.code-log.tsv
 ```
 
-Logs can come from [nes-cljs](https://dfornika.github.io/nes-cljs/) (the
-Code tab's "Download .cdl"), FCEUX or Mesen 2.
+Logs can be `.cdl` files from FCEUX or Mesen 2, or the full log from
+[nes-cljs](https://dfornika.github.io/nes-cljs/) (the Code tab's "Download
+log"). The full log is the best one: it's the only one with both where
+subroutines start and where each bank was, and it counts calls.
 
 ## A subroutine as a protein
 
@@ -87,7 +90,7 @@ clojure -M:run benchmark ../nes-cljs/resources/public/roms/cartridj/{hopper,towe
 - **Logs only know what was played.** The rest is found by following the
   code, which can't see through jump tables.
 - **Big games are harder.** They swap banks of ROM in and out of the same
-  addresses. FCEUX's logs help with that. Mesen's don't say where a bank
+  addresses. nes-cljs's and FCEUX's logs help with that. Mesen's don't say where a bank
   was, so there it's a guess.
 - **Mesen's format** is read as its source code describes it. It hasn't been
   tried on a file from Mesen itself yet.

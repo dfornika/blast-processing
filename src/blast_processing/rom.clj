@@ -10,11 +10,6 @@
 (defn read-file ^bytes [path]
   (with-open [in (io/input-stream (io/file path))] (.readAllBytes in)))
 
-(defn- sha1 [^bytes array]
-  (->> (.digest (java.security.MessageDigest/getInstance "SHA-1") array)
-       (map #(format "%02x" %))
-       (apply str)))
-
 (defn parse
   "A game from the bytes of its .nes file. `id` is a short name for it."
   [id file]
@@ -26,8 +21,7 @@
     (when (< (bytes/size file) (+ start prg-size))
       (throw (ex-info (str id " is shorter than its header says") {:id id})))
     {:id id
-     ;; of everything after the header, so a fixed header doesn't change it
-     :sha1 (sha1 (bytes/slice file 16))
+     :sha1 (ines/rom-hash file)
      :mapper mapper
      :header-size start
      :bank-size (routines/region-size mapper)
