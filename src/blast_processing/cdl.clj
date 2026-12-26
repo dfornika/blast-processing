@@ -51,7 +51,9 @@
 ;; ---------------------------------------------------------------------------
 ;; Filling in what each kind of file leaves out
 
-(defn- instruction-at [prg i]
+(defn instruction-at
+  "The instruction at PRG offset `i`, wherever that is in CPU memory."
+  [prg i]
   (disasm/decode (fn [a] (let [j (+ i a)] (when (< j (bytes/size prg)) (bytes/at prg j)))) 0))
 
 (defn- instruction-starts

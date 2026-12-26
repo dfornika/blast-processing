@@ -88,6 +88,13 @@ little to go on, so only exact copies are listed, with no E-value.
 - `add-listing` adds games from
   [disassembly listings](https://github.com/cyneprepou4uk/NES-Games-Disassembly),
   with no ROM needed, and with names for the routines.
+- `add-atlas ROMATLAS ROMS` adds hundreds at once. A copy of
+  [ROMAtlas](https://github.com/weisserw/romatlas) has the maps, which say what's
+  code in each game, and you supply a folder of ROMs. We had ROMs for 204 of its
+  356 games. It takes a minute or two.
+- `add-metroid METROID.nes DISASSEMBLY` adds *Metroid*, with names, using a copy of
+  [this disassembly](https://github.com/nmikstas/metroid-disassembly).
+- Games can be in `.zip` files.
 - The collection is a folder with one text file for each game. **It has the
   games' machine code in it, so don't share it.** Git ignores the usual
   folder, `collection/`, but not one you choose with `--collection`.
@@ -100,6 +107,16 @@ little to go on, so only exact copies are listed, with no E-value.
   and *3* share, and how far back it goes.
 - [Scoring instructions](docs/scoring-instructions.md): a table like BLOSUM62, but
   learned from 6502 code.
+
+### Can the maps be trusted?
+
+ROMAtlas's maps are largely made by AI agents, and they don't mark where
+subroutines start. We work that out: if nothing nearby leads to some code, then
+something further off must call it. *Felix the Cat* has a map there and a
+disassembly made by hand, so we compared them. Of the subroutines with 8 or more
+instructions, we found 305 from the map and 301 from the disassembly. 254 start
+in the same place, and 235 of those are the same all through. Most of what we
+missed is in jump tables, where other code also leads.
 
 ## A subroutine as a protein
 

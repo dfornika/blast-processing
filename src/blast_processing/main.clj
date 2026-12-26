@@ -5,6 +5,7 @@
             [blast-processing.collection :as collection]
             [blast-processing.formats :as formats]
             [blast-processing.listings :as listings]
+            [blast-processing.maps :as maps]
             [blast-processing.matrix :as matrix]
             [blast-processing.race :as race]
             [blast-processing.rom :as rom]
@@ -30,6 +31,13 @@
   clojure -M:run add-listing FOLDER ...
       Add games from disassembly listings instead of ROMs: the folders of
       github.com/cyneprepou4uk/NES-Games-Disassembly.
+
+  clojure -M:run add-atlas ROMATLAS ROMS
+      Add every game that has a map in ROMATLAS, a copy of
+      github.com/weisserw/romatlas, and a ROM in the folder ROMS (.nes or .zip).
+
+  clojure -M:run add-metroid METROID.nes DISASSEMBLY
+      Add Metroid, using a copy of github.com/nmikstas/metroid-disassembly.
 
   clojure -M:run list
       The games in the collection.
@@ -108,7 +116,7 @@
 (defn- beside
   "The file next to the game at `path` with one of these extensions."
   [path extensions]
-  (first (filter #(.exists (io/file %)) (map #(str (str/replace path #"(?i)\.nes$" "") %) extensions))))
+  (first (filter #(.exists (io/file %)) (map #(str (str/replace path #"(?i)(\.nes)?(\.zip)?$" "") %) extensions))))
 
 (defn add [args]
   (let [[paths options] (parse-args args #{"--log" "--names" "--as" "--collection"})]
@@ -135,6 +143,31 @@
                   done (collection/add! (collection-dir options) rom log routines)]]
       (println (name done) (:id rom) (str "(" (count routines) " subroutines)")))))
 
+(defn add-atlas [args]
+  (let [[[atlas roms & extra] options] (parse-args args #{"--collection"})
+        _ (when (or (nil? roms) extra)
+            (throw (ex-info "add-atlas needs a copy of ROMAtlas, and a folder of ROMs" {:usage true})))
+        games (maps/atlas atlas roms)
+        ready (filter :load games)]
+    (when (empty? games) (throw (ex-info (str "There are no NES maps in " atlas) {})))
+    ;; a few at a time, as they're big
+    (doseq [some-games (partition-all 8 ready)
+            [id {:keys [rom log routines]}] (pmap (juxt :id #((:load %))) some-games)]
+      (try
+        (println (name (collection/add! (collection-dir options) rom log routines)) id
+                 (str "(" (count routines) " subroutines)"))
+        ;; the same game might be there from a listing or a log
+        (catch clojure.lang.ExceptionInfo e (println "skipped" id "-" (ex-message e)))))
+    (println (count ready) "of the" (count games) "games in ROMAtlas have a matching ROM in" roms)))
+
+(defn add-metroid [args]
+  (let [[[path folder & extra] options] (parse-args args #{"--collection"})
+        _ (when (or (nil? folder) extra)
+            (throw (ex-info "add-metroid needs the ROM, and the disassembly's folder" {:usage true})))
+        {:keys [rom log routines]} (maps/load-metroid "metroid" (rom/read-file path) folder)]
+    (println (name (collection/add! (collection-dir options) rom log routines))
+             "metroid" (str "(" (count routines) " subroutines)"))))
+
 (defn list-games [args]
   (let [[extra options] (parse-args args #{"--collection"})
         _ (when (seq extra) (throw (ex-info "list takes no games" {:usage true})))
@@ -147,6 +180,7 @@
                            (count (filter :name routines)) (case log
                                                              nil "no log"
                                                              :listing "from a listing"
+                                                             :map "from a map"
                                                              (str "log from " (name log))))))
         (println (count games) "games," (reduce + (map (comp count :routines) games)) "subroutines")))))
 
@@ -273,6 +307,8 @@
       "annotate" (annotate args)
       "add" (add args)
       "add-listing" (add-listing args)
+      "add-atlas" (add-atlas args)
+      "add-metroid" (add-metroid args)
       "list" (list-games args)
       "remove" (remove-game args)
       "search" (search args)
@@ -280,7 +316,7 @@
       "learn" (learn args)
       "race" (run-race args)
       "benchmark" (benchmark args)
-      (throw (ex-info "Say what to do: annotate, add, add-listing, list, remove, search, matrix, learn, race or benchmark" {:usage true})))
+      (throw (ex-info "Say what to do: annotate, add, add-listing, add-atlas, add-metroid, list, remove, search, matrix, learn, race or benchmark" {:usage true})))
     (shutdown-agents)
     (catch clojure.lang.ExceptionInfo e
       (binding [*out* *err*]
