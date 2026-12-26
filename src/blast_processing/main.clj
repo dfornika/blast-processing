@@ -2,10 +2,13 @@
   "The command line. See the readme."
   (:require [blast-processing.benchmark :as benchmark]
             [blast-processing.cdl :as cdl]
+            [blast-processing.collection :as collection]
             [blast-processing.formats :as formats]
             [blast-processing.rom :as rom]
+            [blast-processing.search :as search]
             [clojure.java.io :as io]
-            [clojure.string :as str]))
+            [clojure.string :as str]
+            [nes.bytes :as bytes]))
 
 (def usage
   "Usage:
@@ -14,6 +17,25 @@
       Write GAME.gff3 and GAME.faa, and with a log, GAME.bedgraph. The log can
       be a .cdl file from FCEUX or Mesen 2, or a full log from nes-cljs, which
       also makes GAME.bed.
+
+  clojure -M:run add GAME.nes ... [--log LOG] [--names GAME.debug.edn] [--as NAME]
+      Add games' subroutines to your collection. A log or names file beside
+      the game, with the same name, is used without asking.
+
+  clojure -M:run list
+      The games in the collection.
+
+  clojure -M:run remove NAME
+      Take a game out of it. The ROM isn't touched.
+
+  clojure -M:run search GAME:ROUTINE [--evalue 0.001] [--show 1] [--blast-bin DIR]
+      Where else does this subroutine appear? ROUTINE is a name, or a place
+      in the ROM as in hopper:00010. --show is how many to line up beside it.
+
+  clojure -M:run search GAME [--evalue 0.001] [--blast-bin DIR]
+      What does this game share with the others?
+
+  The collection is the folder called collection, or say --collection DIR.
 
   clojure -M:run benchmark GAME.nes GAME.nes ... [--blast-bin DIR]
       Search each game for the others' named routines with BLAST. Each game
@@ -30,8 +52,8 @@
             (throw (ex-info (str "Unknown option, or one with no value: " a) {:usage true})))
           :else (recur more (conj files a) options))))
 
-(defn- load-game [path log-path names-path]
-  (let [game (rom/load-rom path)
+(defn- load-game [path log-path names-path & [id]]
+  (let [game (rom/load-rom path id)
         log (when log-path (cdl/parse (rom/read-file log-path) game))]
     {:rom game :log log
      :routines (rom/find-routines game log (when names-path (rom/load-names names-path)))}))
@@ -51,6 +73,106 @@
     (write ".faa" (formats/protein-fasta routines))
     (when log (write ".bedgraph" (formats/bedgraph rom log)))
     (when (= :nes-cljs (:kind log)) (write ".bed" (formats/bed rom log)))))
+
+;; ---------------------------------------------------------------------------
+;; The collection
+
+(defn- collection-dir [options] (get options "--collection" "collection"))
+
+(defn- number-option [options option default]
+  (if-let [text (options option)]
+    (let [n (parse-double text)]
+      (if (and n (<= 0 n)) n (throw (ex-info (str option " needs a number") {:usage true}))))
+    default))
+
+(defn- beside
+  "The file next to the game at `path` with one of these extensions."
+  [path extensions]
+  (first (filter #(.exists (io/file %)) (map #(str (str/replace path #"(?i)\.nes$" "") %) extensions))))
+
+(defn add [args]
+  (let [[paths options] (parse-args args #{"--log" "--names" "--as" "--collection"})]
+    (when (empty? paths) (throw (ex-info "add needs a game" {:usage true})))
+    (when (and (next paths) (some options ["--log" "--names" "--as"]))
+      (throw (ex-info "--log, --names and --as are for one game at a time" {:usage true})))
+    (doseq [path paths
+            :let [log-path (or (options "--log")
+                               (beside path [".code-log.tsv" ".fceux.cdl" ".mesen.cdl" ".cdl"]))
+                  names-path (or (options "--names") (beside path [".debug.edn"]))
+                  {:keys [rom log routines]} (load-game path log-path names-path (options "--as"))
+                  done (collection/add! (collection-dir options) rom log routines)]]
+      (println (name done) (:id rom) (str "(" (count routines) " subroutines"
+                                          (when log-path (str ", log " log-path))
+                                          (when names-path (str ", names " names-path)) ")"))
+      (when (and (not log) (> (bytes/size (:prg rom)) 32768))
+        (println "  It's a big game that swaps banks of ROM, so without a log most of it can't be found.")))))
+
+(defn list-games [args]
+  (let [[extra options] (parse-args args #{"--collection"})
+        _ (when (seq extra) (throw (ex-info "list takes no games" {:usage true})))
+        games (collection/games (collection-dir options))]
+    (if (empty? games)
+      (println "The collection is empty. Put games in it with add.")
+      (do
+        (doseq [{:keys [id mapper log routines]} games]
+          (println (format "%-24s mapper %-3d %5d subroutines, %4d with names, %s" id mapper (count routines)
+                           (count (filter :name routines)) (if log (str "log from " (name log)) "no log"))))
+        (println (count games) "games," (reduce + (map (comp count :routines) games)) "subroutines")))))
+
+(defn remove-game [args]
+  (let [[[id & extra] options] (parse-args args #{"--collection"})]
+    (when (or (nil? id) extra) (throw (ex-info "remove takes one game's name" {:usage true})))
+    (collection/remove! (collection-dir options) id)
+    (println "removed" id)))
+
+(defn- search-routines
+  "Where else do these routines appear? Their own game counts too."
+  [games queries {:keys [bin evalue show]}]
+  (doseq [query queries
+          :let [hits (search/search bin [query] (mapcat :routines games) evalue)
+                names (into {} (for [g games]
+                                 [(:id g) (into {} (keep #(when (:name %) [(:cpu-addr %) (:name %)])) (:routines g))]))]]
+    (println (str (search/label query) ", " (count (:listing query)) " instructions"))
+    (when (< (count (:listing query)) search/shortest)
+      (println "It's too short to search for relatives of, so these are only copies."))
+    (if (empty? hits)
+      (println "Nothing like it in the collection.")
+      (doseq [hit hits] (println (format "  %-40s %s" (search/label (:found hit)) (search/describe hit)))))
+    (doseq [hit (take show hits)]
+      (println)
+      (run! println (search/side-by-side hit names)))))
+
+(defn- search-game
+  "What does this game share with each of the others?"
+  [games id {:keys [bin evalue]}]
+  (let [mine? #(= id (:id %))
+        queries (filter #(>= (count (:listing %)) search/shortest) (search/pick games id))
+        hits (search/search bin queries (mapcat :routines (remove mine? games)) evalue)]
+    (println id "has" (count queries) "subroutines of" search/shortest "instructions or more.")
+    (doseq [{other :id} (remove mine? games)
+            ;; hits come closest first, so the first for a routine is its best
+            :let [best (->> hits
+                            (filter #(= other (:game (:found %))))
+                            (group-by (comp :id :query))
+                            vals
+                            (map first)
+                            (sort-by #(or (:evalue %) ##Inf)))]]
+      (println (str "\n" other ": " (count best) " of them have a relative here"))
+      (doseq [hit best]
+        (println (format "  %-34s %-40s %s" (search/label (:query hit)) (search/label (:found hit))
+                         (search/describe hit)))))))
+
+(defn search [args]
+  (let [[[wanted & extra] options] (parse-args args #{"--evalue" "--show" "--blast-bin" "--collection"})
+        _ (when (or (nil? wanted) extra) (throw (ex-info "search takes one GAME or GAME:ROUTINE" {:usage true})))
+        games (collection/games (collection-dir options))
+        settings {:bin (options "--blast-bin")
+                  :evalue (number-option options "--evalue" 0.001)
+                  :show (number-option options "--show" 1)}
+        queries (search/pick games wanted)]
+    (if (re-find #"[:|]" wanted)
+      (search-routines games queries settings)
+      (search-game games wanted settings))))
 
 (defn benchmark [args]
   (let [[paths options] (parse-args args #{"--blast-bin"})
@@ -73,8 +195,12 @@
   (try
     (case command
       "annotate" (annotate args)
+      "add" (add args)
+      "list" (list-games args)
+      "remove" (remove-game args)
+      "search" (search args)
       "benchmark" (benchmark args)
-      (throw (ex-info "Say what to do: annotate or benchmark" {:usage true})))
+      (throw (ex-info "Say what to do: annotate, add, list, remove, search or benchmark" {:usage true})))
     (shutdown-agents)
     (catch clojure.lang.ExceptionInfo e
       (binding [*out* *err*]

@@ -33,6 +33,53 @@ Logs can be `.cdl` files from FCEUX or Mesen 2, or the full log from
 log"). The full log is the best one: it's the only one with both where
 subroutines start and where each bank was, and it counts calls.
 
+## Where else does this subroutine appear?
+
+Add games to a **collection**, then search it:
+
+```
+clojure -M:run add roms/*.nes
+clojure -M:run search hopper:read-pad
+```
+
+```
+hopper:00889 read-pad, 16 instructions
+  alienscape:008C5 read-pad                same bytes, E = 4e-08
+  catch:00804 read-pad                     same bytes, E = 4e-08
+  star-run:012C5 read-pad                  same bytes, E = 4e-08
+  tower:009F6 read-pad                     same bytes, E = 4e-08
+  ladder-sprite:00000 reset                15 of 15 the same (of 16 and 74), E = 1e-07
+```
+
+The last one is a surprise: that game has no `read-pad`, but its start-up code
+has the same 15 instructions pasted into the middle.
+
+The search then lines up the closest match beside the original. Here's part
+of one, from *Thwaite* and *Concentration Room*. `=` is the same instruction
+exactly, and `~` is the same but for an address or a constant:
+
+```
+  C60C  BEQ $C623                    =  D45F  BEQ $D476
+  C60E  LDA $056E                    ~  D461  LDA $03C6
+  C611  CLC                          =  D464  CLC
+```
+
+BLAST picks out the likely relatives, and then our own alignment, which sees
+whole instructions, lines them up. BLAST can't tell much from routines of
+fewer than 8 instructions, so for those only exact copies are listed.
+
+- `search GAME` compares a whole game with each of the others.
+- A routine with no name goes by its place in the ROM, as in `thwaite:00609`.
+- `list` and `remove GAME` do what they say.
+- A log or names file beside the game (`GAME.code-log.tsv`, `GAME.cdl`,
+  `GAME.debug.edn`) is picked up by `add`. Add a game again to use a longer log.
+- The collection is a folder with one text file for each game. **It has the
+  games' machine code in it, so don't share it.** Git ignores the usual
+  folder, `collection/`, but not one you choose with `--collection`.
+
+Searching needs BLAST+: `conda env create -f environment.yml`, then activate
+it, or say where it is with `--blast-bin`.
+
 ## A subroutine as a protein
 
 Proteins have 20 letters, so each stands for a kind of instruction. Addresses
@@ -77,7 +124,9 @@ for a routine the other game doesn't have, plain `blastp` still gave 10 a
 
 A first look at games by other people: *Concentration Room* and *Thwaite*
 have 15 significant hits between them. The strongest pairs a routine of 143
-instructions with one of 161, 92% the same, with an E-value of 10⁻⁹¹.
+instructions with one of 161, with an E-value of 10⁻⁹¹. *LJ65* has a version
+of it too. A small E-value isn't proof of a shared ancestor, though: some
+hits line up only a few instructions, so look at how many are the same.
 
 To run it, with BLAST+ from `conda env create -f environment.yml`:
 
@@ -90,8 +139,9 @@ clojure -M:run benchmark ../nes-cljs/resources/public/roms/cartridj/{hopper,towe
 - **Logs only know what was played.** The rest is found by following the
   code, which can't see through jump tables.
 - **Big games are harder.** They swap banks of ROM in and out of the same
-  addresses. nes-cljs's and FCEUX's logs help with that. Mesen's don't say where a bank
-  was, so there it's a guess.
+  addresses, and without a log most of the code can't be found. nes-cljs's and
+  FCEUX's logs help with that. Mesen's don't say where a bank was, so there
+  it's a guess.
 - **Mesen's format** is read as its source code describes it. It hasn't been
   tried on a file from Mesen itself yet.
 - **Mesen 1 and BizHawk** logs aren't supported.
