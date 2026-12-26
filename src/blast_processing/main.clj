@@ -5,8 +5,12 @@
             [blast-processing.collection :as collection]
             [blast-processing.formats :as formats]
             [blast-processing.listings :as listings]
+            [blast-processing.matrix :as matrix]
+            [blast-processing.race :as race]
             [blast-processing.rom :as rom]
             [blast-processing.search :as search]
+            [blast-processing.swaps :as swaps]
+            [clojure.edn :as edn]
             [clojure.java.io :as io]
             [clojure.string :as str]
             [nes.bytes :as bytes]))
@@ -41,6 +45,17 @@
       What does this game share with the others?
 
   The collection is the folder called collection, or say --collection DIR.
+
+  clojure -M:run matrix [--letters LETTERS.edn] [--out FILE]
+      The learned scores, as a table for letters like BLOSUM62. LETTERS.edn is
+      a spelling to use instead of ours, as in
+      {:lda \\K, [:lda :imm] \\R, [:lda :abs :picture] \\W}
+
+  clojure -M:run learn [--out FILE]
+      Count the swaps in the collection's games again. Takes a minute or two.
+
+  clojure -M:run race [--blosum BLOSUM62]
+      See how the learned scores do on companies they weren't learned from.
 
   clojure -M:run benchmark GAME.nes GAME.nes ... [--blast-bin DIR]
       Search each game for the others' named routines with BLAST. Each game
@@ -190,6 +205,52 @@
       (search-routines games queries settings)
       (search-game games wanted settings))))
 
+;; ---------------------------------------------------------------------------
+;; Learned scores
+
+(defn- output [options text]
+  (if-let [file (options "--out")]
+    (do (spit file text) (println "wrote" file))
+    (print text)))
+
+(defn- options-only [args known]
+  (let [[extra options] (parse-args args known)]
+    (when (seq extra) (throw (ex-info (str "Not expected: " (first extra)) {:usage true})))
+    options))
+
+(defn show-matrix [args]
+  (let [options (options-only args #{"--letters" "--out"})
+        letters (if-let [file (options "--letters")]
+                  (matrix/spelling-from (edn/read-string (slurp file)))
+                  matrix/our-letters)]
+    (output options (matrix/as-text (matrix/letter-scores (matrix/learned) letters)))))
+
+(defn- all-families [options]
+  (let [prepared (swaps/prepare (collection/games (collection-dir options)) swaps/shortest)
+        _ (when (empty? (:routines prepared)) (throw (ex-info "The collection is empty." {})))
+        families (swaps/families prepared)]
+    (binding [*out* *err*]
+      (println (count (:routines prepared)) "routines," (count families) "families"))
+    [prepared families]))
+
+(defn learn [args]
+  (let [options (options-only args #{"--collection" "--out"})
+        [prepared families] (all-families options)
+        {:keys [background swaps]} (swaps/learn prepared families)
+        rounded (fn [m] (str/join "\n  " (for [[k v] (sort-by (comp str key) m)]
+                                           (str (pr-str k) " " (format "%.6f" (double v))))))]
+    (output options (str ";; Made by `learn`. See blast-processing.swaps.\n"
+                         "{:background\n {" (rounded background) "}\n\n :swaps\n {" (rounded swaps) "}}\n"))))
+
+(defn run-race [args]
+  (let [options (options-only args #{"--collection" "--blosum"})
+        [prepared families] (all-families options)
+        {:keys [tries results]} (race/run prepared families (options "--blosum"))]
+    (doseq [[length found] results]
+      (println (str "\nFrom " length " instructions, the relative is found in " tries " tries:"))
+      (doseq [[name n] found]
+        (println (format "  %-28s %4d (%.0f%%)" name n (/ (* 100.0 n) tries)))))))
+
 (defn benchmark [args]
   (let [[paths options] (parse-args args #{"--blast-bin"})
         _ (when (< (count paths) 2) (throw (ex-info "benchmark needs at least two games" {:usage true})))
@@ -216,8 +277,11 @@
       "list" (list-games args)
       "remove" (remove-game args)
       "search" (search args)
+      "matrix" (show-matrix args)
+      "learn" (learn args)
+      "race" (run-race args)
       "benchmark" (benchmark args)
-      (throw (ex-info "Say what to do: annotate, add, add-listing, list, remove, search or benchmark" {:usage true})))
+      (throw (ex-info "Say what to do: annotate, add, add-listing, list, remove, search, matrix, learn, race or benchmark" {:usage true})))
     (shutdown-agents)
     (catch clojure.lang.ExceptionInfo e
       (binding [*out* *err*]
