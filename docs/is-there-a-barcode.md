@@ -55,7 +55,7 @@ The credits we used come from a list made by fans, and for some games it names t
 company behind the arcade original. The NES versions were often made by somebody
 else:
 
-| Game | Our list says | Its closest relative | Who really made it |
+| Game | Our list said | Its closest relative | Who really made it |
 |---|---|---|---|
 | *Super Off Road* | Leland | *A Nightmare on Elm Street*, by Rare | [Rare](https://en.wikipedia.org/wiki/Super_Off_Road) |
 | *Indy Heat* | Leland | *A Nightmare on Elm Street*, by Rare | [Rare](https://en.wikipedia.org/wiki/List_of_Rare_games) |
@@ -68,7 +68,8 @@ else:
 We'd counted every one of those as a failure. The code knew who wrote it.
 
 Studios like Micronics made games for other companies, and often weren't named.
-There may be more of them hiding in the list. A likeness alone isn't proof, though.
+We've since gone looking for more of them, and
+[found quite a few](ghost-writers.md). A likeness alone isn't proof, though.
 Code could also be licensed, copied from a manual, or carried by someone changing
 jobs.
 
@@ -82,5 +83,9 @@ jobs.
   used those.
 - **The same company** means the same developer or publisher. Only games with
   another by the same company in the collection are counted.
+- **These are the credits as we first had them.** With
+  [28 corrected](ghost-writers.md), reading the controllers scores 46%, music players
+  72% and the whole game 76%. But we used the matches to find those mistakes, so
+  that's not a fair test.
 - **It isn't a fair sample.** These are the games we happen to have ROMs and maps
   for. Better-known companies may be easier to match, as they have more games here.

@@ -18,10 +18,11 @@
  {
   "id": "720",
   "title": "720 Degrees",
-  "dev": null,
+  "dev": "Beam Software",
   "pub": "Mindscape",
   "year": "1989",
-  "art": "720 Degrees (USA)"
+  "art": "720 Degrees (USA)",
+  "listed": "Mindscape"
  },
  {
   "id": "abadox-the-deadly-inner-war",
@@ -130,18 +131,20 @@
  {
   "id": "arch-rivals-a-basketbrawl",
   "title": "Arch Rivals: A Basketbrawl!",
-  "dev": "Midway",
+  "dev": "Rare",
   "pub": "Acclaim",
   "year": "1990",
-  "art": "Arch Rivals - A Basketbrawl! (USA)"
+  "art": "Arch Rivals - A Basketbrawl! (USA)",
+  "listed": "Midway"
  },
  {
   "id": "arkanoid",
   "title": "Arkanoid",
-  "dev": "Taito",
+  "dev": "Atlus",
   "pub": "Taito",
   "year": "1987",
-  "art": "Arkanoid (USA)"
+  "art": "Arkanoid (USA)",
+  "listed": "Taito"
  },
  {
   "id": "astyanax",
@@ -154,10 +157,11 @@
  {
   "id": "attack-of-the-killer-tomatoes",
   "title": "Attack of the Killer Tomatoes",
-  "dev": "Imagineer",
+  "dev": "Imagineering",
   "pub": "THQ",
   "year": "1992",
-  "art": "Attack of the Killer Tomatoes (USA)"
+  "art": "Attack of the Killer Tomatoes (USA)",
+  "listed": "Imagineer"
  },
  {
   "id": "bad-dudes",
@@ -226,18 +230,20 @@
  {
   "id": "bases-loaded-4",
   "title": "Bases Loaded 4",
-  "dev": "Jaleco",
+  "dev": "Tose",
   "pub": "Jaleco",
   "year": "1993",
-  "art": "Bases Loaded 4 (USA)"
+  "art": "Bases Loaded 4 (USA)",
+  "listed": "Jaleco"
  },
  {
   "id": "bases-loaded-ii",
   "title": "Bases Loaded II: Second Season",
-  "dev": "Jaleco",
+  "dev": "Tose",
   "pub": "Jaleco",
   "year": "1990",
-  "art": "Bases Loaded II - Second Season (USA)"
+  "art": "Bases Loaded II - Second Season (USA)",
+  "listed": "Jaleco"
  },
  {
   "id": "batman-return-of-the-joker",
@@ -266,18 +272,20 @@
  {
   "id": "battle-of-olympus-the",
   "title": "The Battle of Olympus",
-  "dev": "Infinity Ward",
+  "dev": "Infinity",
   "pub": "Brøderbund Software",
   "year": "1989",
-  "art": "Battle of Olympus, The (USA)"
+  "art": "Battle of Olympus, The (USA)",
+  "listed": "Infinity Ward"
  },
  {
   "id": "battle-tank",
   "title": "Garry Kitchen's Battletank",
-  "dev": "Absolute Entertainment",
+  "dev": "Imagineering",
   "pub": "Absolute Entertainment",
   "year": "1990",
-  "art": "Garry Kitchen's Battletank (USA)"
+  "art": "Garry Kitchen's Battletank (USA)",
+  "listed": "Absolute Entertainment"
  },
  {
   "id": "battletoads-double-dragon-the-ultimate-team",
@@ -330,10 +338,11 @@
  {
   "id": "blue-marlin-the",
   "title": "The Blue Marlin",
-  "dev": "Hot-B",
+  "dev": "Mint",
   "pub": "Hot-B",
   "year": "1992",
-  "art": "Blue Marlin, The (USA)"
+  "art": "Blue Marlin, The (USA)",
+  "listed": "Hot-B"
  },
  {
   "id": "blues-brothers-the",
@@ -354,18 +363,20 @@
  {
   "id": "bonk-s-adventure",
   "title": "Bonk's Adventure",
-  "dev": "Red Company",
+  "dev": "A.I",
   "pub": "Hudson",
   "year": "1994",
-  "art": "Bonk's Adventure (USA)"
+  "art": "Bonk's Adventure (USA)",
+  "listed": "Red Company"
  },
  {
   "id": "boy-and-his-blob-a-trouble-on-blobolonia",
   "title": "David Crane's A Boy and His Blob: Trouble on Blobolonia",
-  "dev": "Imagineer",
+  "dev": "Imagineering",
   "pub": "Nintendo",
   "year": "1990",
-  "art": "David Crane's A Boy and His Blob - Trouble on Blobolonia (USA)"
+  "art": "David Crane's A Boy and His Blob - Trouble on Blobolonia (USA)",
+  "listed": "Imagineer"
  },
  {
   "id": "bubble-bobble",
@@ -394,10 +405,11 @@
  {
   "id": "burai-fighter",
   "title": "Burai Fighter",
-  "dev": "Disco",
+  "dev": "KID",
   "pub": "Nintendo",
   "year": "1990",
-  "art": "Burai Fighter (USA)"
+  "art": "Burai Fighter (USA)",
+  "listed": "Disco"
  },
  {
   "id": "cabal",
@@ -498,10 +510,11 @@
  {
   "id": "danny-sullivan-s-indy-heat",
   "title": "Danny Sullivan's Indy Heat",
-  "dev": "Leland Corp",
+  "dev": "Rare",
   "pub": "Tradewest",
   "year": "1992",
-  "art": "Danny Sullivan's Indy Heat (USA)"
+  "art": "Danny Sullivan's Indy Heat (USA)",
+  "listed": "Leland Corp"
  },
  {
   "id": "darkman",
@@ -682,10 +695,11 @@
  {
   "id": "dusty-diamond-s-all-star-softball",
   "title": "Dusty Diamond's All-Star Softball",
-  "dev": "Tonkin House",
+  "dev": "Tose",
   "pub": "Brøderbund Software",
   "year": "1990",
-  "art": "Dusty Diamond's All-Star Softball (USA)"
+  "art": "Dusty Diamond's All-Star Softball (USA)",
+  "listed": "Tonkin House"
  },
  {
   "id": "dynowarz-the-destruction-of-spondylus",
@@ -802,10 +816,11 @@
  {
   "id": "friday-the-13th",
   "title": "Friday the 13th",
-  "dev": "Pack In Video",
+  "dev": "Atlus",
   "pub": "LJN",
   "year": "1989",
-  "art": "Friday the 13th (USA)"
+  "art": "Friday the 13th (USA)",
+  "listed": "Pack In Video"
  },
  {
   "id": "g-i-joe-the-atlantis-factor",
@@ -906,26 +921,29 @@
  {
   "id": "ghosts-n-goblins",
   "title": "Ghosts'n Goblins",
-  "dev": "Capcom",
+  "dev": "Micronics",
   "pub": "Capcom",
   "year": "1986",
-  "art": "Ghosts'n Goblins (USA)"
+  "art": "Ghosts'n Goblins (USA)",
+  "listed": "Capcom"
  },
  {
   "id": "ghoul-school",
   "title": "Ghoul School",
-  "dev": "Imagineer",
+  "dev": "Imagineering",
   "pub": "Electro Brain Corp.",
   "year": "1992",
-  "art": "Ghoul School (USA)"
+  "art": "Ghoul School (USA)",
+  "listed": "Imagineer"
  },
  {
   "id": "goal",
   "title": "Goal!",
-  "dev": "Jaleco",
+  "dev": "Tose",
   "pub": "Jaleco",
   "year": "1989",
-  "art": "Goal! (USA)"
+  "art": "Goal! (USA)",
+  "listed": "Jaleco"
  },
  {
   "id": "gold-medal-challenge-92",
@@ -962,10 +980,11 @@
  {
   "id": "gotcha-the-sport",
   "title": "Gotcha!: The Sport!",
-  "dev": "LJN",
+  "dev": "Atlus",
   "pub": "LJN",
   "year": "1987",
-  "art": "Gotcha! - The Sport! (USA)"
+  "art": "Gotcha! - The Sport! (USA)",
+  "listed": "LJN"
  },
  {
   "id": "gradius",
@@ -1050,18 +1069,20 @@
  {
   "id": "heavy-shreddin",
   "title": "Heavy Shreddin'",
-  "dev": "Parker Brothers",
+  "dev": "Imagineering",
   "pub": "Parker Brothers",
   "year": "1990",
-  "art": "Heavy Shreddin' (USA)"
+  "art": "Heavy Shreddin' (USA)",
+  "listed": "Parker Brothers"
  },
  {
   "id": "home-alone-2-lost-in-new-york",
   "title": "Home Alone 2: Lost in New York",
-  "dev": "Imagineer",
+  "dev": "Imagineering",
   "pub": "THQ",
   "year": "1992",
-  "art": "Home Alone 2 - Lost in New York (USA)"
+  "art": "Home Alone 2 - Lost in New York (USA)",
+  "listed": "Imagineer"
  },
  {
   "id": "hook",
@@ -1090,10 +1111,11 @@
  {
   "id": "hudson-s-adventure-island-iii",
   "title": "Adventure Island III",
-  "dev": "Hudson Soft",
+  "dev": "Now Production",
   "pub": "Hudson",
   "year": "1992",
-  "art": "Adventure Island III (Europe) (Proto)"
+  "art": "Adventure Island III (Europe) (Proto)",
+  "listed": "Hudson Soft"
  },
  {
   "id": "hunt-for-red-october-the",
@@ -1146,10 +1168,11 @@
  {
   "id": "ikari-warriors-ii-victory-road",
   "title": "Ikari Warriors II: Victory Road",
-  "dev": "SNK",
+  "dev": "Micronics",
   "pub": "SNK",
   "year": "1988",
-  "art": "Ikari Warriors II- Victory Road (USA)"
+  "art": "Ikari Warriors II- Victory Road (USA)",
+  "listed": "SNK"
  },
  {
   "id": "ikari-warriors",
@@ -1226,10 +1249,11 @@
  {
   "id": "ivan-ironman-stewart-s-super-off-road",
   "title": "Ivan 'Ironman' Stewart's Super Off Road",
-  "dev": "Leland Corp",
+  "dev": "Rare",
   "pub": "Tradewest",
   "year": "1990",
-  "art": "Ivan 'Ironman' Stewart's Super Off Road (USA)"
+  "art": "Ivan 'Ironman' Stewart's Super Off Road (USA)",
+  "listed": "Leland Corp"
  },
  {
   "id": "jackie-chan-s-action-kung-fu",
@@ -1298,10 +1322,11 @@
  {
   "id": "jordan-vs-bird-one-on-one",
   "title": "Jordan vs Bird: One on One",
-  "dev": "Electronic Arts",
+  "dev": "Rare",
   "pub": "Milton Bradley Co.",
   "year": "1989",
-  "art": "Jordan vs Bird - One on One (USA)"
+  "art": "Jordan vs Bird - One on One (USA)",
+  "listed": "Electronic Arts"
  },
  {
   "id": "journey-to-silius",
@@ -1354,10 +1379,11 @@
  {
   "id": "kid-niki-radical-ninja",
   "title": "Kid Niki: Radical Ninja",
-  "dev": "Irem",
+  "dev": "Tose",
   "pub": "Data East",
   "year": "1987",
-  "art": "Kid Niki - Radical Ninja (USA)"
+  "art": "Kid Niki - Radical Ninja (USA)",
+  "listed": "Irem"
  },
  {
   "id": "king-s-knight",
@@ -1386,10 +1412,11 @@
  {
   "id": "kiwi-kraze-a-bird-brained-adventure",
   "title": "Kiwi Kraze: A Bird-Brained Adventure!",
-  "dev": "Taito",
+  "dev": "Software Creations",
   "pub": "Taito",
   "year": "1991",
-  "art": "Kiwi Kraze - A Bird-Brained Adventure! (USA)"
+  "art": "Kiwi Kraze - A Bird-Brained Adventure! (USA)",
+  "listed": "Taito"
  },
  {
   "id": "klash-ball",
@@ -1442,8 +1469,8 @@
  {
   "id": "last-ninja-the",
   "title": "The Last Ninja",
-  "dev": "Jaleco",
-  "pub": "Beam Software",
+  "dev": "Beam Software",
+  "pub": "Jaleco",
   "year": "1991",
   "art": "Last Ninja, The (USA)"
  },
@@ -1538,10 +1565,11 @@
  {
   "id": "mafat-conspiracy-golgo-13",
   "title": "The Mafat Conspiracy",
-  "dev": "Vic Tokai",
+  "dev": "Aicom",
   "pub": "Vic Tokai",
   "year": "1990",
-  "art": "Mafat Conspiracy, The (USA)"
+  "art": "Mafat Conspiracy, The (USA)",
+  "listed": "Vic Tokai"
  },
  {
   "id": "magic-of-scheherazade-the",
@@ -1562,10 +1590,11 @@
  {
   "id": "mappy-land",
   "title": "Mappy-Land",
-  "dev": "Taxan USA Corp.",
+  "dev": "Tose",
   "pub": "Namco",
   "year": "1989",
-  "art": "Mappy-Land (USA)"
+  "art": "Mappy-Land (USA)",
+  "listed": "Taxan USA Corp."
  },
  {
   "id": "mappy",
@@ -1578,10 +1607,11 @@
  {
   "id": "marble-madness",
   "title": "Marble Madness",
-  "dev": "Milton Bradley",
+  "dev": "Rare",
   "pub": "Atari",
   "year": "1989",
-  "art": "Marble Madness (USA)"
+  "art": "Marble Madness (USA)",
+  "listed": "Milton Bradley"
  },
  {
   "id": "mario-s-time-machine",
@@ -1690,18 +1720,20 @@
  {
   "id": "narc",
   "title": "NARC",
-  "dev": "Williams",
+  "dev": "Rare",
   "pub": "Acclaim",
   "year": "1990",
-  "art": "NARC (USA)"
+  "art": "NARC (USA)",
+  "listed": "Williams"
  },
  {
   "id": "nes-open-tournament-golf",
   "title": "NES Open Tournament Golf",
-  "dev": "Nintendo",
+  "dev": "HAL Laboratory",
   "pub": "Nintendo",
   "year": "1991",
-  "art": "NES Open Tournament Golf (USA)"
+  "art": "NES Open Tournament Golf (USA)",
+  "listed": "Nintendo"
  },
  {
   "id": "nightmare-on-elm-street-a",
@@ -1818,10 +1850,11 @@
  {
   "id": "son-son",
   "title": "Son Son",
-  "dev": "Capcom",
+  "dev": "Micronics",
   "pub": "Capcom",
   "year": "1986",
-  "art": "Son Son (Japan)"
+  "art": "Son Son (Japan)",
+  "listed": "Capcom"
  },
  {
   "id": "street-fighter-3",

@@ -94,11 +94,15 @@
                        (/ right tries)))]
     (/ (reduce + (repeatedly 100 share)) 100)))
 
-(defn- summary [closest makers]
-  (let [[right tries] (accuracy closest makers)
+(defn- summary
+  "How well a gene does, with companies as they were first listed, and again
+  now that we've corrected some."
+  [closest makers corrected]
+  (let [[right-now tries-now] (accuracy closest corrected)
+        [right tries] (accuracy closest makers)
         [sure-right sure-tries] (accuracy (into {} (filter #(>= (:likeness (val %)) 0.7)) closest) makers)]
     {:found (count closest) :right right :tries tries :luck (rounded (luck closest makers) 3)
-     :sureRight sure-right :sureTries sure-tries}))
+     :sureRight sure-right :sureTries sure-tries :rightNow right-now :triesNow tries-now}))
 
 (defn- job
   "What sort of instruction this is, as one letter."
@@ -146,6 +150,26 @@
                         (sort-by (juxt (comp - :runs) :game))
                         (take 8)
                         vec)]))))
+
+(def shared-pairs
+  "Pairs of games to show side by side: a studio's two games, and two that
+  only have a music player in common."
+  [["ghosts-n-goblins" "ikari-warriors"] ["blue-marlin-the" "crash-n-the-boys-street-challenge"]])
+
+(declare cells->banks cell)
+
+(defn- shared-map
+  "`game` as `game-map` draws it, with an x where it has code in runs that
+  `other` has too, and c for the rest of its code."
+  [game other]
+  (let [theirs (runs other)
+        shared (into #{} (for [r (:routines game)
+                               [shapes instructions] (map vector (partition run-length 1 (search/shapes r)) (partition run-length 1 (:listing r)))
+                               :when (theirs (hash shapes))
+                               i instructions]
+                           (quot (:prg-offset i) cell)))
+        code (into #{} (for [r (:routines game), i (:listing r)] (quot (:prg-offset i) cell)))]
+    (cells->banks (merge (zipmap code (repeat \c)) (zipmap shared (repeat \x))))))
 
 ;; ---------------------------------------------------------------------------
 ;; Trees
@@ -217,6 +241,13 @@
 
 (def ^:private cell "Bytes in each cell of a game's map." 64)
 
+(defn- cells->banks
+  "{cell letter} as a string for each 16 KB bank, with dots in the gaps."
+  [cells]
+  (let [per-bank (quot 16384 cell)]
+    (for [bank (range (inc (quot (reduce max 0 (keys cells)) per-bank)))]
+      (apply str (for [i (range per-bank)] (get cells (+ i (* bank per-bank)) \.))))))
+
 (defn- game-map
   "A string for each 16 KB bank, with a letter for every 64 bytes. A dot is
   data, or code we didn't find."
@@ -224,12 +255,8 @@
   (let [cells (reduce (fn [m {:keys [listing]}]
                         (let [kind (does listing)]
                           (reduce (fn [m {:keys [prg-offset]}] (update-in m [(quot prg-offset cell) kind] (fnil inc 0))) m listing)))
-                      {} routines)
-        banks (inc (quot (* cell (reduce max 0 (keys cells))) 16384))
-        per-bank (quot 16384 cell)]
-    (for [bank (range banks)]
-      (apply str (for [i (range per-bank)]
-                   (if-let [kinds (cells (+ i (* bank per-bank)))] (key (apply max-key val kinds)) \.))))))
+                      {} routines)]
+    (cells->banks (update-vals cells #(key (apply max-key val %))))))
 
 (def neighbourhoods
   "Where Capcom's sound code starts, in games that have the later kind."
@@ -268,16 +295,17 @@
   and `roms` a folder with the ROMs that `players` needs."
   [games credits roms]
   (let [by-id (into {} (map (juxt :id identity)) games)
-        makers (select-keys (makers credits) (keys by-id))
+        corrected (select-keys (makers credits) (keys by-id))
+        makers (select-keys (makers (map #(update % :dev (fn [dev] (get % :listed dev))) credits)) (keys by-id))
         by-routine (into {} (map (juxt :id identity)) (mapcat :routines games))
         sharing (sharing games)
         relatives (relatives sharing (keys by-id))
         closest (into {} (for [{:keys [id finds]} genes] [id (closest-by-gene games finds)]))
         whole (into {} (for [[id [best]] relatives :when best] [id {:game (:game best) :likeness 1}]))
-        capcom (sort (for [[id cs] makers :when (and (cs "Capcom") (<= 2 (count (filter #((get makers (:game %) #{}) "Capcom") (relatives id)))))] id))]
+        capcom (sort (for [[id cs] corrected :when (and (cs "Capcom") (<= 2 (count (filter #((get corrected (:game %) #{}) "Capcom") (relatives id)))))] id))]
     {"barcodes.json"
-     {:genes (concat (for [{:keys [id name]} genes] (merge {:id id :name name} (summary (closest id) makers)))
-                     [(assoc (dissoc (summary whole makers) :sureRight :sureTries) :id "whole" :name "The whole game")])
+     {:genes (concat (for [{:keys [id name]} genes] (merge {:id id :name name} (summary (closest id) makers corrected)))
+                     [(assoc (dissoc (summary whole makers corrected) :sureRight :sureTries) :id "whole" :name "The whole game")])
       :barcodes (into (sorted-map) (for [[game {other :game :keys [likeness routine]}] (closest "controllers")]
                                      [game (assoc (barcode routine) :closest other :likeness (rounded likeness 2))]))}
      "sharing.json"
@@ -289,6 +317,8 @@
                              [r (:game r)]))
       :players (player-tree roms)
       :capcom (tree/neighbour-joining (vec capcom) #(- 1 (overlap sharing %1 %2)))}
+     "shared.json" (for [[a b] shared-pairs :let [a (by-id a) b (by-id b)]]
+                     [{:game (:id a) :banks (shared-map a b)} {:game (:id b) :banks (shared-map b a)}])
      "synteny.json" (synteny by-id)
      "maps.json" (into (sorted-map) (for [g games] [(:id g) (game-map g)]))}))
 

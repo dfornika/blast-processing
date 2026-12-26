@@ -1,0 +1,26 @@
+---
+// Games whose credits we've corrected, by the studio that made them.
+import Box from './Box.astro';
+import { byCompany, gameHref, games } from '../lib/data';
+const studios = byCompany(games.filter((g) => g.listed && !/^(Imagineer|Infinity Ward)$/.test(g.listed)));
+const groups = studios.filter(([, gs]) => gs.length > 1);
+const single = studios.filter(([, gs]) => gs.length === 1);
+---
+<figure class="figure breakout">
+  {groups.map(([name, gs]) => (
+    <section>
+      <h3>{name}</h3>
+      <ul>{gs.map((g) => <li><a href={gameHref(g.id)}><Box game={g} width={92} /><b>{g.title}</b><small>Listed as {g.listed}</small></a></li>)}</ul>
+    </section>
+  ))}
+  <figcaption><strong>Who really made them.</strong> Under each game is the company our list had. We also corrected {single.map(([name, [g]], i) => <>{i > 0 && (i === single.length - 1 ? ' and ' : ', ')}<a href={gameHref(g.id)}>{g.title}</a> ({name})</>)}.</figcaption>
+</figure>
+<style>
+  section + section { margin-top: 1.5rem; padding-top: 1.2rem; border-top: 1px solid var(--line); }
+  ul { list-style: none; margin: .6rem 0 0; padding: 0; display: grid; gap: 1rem .8rem; grid-template-columns: repeat(auto-fill, minmax(5.6rem, 1fr)); }
+  a { font: 400 .8rem/1.25 var(--display); }
+  li a { color: var(--ink); text-decoration: none; display: grid; gap: .15rem; }
+  li a:hover b { text-decoration: underline; }
+  b { font-weight: 660; margin-top: .25rem; overflow-wrap: anywhere; } small { color: var(--soft); font-size: .76rem; }
+  figcaption a { font-size: inherit; }
+</style>

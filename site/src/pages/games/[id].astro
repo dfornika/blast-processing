@@ -25,6 +25,7 @@ const by = g.dev && g.pub && g.dev !== g.pub ? `Made by ${g.dev} for ${g.pub}` :
       <div>
         <h1>{g.title}</h1>
         <p>{by}{g.year && `, ${g.year}`}. We found {subroutines[g.id].toLocaleString('en')} subroutines in it.</p>
+        {g.listed && <p class="soft">The credits list we started from says {g.listed}. <a href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/stories/ghost-writers/`}>Why we changed it</a></p>}
         {partial && <p class="soft">We don't have a full map of this one, so parts of it are missing.</p>}
         {appears.length > 0 && <p>It's in {appears.map((s, i) => <>{i > 0 && ', '}<a href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/stories/${s.slug}/`}>{s.title}</a></>)}.</p>}
       </div>

@@ -5,7 +5,7 @@ import treesJson from '../data/trees.json';
 import syntenyJson from '../data/synteny.json';
 import mapsJson from '../data/maps.json';
 
-export interface Game { id: string; title: string; dev: string | null; pub: string | null; year: string | null; art: string | null }
+export interface Game { id: string; title: string; dev: string | null; pub: string | null; year: string | null; art: string | null; /** Who the credits list says, if we've corrected it. */ listed?: string | null }
 export interface Relative { game: string; runs: number; overlap: number }
 export interface Barcode { routine: string; jobs: string; start: number; closest: string; likeness: number }
 export interface Gene { id: string; name: string; found: number; right: number; tries: number; luck: number }
