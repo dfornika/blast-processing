@@ -112,7 +112,7 @@
           query (routine "g|1" registers)
           longer (routine "g|2" (concat registers [(sta 0x4011) (sta 0x4015)]))
           backwards (routine "g|3" (reverse registers))
-          indexed (routine "g|4" (map #(assoc % :mode :abx) registers))
+          indexed (routine "g|4" (map #(-> % (assoc :mode :abx) (assoc-in [:bytes 0] 0x9D)) registers))
           hits (with-redefs [blast/search (fn [_ _ _ & options]
                                             (when (some #{"-comp_based_stats"} options)
                                               (for [s ["g|1" "g|2" "g|3" "g|4"]] {:query "g|1" :subject s :evalue 1e-9})))]
