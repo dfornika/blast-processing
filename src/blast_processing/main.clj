@@ -9,6 +9,7 @@
             [blast-processing.matrix :as matrix]
             [blast-processing.race :as race]
             [blast-processing.rom :as rom]
+            [blast-processing.scan :as scan]
             [blast-processing.search :as search]
             [blast-processing.swaps :as swaps]
             [clojure.edn :as edn]
@@ -53,6 +54,9 @@
       What does this game share with the others?
 
   The collection is the folder called collection, or say --collection DIR.
+
+  clojure -M:run scan 'C9 FF F0 ?? 29 C0' ROMS
+      Look for some bytes in every ROM in a folder. ?? is any byte.
 
   clojure -M:run matrix [--letters LETTERS.edn] [--out FILE]
       The learned scores, as a table for letters like BLOSUM62. LETTERS.edn is
@@ -238,6 +242,16 @@
       (search-routines games queries settings)
       (search-game games wanted settings))))
 
+(defn scan-roms [args]
+  (let [[[pattern folder & extra] _] (parse-args args #{})
+        _ (when (or (nil? folder) extra)
+            (throw (ex-info "scan needs a pattern in quotes, and a folder of ROMs" {:usage true})))
+        {:keys [roms hits]} (scan/scan (scan/parse-pattern pattern) folder)]
+    (doseq [{:keys [name places]} hits]
+      (println (format "%-55s %s%s" name (str/join " " (map #(format "%05X" %) (take 8 places)))
+                       (if (> (count places) 8) " ..." ""))))
+    (println (count hits) "of" roms "ROMs")))
+
 ;; ---------------------------------------------------------------------------
 ;; Learned scores
 
@@ -312,11 +326,12 @@
       "list" (list-games args)
       "remove" (remove-game args)
       "search" (search args)
+      "scan" (scan-roms args)
       "matrix" (show-matrix args)
       "learn" (learn args)
       "race" (run-race args)
       "benchmark" (benchmark args)
-      (throw (ex-info "Say what to do: annotate, add, add-listing, add-atlas, add-metroid, list, remove, search, matrix, learn, race or benchmark" {:usage true})))
+      (throw (ex-info "Say what to do: annotate, add, add-listing, add-atlas, add-metroid, list, remove, search, scan, matrix, learn, race or benchmark" {:usage true})))
     (shutdown-agents)
     (catch clojure.lang.ExceptionInfo e
       (binding [*out* *err*]
