@@ -1,0 +1,933 @@
+;; Made by `learn`. See blast-processing.swaps.
+{:background
+ {[:adc :abs :ram] 0.000989
+  [:adc :abs :rom] 0.000093
+  [:adc :abx :ram] 0.001314
+  [:adc :abx :rom] 0.000285
+  [:adc :aby :ram] 0.000306
+  [:adc :aby :rom] 0.000695
+  [:adc :imm nil] 0.012829
+  [:adc :izy :ram] 0.000232
+  [:adc :zp :ram] 0.006203
+  [:adc :zpx :ram] 0.000490
+  [:and :abs :picture] 0.000008
+  [:and :abs :ram] 0.000174
+  [:and :abx :ram] 0.000149
+  [:and :abx :rom] 0.000077
+  [:and :aby :ram] 0.000100
+  [:and :aby :rom] 0.000088
+  [:and :imm nil] 0.025088
+  [:and :izy :ram] 0.000051
+  [:and :zp :ram] 0.000992
+  [:and :zpx :ram] 0.000043
+  [:arr :imm nil] 0.000010
+  [:asl :abs :ram] 0.000104
+  [:asl :abx :ram] 0.000016
+  [:asl :acc nil] 0.012145
+  [:asl :zp :ram] 0.001036
+  [:bcc :rel nil] 0.016629
+  [:bcs :rel nil] 0.014687
+  [:beq :rel nil] 0.036835
+  [:bit :abs :picture] 0.000258
+  [:bit :abs :ram] 0.000384
+  [:bit :abs :rom] 0.000054
+  [:bit :zp :ram] 0.000563
+  [:bmi :rel nil] 0.005422
+  [:bne :rel nil] 0.045974
+  [:bpl :rel nil] 0.008675
+  [:bvc :rel nil] 0.000183
+  [:bvs :rel nil] 0.000135
+  [:clc :imp nil] 0.017873
+  [:cld :imp nil] 0.000136
+  [:cli :imp nil] 0.000038
+  [:clv :imp nil] 0.000016
+  [:cmp :abs :picture] 0.000057
+  [:cmp :abs :ram] 0.001050
+  [:cmp :abs :rom] 0.000046
+  [:cmp :abx :ram] 0.000711
+  [:cmp :abx :rom] 0.000193
+  [:cmp :aby :ram] 0.000473
+  [:cmp :aby :rom] 0.000679
+  [:cmp :imm nil] 0.031969
+  [:cmp :izy :ram] 0.000221
+  [:cmp :zp :ram] 0.003019
+  [:cmp :zpx :ram] 0.000478
+  [:cpx :abs :ram] 0.000056
+  [:cpx :abs :rom] 0.000008
+  [:cpx :imm nil] 0.004578
+  [:cpx :zp :ram] 0.000401
+  [:cpy :abs :ram] 0.000098
+  [:cpy :imm nil] 0.003789
+  [:cpy :zp :ram] 0.000275
+  [:dec :abs :ram] 0.001347
+  [:dec :abx :ram] 0.001818
+  [:dec :zp :ram] 0.005279
+  [:dec :zpx :ram] 0.000458
+  [:dex :imp nil] 0.004788
+  [:dey :imp nil] 0.004636
+  [:eor :abs :ram] 0.000118
+  [:eor :abx :ram] 0.000122
+  [:eor :abx :rom] 0.000010
+  [:eor :aby :ram] 0.000014
+  [:eor :aby :rom] 0.000063
+  [:eor :imm nil] 0.003007
+  [:eor :izy :ram] 0.000013
+  [:eor :zp :ram] 0.000432
+  [:eor :zpx :ram] 0.000042
+  [:inc :abs :ram] 0.001861
+  [:inc :abs :rom] 0.000020
+  [:inc :abx :ram] 0.002156
+  [:inc :zp :ram] 0.007770
+  [:inc :zpx :ram] 0.000622
+  [:inx :imp nil] 0.007588
+  [:iny :imp nil] 0.015090
+  [:jmp :abs nil] 0.024403
+  [:jmp :ind nil] 0.000430
+  [:jsr :abs nil] 0.068177
+  [:lda :abs :controller] 0.000183
+  [:lda :abs :picture] 0.001173
+  [:lda :abs :ram] 0.017540
+  [:lda :abs :rom] 0.000542
+  [:lda :abs :sound] 0.000011
+  [:lda :abx :controller] 0.000056
+  [:lda :abx :ram] 0.023742
+  [:lda :abx :rom] 0.006767
+  [:lda :aby :ram] 0.006981
+  [:lda :aby :rom] 0.011820
+  [:lda :imm nil] 0.087043
+  [:lda :izx :ram] 0.000088
+  [:lda :izy :ram] 0.012954
+  [:lda :zp :ram] 0.055562
+  [:lda :zpx :ram] 0.009140
+  [:ldx :abs :picture] 0.000057
+  [:ldx :abs :ram] 0.001535
+  [:ldx :aby :ram] 0.000046
+  [:ldx :aby :rom] 0.000151
+  [:ldx :imm nil] 0.013888
+  [:ldx :zp :ram] 0.006796
+  [:ldx :zpy :ram] 0.000059
+  [:ldy :abs :picture] 0.000009
+  [:ldy :abs :ram] 0.001559
+  [:ldy :abs :rom] 0.000005
+  [:ldy :abx :ram] 0.001678
+  [:ldy :abx :rom] 0.000247
+  [:ldy :imm nil] 0.019809
+  [:ldy :zp :ram] 0.006425
+  [:ldy :zpx :ram] 0.000572
+  [:lsr :abs :ram] 0.000078
+  [:lsr :abx :ram] 0.000045
+  [:lsr :acc nil] 0.011820
+  [:lsr :zp :ram] 0.001269
+  [:lsr :zpx :ram] 0.000030
+  [:nop :imp nil] 0.000626
+  [:ora :abs :picture] 0.000010
+  [:ora :abs :ram] 0.000712
+  [:ora :abs :rom] 0.000017
+  [:ora :abx :controller] 0.000007
+  [:ora :abx :ram] 0.000447
+  [:ora :abx :rom] 0.000075
+  [:ora :aby :ram] 0.000125
+  [:ora :aby :rom] 0.000168
+  [:ora :imm nil] 0.003981
+  [:ora :izy :ram] 0.000137
+  [:ora :zp :ram] 0.002771
+  [:ora :zpx :ram] 0.000261
+  [:pha :imp nil] 0.006043
+  [:php :imp nil] 0.000347
+  [:pla :imp nil] 0.006508
+  [:plp :imp nil] 0.000368
+  [:rol :abs :ram] 0.000106
+  [:rol :abx :ram] 0.000065
+  [:rol :acc nil] 0.001020
+  [:rol :zp :ram] 0.001760
+  [:rol :zpx :ram] 0.000059
+  [:ror :abs :ram] 0.000093
+  [:ror :abx :ram] 0.000086
+  [:ror :acc nil] 0.000994
+  [:ror :zp :ram] 0.000986
+  [:ror :zpx :ram] 0.000114
+  [:rti :imp nil] 0.000123
+  [:rts :imp nil] 0.028180
+  [:sbc :abs :ram] 0.000998
+  [:sbc :abs :rom] 0.000105
+  [:sbc :abx :ram] 0.000834
+  [:sbc :abx :rom] 0.000153
+  [:sbc :aby :ram] 0.000359
+  [:sbc :aby :rom] 0.000320
+  [:sbc :imm nil] 0.005965
+  [:sbc :izx :ram] 0.000018
+  [:sbc :izy :ram] 0.000341
+  [:sbc :zp :ram] 0.003707
+  [:sbc :zpx :ram] 0.000354
+  [:sec :imp nil] 0.011127
+  [:sei :imp nil] 0.000171
+  [:slo :izx :ram] 0.000010
+  [:slo :zp :ram] 0.000008
+  [:sta :abs :controller] 0.000067
+  [:sta :abs :picture] 0.010813
+  [:sta :abs :ram] 0.023398
+  [:sta :abs :rom] 0.001146
+  [:sta :abs :sound] 0.001975
+  [:sta :abx :ram] 0.030305
+  [:sta :abx :rom] 0.000015
+  [:sta :abx :sound] 0.000338
+  [:sta :aby :ram] 0.008871
+  [:sta :aby :sound] 0.000199
+  [:sta :izx :ram] 0.000063
+  [:sta :izy :ram] 0.004726
+  [:sta :zp :ram] 0.082154
+  [:sta :zpx :ram] 0.007480
+  [:stx :abs :controller] 0.000144
+  [:stx :abs :picture] 0.000777
+  [:stx :abs :ram] 0.001140
+  [:stx :abs :rom] 0.000064
+  [:stx :abs :sound] 0.000142
+  [:stx :zp :ram] 0.003821
+  [:stx :zpy :ram] 0.000032
+  [:sty :abs :controller] 0.000044
+  [:sty :abs :picture] 0.000389
+  [:sty :abs :ram] 0.000843
+  [:sty :abs :rom] 0.000079
+  [:sty :abs :sound] 0.000127
+  [:sty :zp :ram] 0.004008
+  [:sty :zpx :ram] 0.000233
+  [:tax :imp nil] 0.006924
+  [:tay :imp nil] 0.009920
+  [:tsx :imp nil] 0.000080
+  [:txa :imp nil] 0.005082
+  [:txs :imp nil] 0.000254
+  [:tya :imp nil] 0.004262}
+
+ :swaps
+ {[[:adc :abs :ram] [:adc :abs :ram]] 3.333333
+  [[:adc :abs :ram] [:adc :imm nil]] 1.000000
+  [[:adc :abs :ram] [:adc :zp :ram]] 1.500000
+  [[:adc :abs :ram] [:lda :imm nil]] 0.500000
+  [[:adc :abx :ram] [:adc :abx :ram]] 12.000000
+  [[:adc :abx :ram] [:ldy :abx :ram]] 0.500000
+  [[:adc :abx :ram] [:sbc :abx :ram]] 1.000000
+  [[:adc :aby :ram] [:adc :aby :ram]] 4.000000
+  [[:adc :aby :rom] [:adc :aby :rom]] 6.000000
+  [[:adc :aby :rom] [:adc :imm nil]] 0.500000
+  [[:adc :aby :rom] [:adc :izy :ram]] 1.000000
+  [[:adc :aby :rom] [:adc :zp :ram]] 1.000000
+  [[:adc :imm nil] [:adc :abs :ram]] 1.000000
+  [[:adc :imm nil] [:adc :aby :rom]] 0.500000
+  [[:adc :imm nil] [:adc :imm nil]] 70.629167
+  [[:adc :imm nil] [:adc :zp :ram]] 2.416667
+  [[:adc :imm nil] [:adc :zpx :ram]] 1.000000
+  [[:adc :imm nil] [:bpl :rel nil]] 0.500000
+  [[:adc :imm nil] [:inx :imp nil]] 0.500000
+  [[:adc :imm nil] [:jsr :abs nil]] 0.250000
+  [[:adc :imm nil] [:lda :abx :ram]] 0.333333
+  [[:adc :imm nil] [:lda :imm nil]] 0.500000
+  [[:adc :imm nil] [:sbc :abx :ram]] 0.166667
+  [[:adc :imm nil] [:sbc :imm nil]] 7.770833
+  [[:adc :imm nil] [:sbc :zp :ram]] 0.500000
+  [[:adc :izy :ram] [:adc :aby :rom]] 1.000000
+  [[:adc :izy :ram] [:adc :izy :ram]] 1.000000
+  [[:adc :zp :ram] [:adc :abs :ram]] 1.500000
+  [[:adc :zp :ram] [:adc :aby :rom]] 1.000000
+  [[:adc :zp :ram] [:adc :imm nil]] 2.416667
+  [[:adc :zp :ram] [:adc :zp :ram]] 47.500000
+  [[:adc :zp :ram] [:adc :zpx :ram]] 0.500000
+  [[:adc :zp :ram] [:sbc :imm nil]] 0.500000
+  [[:adc :zp :ram] [:sbc :zp :ram]] 0.833333
+  [[:adc :zpx :ram] [:adc :imm nil]] 1.000000
+  [[:adc :zpx :ram] [:adc :zp :ram]] 0.500000
+  [[:and :abx :ram] [:and :abx :ram]] 2.000000
+  [[:and :aby :ram] [:and :aby :ram]] 3.000000
+  [[:and :imm nil] [:and :imm nil]] 106.610714
+  [[:and :imm nil] [:and :zp :ram]] 1.000000
+  [[:and :imm nil] [:asl :acc nil]] 0.125000
+  [[:and :imm nil] [:beq :rel nil]] 0.500000
+  [[:and :imm nil] [:cmp :imm nil]] 1.687500
+  [[:and :imm nil] [:cpx :imm nil]] 0.166667
+  [[:and :imm nil] [:eor :zp :ram]] 1.500000
+  [[:and :imm nil] [:inc :zp :ram]] 0.500000
+  [[:and :imm nil] [:jmp :abs nil]] 0.500000
+  [[:and :imm nil] [:jsr :abs nil]] 0.229167
+  [[:and :imm nil] [:lda :abx :ram]] 1.125000
+  [[:and :imm nil] [:lda :imm nil]] 0.200000
+  [[:and :imm nil] [:lda :zpx :ram]] 0.162500
+  [[:and :imm nil] [:lsr :acc nil]] 0.500000
+  [[:and :imm nil] [:ora :imm nil]] 1.062500
+  [[:and :imm nil] [:sbc :imm nil]] 0.062500
+  [[:and :imm nil] [:tay :imp nil]] 0.700000
+  [[:and :imm nil] [:txa :imp nil]] 0.200000
+  [[:and :zp :ram] [:and :imm nil]] 1.000000
+  [[:asl :acc nil] [:and :imm nil]] 0.125000
+  [[:asl :acc nil] [:asl :acc nil]] 77.106845
+  [[:asl :acc nil] [:asl :zp :ram]] 0.500000
+  [[:asl :acc nil] [:beq :rel nil]] 0.250000
+  [[:asl :acc nil] [:bne :rel nil]] 0.500000
+  [[:asl :acc nil] [:inc :abs :ram]] 0.250000
+  [[:asl :acc nil] [:lda :imm nil]] 1.000000
+  [[:asl :acc nil] [:lda :izy :ram]] 0.250000
+  [[:asl :acc nil] [:lda :zp :ram]] 1.250000
+  [[:asl :acc nil] [:rol :zp :ram]] 0.500000
+  [[:asl :acc nil] [:ror :zp :ram]] 0.500000
+  [[:asl :acc nil] [:sbc :imm nil]] 0.015625
+  [[:asl :acc nil] [:sbc :zp :ram]] 0.500000
+  [[:asl :acc nil] [:sec :imp nil]] 0.500000
+  [[:asl :acc nil] [:sta :abs :sound]] 0.500000
+  [[:asl :acc nil] [:sta :zp :ram]] 0.500000
+  [[:asl :zp :ram] [:asl :acc nil]] 0.500000
+  [[:asl :zp :ram] [:asl :zp :ram]] 4.000000
+  [[:asl :zp :ram] [:lda :zp :ram]] 0.500000
+  [[:asl :zp :ram] [:lsr :zp :ram]] 0.500000
+  [[:asl :zp :ram] [:ror :zp :ram]] 0.500000
+  [[:bcc :rel nil] [:bcc :rel nil]] 80.552976
+  [[:bcc :rel nil] [:bcs :rel nil]] 8.308631
+  [[:bcc :rel nil] [:beq :rel nil]] 1.963542
+  [[:bcc :rel nil] [:bne :rel nil]] 1.681250
+  [[:bcc :rel nil] [:iny :imp nil]] 0.125000
+  [[:bcc :rel nil] [:jsr :abs nil]] 0.115625
+  [[:bcc :rel nil] [:rts :imp nil]] 0.500000
+  [[:bcc :rel nil] [:sta :zp :ram]] 0.500000
+  [[:bcs :rel nil] [:bcc :rel nil]] 8.308631
+  [[:bcs :rel nil] [:bcs :rel nil]] 73.854167
+  [[:bcs :rel nil] [:beq :rel nil]] 2.291667
+  [[:bcs :rel nil] [:bne :rel nil]] 1.048214
+  [[:bcs :rel nil] [:inc :zp :ram]] 0.125000
+  [[:bcs :rel nil] [:jmp :abs nil]] 0.500000
+  [[:bcs :rel nil] [:lda :imm nil]] 0.500000
+  [[:bcs :rel nil] [:ldy :imm nil]] 0.500000
+  [[:bcs :rel nil] [:rts :imp nil]] 0.500000
+  [[:bcs :rel nil] [:sta :aby :ram]] 0.500000
+  [[:bcs :rel nil] [:tay :imp nil]] 0.250000
+  [[:beq :rel nil] [:and :imm nil]] 0.500000
+  [[:beq :rel nil] [:asl :acc nil]] 0.250000
+  [[:beq :rel nil] [:bcc :rel nil]] 1.963542
+  [[:beq :rel nil] [:bcs :rel nil]] 2.291667
+  [[:beq :rel nil] [:beq :rel nil]] 88.282738
+  [[:beq :rel nil] [:bmi :rel nil]] 1.125000
+  [[:beq :rel nil] [:bne :rel nil]] 8.950000
+  [[:beq :rel nil] [:bpl :rel nil]] 0.333333
+  [[:beq :rel nil] [:clc :imp nil]] 0.500000
+  [[:beq :rel nil] [:inc :zp :ram]] 1.000000
+  [[:beq :rel nil] [:jsr :abs nil]] 1.166667
+  [[:beq :rel nil] [:sta :abs :ram]] 0.125000
+  [[:beq :rel nil] [:sta :aby :ram]] 0.500000
+  [[:beq :rel nil] [:sta :zp :ram]] 0.506250
+  [[:bit :abs :ram] [:bit :abs :ram]] 4.000000
+  [[:bit :zp :ram] [:bit :zp :ram]] 4.000000
+  [[:bmi :rel nil] [:beq :rel nil]] 1.125000
+  [[:bmi :rel nil] [:bmi :rel nil]] 17.503571
+  [[:bmi :rel nil] [:bne :rel nil]] 1.000000
+  [[:bmi :rel nil] [:bpl :rel nil]] 1.300000
+  [[:bmi :rel nil] [:jsr :abs nil]] 0.100000
+  [[:bmi :rel nil] [:sta :zp :ram]] 0.166667
+  [[:bne :rel nil] [:asl :acc nil]] 0.500000
+  [[:bne :rel nil] [:bcc :rel nil]] 1.681250
+  [[:bne :rel nil] [:bcs :rel nil]] 1.048214
+  [[:bne :rel nil] [:beq :rel nil]] 8.950000
+  [[:bne :rel nil] [:bmi :rel nil]] 1.000000
+  [[:bne :rel nil] [:bne :rel nil]] 138.210714
+  [[:bne :rel nil] [:bpl :rel nil]] 0.250000
+  [[:bne :rel nil] [:clc :imp nil]] 0.500000
+  [[:bne :rel nil] [:jmp :abs nil]] 1.000000
+  [[:bne :rel nil] [:jsr :abs nil]] 1.200000
+  [[:bne :rel nil] [:lda :aby :rom]] 0.250000
+  [[:bne :rel nil] [:lda :zp :ram]] 0.250000
+  [[:bne :rel nil] [:ora :imm nil]] 0.166667
+  [[:bne :rel nil] [:rol :zp :ram]] 0.500000
+  [[:bne :rel nil] [:rts :imp nil]] 1.500000
+  [[:bne :rel nil] [:sta :abx :ram]] 0.500000
+  [[:bne :rel nil] [:sta :izy :ram]] 0.666667
+  [[:bne :rel nil] [:sta :zp :ram]] 0.125000
+  [[:bne :rel nil] [:sta :zpx :ram]] 0.500000
+  [[:bne :rel nil] [:tay :imp nil]] 0.750000
+  [[:bpl :rel nil] [:adc :imm nil]] 0.500000
+  [[:bpl :rel nil] [:beq :rel nil]] 0.333333
+  [[:bpl :rel nil] [:bmi :rel nil]] 1.300000
+  [[:bpl :rel nil] [:bne :rel nil]] 0.250000
+  [[:bpl :rel nil] [:bpl :rel nil]] 34.658333
+  [[:bpl :rel nil] [:jmp :abs nil]] 0.006250
+  [[:bpl :rel nil] [:sta :zp :ram]] 0.006250
+  [[:bvs :rel nil] [:bvs :rel nil]] 1.000000
+  [[:clc :imp nil] [:beq :rel nil]] 0.500000
+  [[:clc :imp nil] [:bne :rel nil]] 0.500000
+  [[:clc :imp nil] [:clc :imp nil]] 103.600595
+  [[:clc :imp nil] [:cmp :imm nil]] 0.500000
+  [[:clc :imp nil] [:dec :abs :ram]] 0.250000
+  [[:clc :imp nil] [:inx :imp nil]] 0.500000
+  [[:clc :imp nil] [:lda :aby :ram]] 0.250000
+  [[:clc :imp nil] [:lda :imm nil]] 0.166667
+  [[:clc :imp nil] [:sec :imp nil]] 6.145833
+  [[:clc :imp nil] [:sta :abx :ram]] 0.500000
+  [[:clc :imp nil] [:sta :zp :ram]] 0.666667
+  [[:clc :imp nil] [:stx :zp :ram]] 0.166667
+  [[:clv :imp nil] [:clv :imp nil]] 1.000000
+  [[:cmp :abs :ram] [:cmp :abs :ram]] 3.000000
+  [[:cmp :abs :ram] [:cmp :zpx :ram]] 0.500000
+  [[:cmp :abx :ram] [:cmp :abx :ram]] 4.625000
+  [[:cmp :abx :ram] [:lda :abx :ram]] 0.500000
+  [[:cmp :abx :rom] [:cpy :imm nil]] 0.500000
+  [[:cmp :aby :rom] [:cmp :aby :rom]] 2.000000
+  [[:cmp :imm nil] [:and :imm nil]] 1.687500
+  [[:cmp :imm nil] [:clc :imp nil]] 0.500000
+  [[:cmp :imm nil] [:cmp :imm nil]] 99.812500
+  [[:cmp :imm nil] [:cmp :zp :ram]] 1.750000
+  [[:cmp :imm nil] [:cpx :imm nil]] 1.500000
+  [[:cmp :imm nil] [:dec :zp :ram]] 1.000000
+  [[:cmp :imm nil] [:jsr :abs nil]] 0.500000
+  [[:cmp :imm nil] [:lda :aby :rom]] 0.200000
+  [[:cmp :imm nil] [:lda :izy :ram]] 0.006250
+  [[:cmp :imm nil] [:sbc :imm nil]] 1.000000
+  [[:cmp :imm nil] [:sta :zp :ram]] 0.250000
+  [[:cmp :imm nil] [:sta :zpx :ram]] 0.500000
+  [[:cmp :zp :ram] [:cmp :imm nil]] 1.750000
+  [[:cmp :zp :ram] [:cmp :zp :ram]] 11.880357
+  [[:cmp :zp :ram] [:cpx :imm nil]] 0.166667
+  [[:cmp :zp :ram] [:ora :imm nil]] 0.166667
+  [[:cmp :zpx :ram] [:cmp :abs :ram]] 0.500000
+  [[:cmp :zpx :ram] [:cmp :zpx :ram]] 1.375000
+  [[:cpx :imm nil] [:and :imm nil]] 0.166667
+  [[:cpx :imm nil] [:cmp :imm nil]] 1.500000
+  [[:cpx :imm nil] [:cmp :zp :ram]] 0.166667
+  [[:cpx :imm nil] [:cpx :imm nil]] 16.095833
+  [[:cpx :imm nil] [:dex :imp nil]] 0.500000
+  [[:cpx :imm nil] [:lda :zp :ram]] 1.000000
+  [[:cpx :imm nil] [:ora :imm nil]] 0.166667
+  [[:cpx :zp :ram] [:cpx :zp :ram]] 3.000000
+  [[:cpx :zp :ram] [:dex :imp nil]] 0.500000
+  [[:cpy :imm nil] [:cmp :abx :rom]] 0.500000
+  [[:cpy :imm nil] [:cpy :imm nil]] 9.616964
+  [[:cpy :imm nil] [:cpy :zp :ram]] 0.500000
+  [[:cpy :imm nil] [:dey :imp nil]] 0.333333
+  [[:cpy :imm nil] [:sta :zp :ram]] 0.015625
+  [[:cpy :zp :ram] [:cpy :imm nil]] 0.500000
+  [[:cpy :zp :ram] [:cpy :zp :ram]] 2.000000
+  [[:dec :abs :ram] [:clc :imp nil]] 0.250000
+  [[:dec :abs :ram] [:dec :abs :ram]] 2.000000
+  [[:dec :abs :ram] [:inc :abs :ram]] 0.500000
+  [[:dec :abs :ram] [:jmp :abs nil]] 0.250000
+  [[:dec :abs :ram] [:jsr :abs nil]] 0.250000
+  [[:dec :abs :ram] [:sta :abs :ram]] 0.250000
+  [[:dec :abx :ram] [:dec :abx :ram]] 4.300000
+  [[:dec :abx :ram] [:inc :abx :ram]] 1.000000
+  [[:dec :zp :ram] [:cmp :imm nil]] 1.000000
+  [[:dec :zp :ram] [:dec :zp :ram]] 17.512500
+  [[:dec :zp :ram] [:dex :imp nil]] 2.500000
+  [[:dec :zp :ram] [:inc :zp :ram]] 1.006250
+  [[:dec :zp :ram] [:jsr :abs nil]] 0.500000
+  [[:dec :zp :ram] [:ldx :zp :ram]] 0.125000
+  [[:dec :zpx :ram] [:lda :abx :ram]] 0.500000
+  [[:dex :imp nil] [:cpx :imm nil]] 0.500000
+  [[:dex :imp nil] [:cpx :zp :ram]] 0.500000
+  [[:dex :imp nil] [:dec :zp :ram]] 2.500000
+  [[:dex :imp nil] [:dex :imp nil]] 12.783333
+  [[:dex :imp nil] [:dey :imp nil]] 0.500000
+  [[:dey :imp nil] [:cpy :imm nil]] 0.333333
+  [[:dey :imp nil] [:dex :imp nil]] 0.500000
+  [[:dey :imp nil] [:dey :imp nil]] 22.812500
+  [[:dey :imp nil] [:ldy :imm nil]] 0.500000
+  [[:eor :imm nil] [:eor :imm nil]] 11.012500
+  [[:eor :zp :ram] [:and :imm nil]] 1.500000
+  [[:eor :zp :ram] [:eor :zp :ram]] 3.000000
+  [[:inc :abs :ram] [:asl :acc nil]] 0.250000
+  [[:inc :abs :ram] [:dec :abs :ram]] 0.500000
+  [[:inc :abs :ram] [:inc :abs :ram]] 3.085714
+  [[:inc :abx :ram] [:dec :abx :ram]] 1.000000
+  [[:inc :abx :ram] [:inc :abx :ram]] 12.500000
+  [[:inc :abx :ram] [:sta :abx :ram]] 0.006250
+  [[:inc :zp :ram] [:and :imm nil]] 0.500000
+  [[:inc :zp :ram] [:bcs :rel nil]] 0.125000
+  [[:inc :zp :ram] [:beq :rel nil]] 1.000000
+  [[:inc :zp :ram] [:dec :zp :ram]] 1.006250
+  [[:inc :zp :ram] [:inc :zp :ram]] 27.137500
+  [[:inc :zp :ram] [:inx :imp nil]] 1.000000
+  [[:inc :zp :ram] [:iny :imp nil]] 1.250000
+  [[:inc :zp :ram] [:sec :imp nil]] 0.500000
+  [[:inc :zp :ram] [:sta :abs :rom]] 0.500000
+  [[:inc :zp :ram] [:sta :zp :ram]] 1.000000
+  [[:inc :zpx :ram] [:inc :zpx :ram]] 1.656250
+  [[:inc :zpx :ram] [:lda :imm nil]] 0.109375
+  [[:inc :zpx :ram] [:ldx :zp :ram]] 0.437500
+  [[:inx :imp nil] [:adc :imm nil]] 0.500000
+  [[:inx :imp nil] [:clc :imp nil]] 0.500000
+  [[:inx :imp nil] [:inc :zp :ram]] 1.000000
+  [[:inx :imp nil] [:inx :imp nil]] 37.358333
+  [[:inx :imp nil] [:iny :imp nil]] 1.833333
+  [[:inx :imp nil] [:tax :imp nil]] 0.500000
+  [[:inx :imp nil] [:txa :imp nil]] 0.500000
+  [[:iny :imp nil] [:bcc :rel nil]] 0.125000
+  [[:iny :imp nil] [:inc :zp :ram]] 1.250000
+  [[:iny :imp nil] [:inx :imp nil]] 1.833333
+  [[:iny :imp nil] [:iny :imp nil]] 86.918750
+  [[:iny :imp nil] [:jsr :abs nil]] 0.500000
+  [[:iny :imp nil] [:lda :aby :ram]] 1.000000
+  [[:iny :imp nil] [:lda :imm nil]] 0.015625
+  [[:iny :imp nil] [:ldx :imm nil]] 0.062500
+  [[:iny :imp nil] [:ldy :imm nil]] 0.093750
+  [[:iny :imp nil] [:lsr :acc nil]] 0.500000
+  [[:iny :imp nil] [:sbc :zpx :ram]] 0.500000
+  [[:jmp :abs nil] [:and :imm nil]] 0.500000
+  [[:jmp :abs nil] [:bcs :rel nil]] 0.500000
+  [[:jmp :abs nil] [:bne :rel nil]] 1.000000
+  [[:jmp :abs nil] [:bpl :rel nil]] 0.006250
+  [[:jmp :abs nil] [:dec :abs :ram]] 0.250000
+  [[:jmp :abs nil] [:jmp :abs nil]] 41.554167
+  [[:jmp :abs nil] [:jsr :abs nil]] 0.333333
+  [[:jmp :abs nil] [:lda :abx :ram]] 1.000000
+  [[:jmp :abs nil] [:lda :imm nil]] 0.500000
+  [[:jmp :abs nil] [:rts :imp nil]] 1.000000
+  [[:jmp :abs nil] [:sta :zp :ram]] 0.500000
+  [[:jmp :abs nil] [:stx :zp :ram]] 0.250000
+  [[:jmp :ind nil] [:jmp :ind nil]] 3.000000
+  [[:jsr :abs nil] [:adc :imm nil]] 0.250000
+  [[:jsr :abs nil] [:and :imm nil]] 0.229167
+  [[:jsr :abs nil] [:bcc :rel nil]] 0.115625
+  [[:jsr :abs nil] [:beq :rel nil]] 1.166667
+  [[:jsr :abs nil] [:bmi :rel nil]] 0.100000
+  [[:jsr :abs nil] [:bne :rel nil]] 1.200000
+  [[:jsr :abs nil] [:cmp :imm nil]] 0.500000
+  [[:jsr :abs nil] [:dec :abs :ram]] 0.250000
+  [[:jsr :abs nil] [:dec :zp :ram]] 0.500000
+  [[:jsr :abs nil] [:iny :imp nil]] 0.500000
+  [[:jsr :abs nil] [:jmp :abs nil]] 0.333333
+  [[:jsr :abs nil] [:jsr :abs nil]] 236.779762
+  [[:jsr :abs nil] [:lda :abs :ram]] 0.500000
+  [[:jsr :abs nil] [:lda :abx :rom]] 0.062500
+  [[:jsr :abs nil] [:lda :imm nil]] 0.015625
+  [[:jsr :abs nil] [:lda :izy :ram]] 0.500000
+  [[:jsr :abs nil] [:lda :zp :ram]] 1.000000
+  [[:jsr :abs nil] [:ldx :zp :ram]] 1.000000
+  [[:jsr :abs nil] [:ldy :abs :ram]] 0.500000
+  [[:jsr :abs nil] [:rts :imp nil]] 0.583333
+  [[:jsr :abs nil] [:sbc :imm nil]] 0.750000
+  [[:jsr :abs nil] [:sec :imp nil]] 0.500000
+  [[:jsr :abs nil] [:sta :abs :ram]] 0.014286
+  [[:jsr :abs nil] [:sta :abx :ram]] 2.237500
+  [[:jsr :abs nil] [:sta :aby :ram]] 0.200000
+  [[:jsr :abs nil] [:sta :zp :ram]] 1.483333
+  [[:jsr :abs nil] [:sta :zpx :ram]] 1.600000
+  [[:jsr :abs nil] [:tax :imp nil]] 0.500000
+  [[:jsr :abs nil] [:tay :imp nil]] 0.225000
+  [[:lda :abs :picture] [:lda :abs :picture]] 4.500000
+  [[:lda :abs :picture] [:lda :izy :ram]] 0.500000
+  [[:lda :abs :picture] [:ldy :imm nil]] 0.083333
+  [[:lda :abs :ram] [:jsr :abs nil]] 0.500000
+  [[:lda :abs :ram] [:lda :abs :ram]] 50.195238
+  [[:lda :abs :ram] [:lda :abx :ram]] 0.916667
+  [[:lda :abs :ram] [:lda :abx :rom]] 1.000000
+  [[:lda :abs :ram] [:lda :aby :ram]] 0.166667
+  [[:lda :abs :ram] [:lda :imm nil]] 2.833333
+  [[:lda :abs :ram] [:lda :izy :ram]] 3.833333
+  [[:lda :abs :ram] [:lda :zp :ram]] 7.343750
+  [[:lda :abs :ram] [:ldy :imm nil]] 0.187500
+  [[:lda :abs :rom] [:lda :aby :rom]] 1.000000
+  [[:lda :abx :ram] [:adc :imm nil]] 0.333333
+  [[:lda :abx :ram] [:and :imm nil]] 1.125000
+  [[:lda :abx :ram] [:cmp :abx :ram]] 0.500000
+  [[:lda :abx :ram] [:dec :zpx :ram]] 0.500000
+  [[:lda :abx :ram] [:jmp :abs nil]] 1.000000
+  [[:lda :abx :ram] [:lda :abs :ram]] 0.916667
+  [[:lda :abx :ram] [:lda :abx :ram]] 137.979167
+  [[:lda :abx :ram] [:lda :aby :ram]] 2.000000
+  [[:lda :abx :ram] [:lda :aby :rom]] 0.083333
+  [[:lda :abx :ram] [:lda :imm nil]] 3.389583
+  [[:lda :abx :ram] [:lda :izy :ram]] 1.000000
+  [[:lda :abx :ram] [:lda :zp :ram]] 2.000000
+  [[:lda :abx :ram] [:lda :zpx :ram]] 0.600000
+  [[:lda :abx :ram] [:ldx :zp :ram]] 0.250000
+  [[:lda :abx :ram] [:ldy :abx :ram]] 0.500000
+  [[:lda :abx :ram] [:ldy :imm nil]] 1.000000
+  [[:lda :abx :rom] [:jsr :abs nil]] 0.062500
+  [[:lda :abx :rom] [:lda :abs :ram]] 1.000000
+  [[:lda :abx :rom] [:lda :abx :rom]] 25.637500
+  [[:lda :abx :rom] [:lda :aby :rom]] 0.166667
+  [[:lda :abx :rom] [:lda :imm nil]] 1.062500
+  [[:lda :abx :rom] [:lda :izy :ram]] 1.281250
+  [[:lda :abx :rom] [:lda :zp :ram]] 0.218750
+  [[:lda :abx :rom] [:ldy :imm nil]] 0.062500
+  [[:lda :aby :ram] [:clc :imp nil]] 0.250000
+  [[:lda :aby :ram] [:iny :imp nil]] 1.000000
+  [[:lda :aby :ram] [:lda :abs :ram]] 0.166667
+  [[:lda :aby :ram] [:lda :abx :ram]] 2.000000
+  [[:lda :aby :ram] [:lda :aby :ram]] 21.200000
+  [[:lda :aby :ram] [:lda :aby :rom]] 0.308333
+  [[:lda :aby :ram] [:lda :imm nil]] 1.283333
+  [[:lda :aby :ram] [:lda :izy :ram]] 0.500000
+  [[:lda :aby :ram] [:lda :zp :ram]] 1.250000
+  [[:lda :aby :ram] [:lda :zpx :ram]] 1.100000
+  [[:lda :aby :ram] [:ldy :zp :ram]] 0.250000
+  [[:lda :aby :ram] [:ora :imm nil]] 0.500000
+  [[:lda :aby :rom] [:bne :rel nil]] 0.250000
+  [[:lda :aby :rom] [:cmp :imm nil]] 0.200000
+  [[:lda :aby :rom] [:lda :abs :rom]] 1.000000
+  [[:lda :aby :rom] [:lda :abx :ram]] 0.083333
+  [[:lda :aby :rom] [:lda :abx :rom]] 0.166667
+  [[:lda :aby :rom] [:lda :aby :ram]] 0.308333
+  [[:lda :aby :rom] [:lda :aby :rom]] 52.736905
+  [[:lda :aby :rom] [:lda :imm nil]] 3.412500
+  [[:lda :aby :rom] [:lda :izy :ram]] 2.250000
+  [[:lda :aby :rom] [:lda :zp :ram]] 1.625000
+  [[:lda :aby :rom] [:lda :zpx :ram]] 0.400000
+  [[:lda :aby :rom] [:tay :imp nil]] 0.500000
+  [[:lda :imm nil] [:adc :abs :ram]] 0.500000
+  [[:lda :imm nil] [:adc :imm nil]] 0.500000
+  [[:lda :imm nil] [:and :imm nil]] 0.200000
+  [[:lda :imm nil] [:asl :acc nil]] 1.000000
+  [[:lda :imm nil] [:bcs :rel nil]] 0.500000
+  [[:lda :imm nil] [:clc :imp nil]] 0.166667
+  [[:lda :imm nil] [:inc :zpx :ram]] 0.109375
+  [[:lda :imm nil] [:iny :imp nil]] 0.015625
+  [[:lda :imm nil] [:jmp :abs nil]] 0.500000
+  [[:lda :imm nil] [:jsr :abs nil]] 0.015625
+  [[:lda :imm nil] [:lda :abs :ram]] 2.833333
+  [[:lda :imm nil] [:lda :abx :ram]] 3.389583
+  [[:lda :imm nil] [:lda :abx :rom]] 1.062500
+  [[:lda :imm nil] [:lda :aby :ram]] 1.283333
+  [[:lda :imm nil] [:lda :aby :rom]] 3.412500
+  [[:lda :imm nil] [:lda :imm nil]] 281.939583
+  [[:lda :imm nil] [:lda :izy :ram]] 1.791667
+  [[:lda :imm nil] [:lda :zp :ram]] 8.650000
+  [[:lda :imm nil] [:lda :zpx :ram]] 1.903125
+  [[:lda :imm nil] [:ldx :imm nil]] 2.006250
+  [[:lda :imm nil] [:ldx :zp :ram]] 0.312500
+  [[:lda :imm nil] [:ldy :abs :ram]] 0.250000
+  [[:lda :imm nil] [:ldy :imm nil]] 2.250000
+  [[:lda :imm nil] [:lsr :acc nil]] 0.500000
+  [[:lda :imm nil] [:ora :imm nil]] 0.015625
+  [[:lda :imm nil] [:pla :imp nil]] 2.062500
+  [[:lda :imm nil] [:rts :imp nil]] 0.500000
+  [[:lda :imm nil] [:sta :zp :ram]] 0.006250
+  [[:lda :imm nil] [:txa :imp nil]] 0.300000
+  [[:lda :imm nil] [:tya :imp nil]] 0.250000
+  [[:lda :izy :ram] [:asl :acc nil]] 0.250000
+  [[:lda :izy :ram] [:cmp :imm nil]] 0.006250
+  [[:lda :izy :ram] [:jsr :abs nil]] 0.500000
+  [[:lda :izy :ram] [:lda :abs :picture]] 0.500000
+  [[:lda :izy :ram] [:lda :abs :ram]] 3.833333
+  [[:lda :izy :ram] [:lda :abx :ram]] 1.000000
+  [[:lda :izy :ram] [:lda :abx :rom]] 1.281250
+  [[:lda :izy :ram] [:lda :aby :ram]] 0.500000
+  [[:lda :izy :ram] [:lda :aby :rom]] 2.250000
+  [[:lda :izy :ram] [:lda :imm nil]] 1.791667
+  [[:lda :izy :ram] [:lda :izy :ram]] 88.129167
+  [[:lda :izy :ram] [:lda :zp :ram]] 2.000000
+  [[:lda :izy :ram] [:lda :zpx :ram]] 1.500000
+  [[:lda :izy :ram] [:ldy :zp :ram]] 1.000000
+  [[:lda :zp :ram] [:asl :acc nil]] 1.250000
+  [[:lda :zp :ram] [:asl :zp :ram]] 0.500000
+  [[:lda :zp :ram] [:bne :rel nil]] 0.250000
+  [[:lda :zp :ram] [:cpx :imm nil]] 1.000000
+  [[:lda :zp :ram] [:jsr :abs nil]] 1.000000
+  [[:lda :zp :ram] [:lda :abs :ram]] 7.343750
+  [[:lda :zp :ram] [:lda :abx :ram]] 2.000000
+  [[:lda :zp :ram] [:lda :abx :rom]] 0.218750
+  [[:lda :zp :ram] [:lda :aby :ram]] 1.250000
+  [[:lda :zp :ram] [:lda :aby :rom]] 1.625000
+  [[:lda :zp :ram] [:lda :imm nil]] 8.650000
+  [[:lda :zp :ram] [:lda :izy :ram]] 2.000000
+  [[:lda :zp :ram] [:lda :zp :ram]] 216.173214
+  [[:lda :zp :ram] [:lda :zpx :ram]] 2.375000
+  [[:lda :zp :ram] [:ldx :zp :ram]] 0.500000
+  [[:lda :zp :ram] [:ldy :imm nil]] 0.625000
+  [[:lda :zp :ram] [:ldy :zp :ram]] 0.500000
+  [[:lda :zp :ram] [:ora :abx :ram]] 0.500000
+  [[:lda :zp :ram] [:pla :imp nil]] 1.125000
+  [[:lda :zpx :ram] [:and :imm nil]] 0.162500
+  [[:lda :zpx :ram] [:lda :abx :ram]] 0.600000
+  [[:lda :zpx :ram] [:lda :aby :ram]] 1.100000
+  [[:lda :zpx :ram] [:lda :aby :rom]] 0.400000
+  [[:lda :zpx :ram] [:lda :imm nil]] 1.903125
+  [[:lda :zpx :ram] [:lda :izy :ram]] 1.500000
+  [[:lda :zpx :ram] [:lda :zp :ram]] 2.375000
+  [[:lda :zpx :ram] [:lda :zpx :ram]] 44.800000
+  [[:lda :zpx :ram] [:ldx :zp :ram]] 0.062500
+  [[:ldx :abs :picture] [:ldx :abs :picture]] 2.000000
+  [[:ldx :abs :ram] [:ldx :abs :ram]] 5.500000
+  [[:ldx :abs :ram] [:ldx :zp :ram]] 3.250000
+  [[:ldx :abs :ram] [:ldy :imm nil]] 0.062500
+  [[:ldx :imm nil] [:iny :imp nil]] 0.062500
+  [[:ldx :imm nil] [:lda :imm nil]] 2.006250
+  [[:ldx :imm nil] [:ldx :imm nil]] 34.304167
+  [[:ldx :imm nil] [:ldx :zp :ram]] 0.500000
+  [[:ldx :imm nil] [:ldy :imm nil]] 1.562500
+  [[:ldx :imm nil] [:pha :imp nil]] 0.500000
+  [[:ldx :imm nil] [:sta :zp :ram]] 0.062500
+  [[:ldx :imm nil] [:stx :zp :ram]] 0.500000
+  [[:ldx :imm nil] [:tay :imp nil]] 0.312500
+  [[:ldx :zp :ram] [:dec :zp :ram]] 0.125000
+  [[:ldx :zp :ram] [:inc :zpx :ram]] 0.437500
+  [[:ldx :zp :ram] [:jsr :abs nil]] 1.000000
+  [[:ldx :zp :ram] [:lda :abx :ram]] 0.250000
+  [[:ldx :zp :ram] [:lda :imm nil]] 0.312500
+  [[:ldx :zp :ram] [:lda :zp :ram]] 0.500000
+  [[:ldx :zp :ram] [:lda :zpx :ram]] 0.062500
+  [[:ldx :zp :ram] [:ldx :abs :ram]] 3.250000
+  [[:ldx :zp :ram] [:ldx :imm nil]] 0.500000
+  [[:ldx :zp :ram] [:ldx :zp :ram]] 23.400000
+  [[:ldx :zp :ram] [:ldy :imm nil]] 0.083333
+  [[:ldx :zp :ram] [:ldy :zp :ram]] 0.250000
+  [[:ldx :zp :ram] [:sta :abx :ram]] 0.675000
+  [[:ldx :zp :ram] [:sta :zp :ram]] 0.100000
+  [[:ldx :zp :ram] [:sta :zpx :ram]] 0.062500
+  [[:ldy :abs :ram] [:jsr :abs nil]] 0.500000
+  [[:ldy :abs :ram] [:lda :imm nil]] 0.250000
+  [[:ldy :abs :ram] [:ldy :abs :ram]] 2.085714
+  [[:ldy :abs :ram] [:ldy :imm nil]] 0.500000
+  [[:ldy :abs :ram] [:ldy :zp :ram]] 2.500000
+  [[:ldy :abx :ram] [:adc :abx :ram]] 0.500000
+  [[:ldy :abx :ram] [:lda :abx :ram]] 0.500000
+  [[:ldy :abx :ram] [:ldy :abx :ram]] 6.500000
+  [[:ldy :abx :ram] [:ldy :imm nil]] 0.500000
+  [[:ldy :abx :rom] [:ldy :imm nil]] 0.250000
+  [[:ldy :imm nil] [:bcs :rel nil]] 0.500000
+  [[:ldy :imm nil] [:dey :imp nil]] 0.500000
+  [[:ldy :imm nil] [:iny :imp nil]] 0.093750
+  [[:ldy :imm nil] [:lda :abs :picture]] 0.083333
+  [[:ldy :imm nil] [:lda :abs :ram]] 0.187500
+  [[:ldy :imm nil] [:lda :abx :ram]] 1.000000
+  [[:ldy :imm nil] [:lda :abx :rom]] 0.062500
+  [[:ldy :imm nil] [:lda :imm nil]] 2.250000
+  [[:ldy :imm nil] [:lda :zp :ram]] 0.625000
+  [[:ldy :imm nil] [:ldx :abs :ram]] 0.062500
+  [[:ldy :imm nil] [:ldx :imm nil]] 1.562500
+  [[:ldy :imm nil] [:ldx :zp :ram]] 0.083333
+  [[:ldy :imm nil] [:ldy :abs :ram]] 0.500000
+  [[:ldy :imm nil] [:ldy :abx :ram]] 0.500000
+  [[:ldy :imm nil] [:ldy :abx :rom]] 0.250000
+  [[:ldy :imm nil] [:ldy :imm nil]] 72.258631
+  [[:ldy :imm nil] [:ldy :zp :ram]] 0.500000
+  [[:ldy :imm nil] [:sta :zp :ram]] 0.362500
+  [[:ldy :zp :ram] [:lda :aby :ram]] 0.250000
+  [[:ldy :zp :ram] [:lda :izy :ram]] 1.000000
+  [[:ldy :zp :ram] [:lda :zp :ram]] 0.500000
+  [[:ldy :zp :ram] [:ldx :zp :ram]] 0.250000
+  [[:ldy :zp :ram] [:ldy :abs :ram]] 2.500000
+  [[:ldy :zp :ram] [:ldy :imm nil]] 0.500000
+  [[:ldy :zp :ram] [:ldy :zp :ram]] 23.250000
+  [[:ldy :zpx :ram] [:tay :imp nil]] 0.500000
+  [[:lsr :acc nil] [:and :imm nil]] 0.500000
+  [[:lsr :acc nil] [:iny :imp nil]] 0.500000
+  [[:lsr :acc nil] [:lda :imm nil]] 0.500000
+  [[:lsr :acc nil] [:lsr :acc nil]] 42.625000
+  [[:lsr :acc nil] [:pla :imp nil]] 0.500000
+  [[:lsr :acc nil] [:ror :acc nil]] 0.500000
+  [[:lsr :zp :ram] [:asl :zp :ram]] 0.500000
+  [[:lsr :zp :ram] [:lsr :zp :ram]] 1.812500
+  [[:lsr :zp :ram] [:ror :zp :ram]] 0.500000
+  [[:nop :imp nil] [:nop :imp nil]] 3.000000
+  [[:ora :abs :ram] [:ora :abs :ram]] 1.500000
+  [[:ora :abx :ram] [:lda :zp :ram]] 0.500000
+  [[:ora :abx :ram] [:ora :abx :ram]] 2.500000
+  [[:ora :aby :rom] [:ora :imm nil]] 0.500000
+  [[:ora :imm nil] [:and :imm nil]] 1.062500
+  [[:ora :imm nil] [:bne :rel nil]] 0.166667
+  [[:ora :imm nil] [:cmp :zp :ram]] 0.166667
+  [[:ora :imm nil] [:cpx :imm nil]] 0.166667
+  [[:ora :imm nil] [:lda :aby :ram]] 0.500000
+  [[:ora :imm nil] [:lda :imm nil]] 0.015625
+  [[:ora :imm nil] [:ora :aby :rom]] 0.500000
+  [[:ora :imm nil] [:ora :imm nil]] 16.083333
+  [[:ora :imm nil] [:sta :abx :ram]] 0.062500
+  [[:ora :izy :ram] [:sta :zp :ram]] 0.062500
+  [[:ora :zp :ram] [:ora :zp :ram]] 10.612500
+  [[:pha :imp nil] [:ldx :imm nil]] 0.500000
+  [[:pha :imp nil] [:pha :imp nil]] 48.437500
+  [[:pha :imp nil] [:rts :imp nil]] 0.833333
+  [[:pha :imp nil] [:sta :aby :ram]] 0.250000
+  [[:pha :imp nil] [:sta :zp :ram]] 1.000000
+  [[:php :imp nil] [:php :imp nil]] 3.000000
+  [[:pla :imp nil] [:lda :imm nil]] 2.062500
+  [[:pla :imp nil] [:lda :zp :ram]] 1.125000
+  [[:pla :imp nil] [:lsr :acc nil]] 0.500000
+  [[:pla :imp nil] [:pla :imp nil]] 52.593750
+  [[:plp :imp nil] [:plp :imp nil]] 4.000000
+  [[:rol :zp :ram] [:asl :acc nil]] 0.500000
+  [[:rol :zp :ram] [:bne :rel nil]] 0.500000
+  [[:rol :zp :ram] [:rol :zp :ram]] 23.000000
+  [[:rol :zp :ram] [:ror :zp :ram]] 0.500000
+  [[:ror :acc nil] [:lsr :acc nil]] 0.500000
+  [[:ror :acc nil] [:ror :acc nil]] 3.000000
+  [[:ror :zp :ram] [:asl :acc nil]] 0.500000
+  [[:ror :zp :ram] [:asl :zp :ram]] 0.500000
+  [[:ror :zp :ram] [:lsr :zp :ram]] 0.500000
+  [[:ror :zp :ram] [:rol :zp :ram]] 0.500000
+  [[:ror :zp :ram] [:ror :zp :ram]] 5.312500
+  [[:ror :zpx :ram] [:ror :zpx :ram]] 1.000000
+  [[:rts :imp nil] [:bcc :rel nil]] 0.500000
+  [[:rts :imp nil] [:bcs :rel nil]] 0.500000
+  [[:rts :imp nil] [:bne :rel nil]] 1.500000
+  [[:rts :imp nil] [:jmp :abs nil]] 1.000000
+  [[:rts :imp nil] [:jsr :abs nil]] 0.583333
+  [[:rts :imp nil] [:lda :imm nil]] 0.500000
+  [[:rts :imp nil] [:pha :imp nil]] 0.833333
+  [[:rts :imp nil] [:rts :imp nil]] 138.243750
+  [[:rts :imp nil] [:sta :abs :ram]] 0.500000
+  [[:rts :imp nil] [:sta :abx :ram]] 0.250000
+  [[:sbc :abs :ram] [:sbc :abs :ram]] 5.500000
+  [[:sbc :abs :ram] [:sbc :abx :ram]] 0.250000
+  [[:sbc :abs :ram] [:sbc :aby :ram]] 1.000000
+  [[:sbc :abs :ram] [:sbc :zp :ram]] 1.000000
+  [[:sbc :abx :ram] [:adc :abx :ram]] 1.000000
+  [[:sbc :abx :ram] [:adc :imm nil]] 0.166667
+  [[:sbc :abx :ram] [:sbc :abs :ram]] 0.250000
+  [[:sbc :abx :ram] [:sbc :abx :ram]] 5.333333
+  [[:sbc :abx :ram] [:sbc :aby :ram]] 0.250000
+  [[:sbc :abx :ram] [:sbc :imm nil]] 0.833333
+  [[:sbc :abx :ram] [:sbc :zp :ram]] 0.500000
+  [[:sbc :aby :ram] [:sbc :abs :ram]] 1.000000
+  [[:sbc :aby :ram] [:sbc :abx :ram]] 0.250000
+  [[:sbc :aby :ram] [:sbc :zp :ram]] 1.250000
+  [[:sbc :aby :ram] [:sbc :zpx :ram]] 1.000000
+  [[:sbc :aby :rom] [:sbc :aby :rom]] 5.000000
+  [[:sbc :aby :rom] [:sbc :izy :ram]] 0.500000
+  [[:sbc :aby :rom] [:sbc :zp :ram]] 0.500000
+  [[:sbc :imm nil] [:adc :imm nil]] 7.770833
+  [[:sbc :imm nil] [:adc :zp :ram]] 0.500000
+  [[:sbc :imm nil] [:and :imm nil]] 0.062500
+  [[:sbc :imm nil] [:asl :acc nil]] 0.015625
+  [[:sbc :imm nil] [:cmp :imm nil]] 1.000000
+  [[:sbc :imm nil] [:jsr :abs nil]] 0.750000
+  [[:sbc :imm nil] [:sbc :abx :ram]] 0.833333
+  [[:sbc :imm nil] [:sbc :imm nil]] 26.887500
+  [[:sbc :imm nil] [:sbc :zp :ram]] 2.000000
+  [[:sbc :izy :ram] [:sbc :aby :rom]] 0.500000
+  [[:sbc :izy :ram] [:sbc :izy :ram]] 1.000000
+  [[:sbc :izy :ram] [:sbc :zpx :ram]] 1.000000
+  [[:sbc :zp :ram] [:adc :imm nil]] 0.500000
+  [[:sbc :zp :ram] [:adc :zp :ram]] 0.833333
+  [[:sbc :zp :ram] [:asl :acc nil]] 0.500000
+  [[:sbc :zp :ram] [:sbc :abs :ram]] 1.000000
+  [[:sbc :zp :ram] [:sbc :abx :ram]] 0.500000
+  [[:sbc :zp :ram] [:sbc :aby :ram]] 1.250000
+  [[:sbc :zp :ram] [:sbc :aby :rom]] 0.500000
+  [[:sbc :zp :ram] [:sbc :imm nil]] 2.000000
+  [[:sbc :zp :ram] [:sbc :zp :ram]] 15.666667
+  [[:sbc :zp :ram] [:sbc :zpx :ram]] 1.500000
+  [[:sbc :zpx :ram] [:iny :imp nil]] 0.500000
+  [[:sbc :zpx :ram] [:sbc :aby :ram]] 1.000000
+  [[:sbc :zpx :ram] [:sbc :izy :ram]] 1.000000
+  [[:sbc :zpx :ram] [:sbc :zp :ram]] 1.500000
+  [[:sbc :zpx :ram] [:sbc :zpx :ram]] 4.000000
+  [[:sec :imp nil] [:asl :acc nil]] 0.500000
+  [[:sec :imp nil] [:clc :imp nil]] 6.145833
+  [[:sec :imp nil] [:inc :zp :ram]] 0.500000
+  [[:sec :imp nil] [:jsr :abs nil]] 0.500000
+  [[:sec :imp nil] [:sec :imp nil]] 65.720833
+  [[:sec :imp nil] [:tay :imp nil]] 0.500000
+  [[:sta :abs :picture] [:sta :abs :picture]] 44.958333
+  [[:sta :abs :ram] [:beq :rel nil]] 0.125000
+  [[:sta :abs :ram] [:dec :abs :ram]] 0.250000
+  [[:sta :abs :ram] [:jsr :abs nil]] 0.014286
+  [[:sta :abs :ram] [:rts :imp nil]] 0.500000
+  [[:sta :abs :ram] [:sta :abs :ram]] 50.557143
+  [[:sta :abs :ram] [:sta :abx :ram]] 0.937500
+  [[:sta :abs :ram] [:sta :aby :ram]] 0.062500
+  [[:sta :abs :ram] [:sta :zp :ram]] 6.687500
+  [[:sta :abs :ram] [:sta :zpx :ram]] 0.500000
+  [[:sta :abs :ram] [:stx :zp :ram]] 0.250000
+  [[:sta :abs :rom] [:inc :zp :ram]] 0.500000
+  [[:sta :abs :rom] [:sta :abs :rom]] 4.000000
+  [[:sta :abs :sound] [:asl :acc nil]] 0.500000
+  [[:sta :abs :sound] [:sta :abs :sound]] 5.000000
+  [[:sta :abx :ram] [:bne :rel nil]] 0.500000
+  [[:sta :abx :ram] [:clc :imp nil]] 0.500000
+  [[:sta :abx :ram] [:inc :abx :ram]] 0.006250
+  [[:sta :abx :ram] [:jsr :abs nil]] 2.237500
+  [[:sta :abx :ram] [:ldx :zp :ram]] 0.675000
+  [[:sta :abx :ram] [:ora :imm nil]] 0.062500
+  [[:sta :abx :ram] [:rts :imp nil]] 0.250000
+  [[:sta :abx :ram] [:sta :abs :ram]] 0.937500
+  [[:sta :abx :ram] [:sta :abx :ram]] 210.372917
+  [[:sta :abx :ram] [:sta :aby :ram]] 1.800000
+  [[:sta :abx :ram] [:sta :zp :ram]] 6.766667
+  [[:sta :abx :ram] [:sta :zpx :ram]] 1.578125
+  [[:sta :abx :ram] [:stx :zp :ram]] 0.166667
+  [[:sta :abx :sound] [:sta :abx :sound]] 4.025000
+  [[:sta :aby :ram] [:bcs :rel nil]] 0.500000
+  [[:sta :aby :ram] [:beq :rel nil]] 0.500000
+  [[:sta :aby :ram] [:jsr :abs nil]] 0.200000
+  [[:sta :aby :ram] [:pha :imp nil]] 0.250000
+  [[:sta :aby :ram] [:sta :abs :ram]] 0.062500
+  [[:sta :aby :ram] [:sta :abx :ram]] 1.800000
+  [[:sta :aby :ram] [:sta :aby :ram]] 13.981250
+  [[:sta :aby :ram] [:sta :izy :ram]] 0.166667
+  [[:sta :aby :ram] [:sta :zp :ram]] 1.402083
+  [[:sta :aby :ram] [:sty :zp :ram]] 0.500000
+  [[:sta :aby :sound] [:sta :aby :sound]] 2.000000
+  [[:sta :izy :ram] [:bne :rel nil]] 0.666667
+  [[:sta :izy :ram] [:sta :aby :ram]] 0.166667
+  [[:sta :izy :ram] [:sta :izy :ram]] 17.137500
+  [[:sta :izy :ram] [:sta :zpx :ram]] 0.500000
+  [[:sta :zp :ram] [:asl :acc nil]] 0.500000
+  [[:sta :zp :ram] [:bcc :rel nil]] 0.500000
+  [[:sta :zp :ram] [:beq :rel nil]] 0.506250
+  [[:sta :zp :ram] [:bmi :rel nil]] 0.166667
+  [[:sta :zp :ram] [:bne :rel nil]] 0.125000
+  [[:sta :zp :ram] [:bpl :rel nil]] 0.006250
+  [[:sta :zp :ram] [:clc :imp nil]] 0.666667
+  [[:sta :zp :ram] [:cmp :imm nil]] 0.250000
+  [[:sta :zp :ram] [:cpy :imm nil]] 0.015625
+  [[:sta :zp :ram] [:inc :zp :ram]] 1.000000
+  [[:sta :zp :ram] [:jmp :abs nil]] 0.500000
+  [[:sta :zp :ram] [:jsr :abs nil]] 1.483333
+  [[:sta :zp :ram] [:lda :imm nil]] 0.006250
+  [[:sta :zp :ram] [:ldx :imm nil]] 0.062500
+  [[:sta :zp :ram] [:ldx :zp :ram]] 0.100000
+  [[:sta :zp :ram] [:ldy :imm nil]] 0.362500
+  [[:sta :zp :ram] [:ora :izy :ram]] 0.062500
+  [[:sta :zp :ram] [:pha :imp nil]] 1.000000
+  [[:sta :zp :ram] [:sta :abs :ram]] 6.687500
+  [[:sta :zp :ram] [:sta :abx :ram]] 6.766667
+  [[:sta :zp :ram] [:sta :aby :ram]] 1.402083
+  [[:sta :zp :ram] [:sta :zp :ram]] 375.966667
+  [[:sta :zp :ram] [:sta :zpx :ram]] 0.756250
+  [[:sta :zp :ram] [:stx :zp :ram]] 0.500000
+  [[:sta :zp :ram] [:sty :zp :ram]] 1.000000
+  [[:sta :zp :ram] [:tax :imp nil]] 1.031250
+  [[:sta :zp :ram] [:tay :imp nil]] 0.031250
+  [[:sta :zpx :ram] [:bne :rel nil]] 0.500000
+  [[:sta :zpx :ram] [:cmp :imm nil]] 0.500000
+  [[:sta :zpx :ram] [:jsr :abs nil]] 1.600000
+  [[:sta :zpx :ram] [:ldx :zp :ram]] 0.062500
+  [[:sta :zpx :ram] [:sta :abs :ram]] 0.500000
+  [[:sta :zpx :ram] [:sta :abx :ram]] 1.578125
+  [[:sta :zpx :ram] [:sta :izy :ram]] 0.500000
+  [[:sta :zpx :ram] [:sta :zp :ram]] 0.756250
+  [[:sta :zpx :ram] [:sta :zpx :ram]] 27.212500
+  [[:stx :abs :picture] [:stx :abs :picture]] 2.000000
+  [[:stx :abs :ram] [:stx :abs :ram]] 8.000000
+  [[:stx :zp :ram] [:clc :imp nil]] 0.166667
+  [[:stx :zp :ram] [:jmp :abs nil]] 0.250000
+  [[:stx :zp :ram] [:ldx :imm nil]] 0.500000
+  [[:stx :zp :ram] [:sta :abs :ram]] 0.250000
+  [[:stx :zp :ram] [:sta :abx :ram]] 0.166667
+  [[:stx :zp :ram] [:sta :zp :ram]] 0.500000
+  [[:stx :zp :ram] [:stx :zp :ram]] 22.179167
+  [[:sty :abs :ram] [:sty :abs :ram]] 1.085714
+  [[:sty :zp :ram] [:sta :aby :ram]] 0.500000
+  [[:sty :zp :ram] [:sta :zp :ram]] 1.000000
+  [[:sty :zp :ram] [:sty :zp :ram]] 12.012500
+  [[:sty :zpx :ram] [:sty :zpx :ram]] 2.000000
+  [[:tax :imp nil] [:inx :imp nil]] 0.500000
+  [[:tax :imp nil] [:jsr :abs nil]] 0.500000
+  [[:tax :imp nil] [:sta :zp :ram]] 1.031250
+  [[:tax :imp nil] [:tax :imp nil]] 40.531250
+  [[:tax :imp nil] [:tay :imp nil]] 0.666667
+  [[:tax :imp nil] [:txa :imp nil]] 1.000000
+  [[:tay :imp nil] [:and :imm nil]] 0.700000
+  [[:tay :imp nil] [:bcs :rel nil]] 0.250000
+  [[:tay :imp nil] [:bne :rel nil]] 0.750000
+  [[:tay :imp nil] [:jsr :abs nil]] 0.225000
+  [[:tay :imp nil] [:lda :aby :rom]] 0.500000
+  [[:tay :imp nil] [:ldx :imm nil]] 0.312500
+  [[:tay :imp nil] [:ldy :zpx :ram]] 0.500000
+  [[:tay :imp nil] [:sec :imp nil]] 0.500000
+  [[:tay :imp nil] [:sta :zp :ram]] 0.031250
+  [[:tay :imp nil] [:tax :imp nil]] 0.666667
+  [[:tay :imp nil] [:tay :imp nil]] 53.381845
+  [[:tsx :imp nil] [:tsx :imp nil]] 2.000000
+  [[:txa :imp nil] [:and :imm nil]] 0.200000
+  [[:txa :imp nil] [:inx :imp nil]] 0.500000
+  [[:txa :imp nil] [:lda :imm nil]] 0.300000
+  [[:txa :imp nil] [:tax :imp nil]] 1.000000
+  [[:txa :imp nil] [:txa :imp nil]] 24.537500
+  [[:txs :imp nil] [:txs :imp nil]] 2.000000
+  [[:tya :imp nil] [:lda :imm nil]] 0.250000
+  [[:tya :imp nil] [:tya :imp nil]] 19.000000}}

@@ -178,7 +178,7 @@
         body (if (= kind :mesen) (bytes/slice file mesen-header-size) file)
         prg-size (bytes/size prg)
         size (bytes/size body)]
-    (when-not (contains? #{prg-size (+ prg-size chr-size)} size)
+    (when-not (or (= size prg-size) (= size (+ prg-size chr-size)))
       (throw (ex-info (str "This log covers " size " bytes, but the ROM has " prg-size
                            " bytes of program and " chr-size " of graphics. Is it from another game?")
                       {:log-size size :prg-size prg-size :chr-size chr-size})))

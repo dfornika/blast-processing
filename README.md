@@ -97,6 +97,8 @@ it, or say where it is with `--blast-bin`.
   through three homebrew games.
 - [A Nintendo heirloom](docs/a-nintendo-heirloom.md): what *Super Mario Bros. 2*
   and *3* share, and how far back it goes.
+- [Scoring instructions](docs/scoring-instructions.md): a table like BLOSUM62, but
+  learned from 6502 code.
 
 ## A subroutine as a protein
 
