@@ -4,6 +4,7 @@
             [blast-processing.cdl :as cdl]
             [blast-processing.collection :as collection]
             [blast-processing.formats :as formats]
+            [blast-processing.listings :as listings]
             [blast-processing.rom :as rom]
             [blast-processing.search :as search]
             [clojure.java.io :as io]
@@ -21,6 +22,10 @@
   clojure -M:run add GAME.nes ... [--log LOG] [--names GAME.debug.edn] [--as NAME]
       Add games' subroutines to your collection. A log or names file beside
       the game, with the same name, is used without asking.
+
+  clojure -M:run add-listing FOLDER ...
+      Add games from disassembly listings instead of ROMs: the folders of
+      github.com/cyneprepou4uk/NES-Games-Disassembly.
 
   clojure -M:run list
       The games in the collection.
@@ -107,6 +112,14 @@
       (when (and (not log) (> (bytes/size (:prg rom)) 32768))
         (println "  It's a big game that swaps banks of ROM, so without a log most of it can't be found.")))))
 
+(defn add-listing [args]
+  (let [[folders options] (parse-args args #{"--collection"})]
+    (when (empty? folders) (throw (ex-info "add-listing needs a folder" {:usage true})))
+    (doseq [folder folders
+            :let [{:keys [rom log routines]} (listings/load-listing folder)
+                  done (collection/add! (collection-dir options) rom log routines)]]
+      (println (name done) (:id rom) (str "(" (count routines) " subroutines)")))))
+
 (defn list-games [args]
   (let [[extra options] (parse-args args #{"--collection"})
         _ (when (seq extra) (throw (ex-info "list takes no games" {:usage true})))
@@ -116,7 +129,10 @@
       (do
         (doseq [{:keys [id mapper log routines]} games]
           (println (format "%-24s mapper %-3d %5d subroutines, %4d with names, %s" id mapper (count routines)
-                           (count (filter :name routines)) (if log (str "log from " (name log)) "no log"))))
+                           (count (filter :name routines)) (case log
+                                                             nil "no log"
+                                                             :listing "from a listing"
+                                                             (str "log from " (name log))))))
         (println (count games) "games," (reduce + (map (comp count :routines) games)) "subroutines")))))
 
 (defn remove-game [args]
@@ -196,11 +212,12 @@
     (case command
       "annotate" (annotate args)
       "add" (add args)
+      "add-listing" (add-listing args)
       "list" (list-games args)
       "remove" (remove-game args)
       "search" (search args)
       "benchmark" (benchmark args)
-      (throw (ex-info "Say what to do: annotate, add, list, remove, search or benchmark" {:usage true})))
+      (throw (ex-info "Say what to do: annotate, add, add-listing, list, remove, search or benchmark" {:usage true})))
     (shutdown-agents)
     (catch clojure.lang.ExceptionInfo e
       (binding [*out* *err*]
