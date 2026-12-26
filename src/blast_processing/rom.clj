@@ -29,9 +29,11 @@
      :prg (bytes/slice file start (+ start prg-size))}))
 
 (defn load-rom
-  "The game at `path`, called after its file name."
-  [path]
-  (parse (-> (.getName (io/file path)) (str/replace #"(?i)\.nes$" "") (str/replace #"[^A-Za-z0-9._-]+" "_"))
+  "The game at `path`, called `id`, or after its file name."
+  [path & [id]]
+  (parse (-> (or id (.getName (io/file path)))
+             (str/replace #"(?i)\.nes$" "")
+             (str/replace #"[^A-Za-z0-9._-]+" "_"))
          (read-file path)))
 
 (defn load-names

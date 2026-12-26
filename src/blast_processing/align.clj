@@ -38,21 +38,49 @@
         (and (family m1) (= (family m1) (family m2))) 0
         :else -4))
 
-(defn- best-local-score [xs ys]
+(defn- next-row
+  "One row of the Smith-Waterman table: the best score of an alignment
+  ending at instruction `x` and each of `ys`, from the row `above`."
+  [x ys above]
   (let [n (count ys)]
-    (loop [xs (seq xs) above (vec (repeat (inc n) 0)) best 0]
-      (if-not xs
-        best
-        (let [x (first xs)
-              row (loop [j 0 row [0]]
-                    (if (= j n)
-                      row
-                      (recur (inc j)
-                             (conj row (max 0
-                                            (+ (nth above j) (pair-score x (nth ys j)))
-                                            (- (nth above (inc j)) gap)
-                                            (- (nth row j) gap))))))]
-          (recur (next xs) row (reduce max best row)))))))
+    (loop [j 0 row [0]]
+      (if (= j n)
+        row
+        (recur (inc j)
+               (conj row (max 0
+                              (+ (nth above j) (pair-score x (nth ys j)))
+                              (- (nth above (inc j)) gap)
+                              (- (nth row j) gap))))))))
+
+(defn- first-row [ys] (vec (repeat (inc (count ys)) 0)))
+
+(defn- best-local-score [xs ys]
+  (loop [xs (seq xs) above (first-row ys) best 0]
+    (if-not xs
+      best
+      (let [row (next-row (first xs) ys above)]
+        (recur (next xs) row (reduce max best row))))))
+
+(defn alignment
+  "The best way to line up part of `xs` with part of `ys` (vectors of
+  tokens): [[i j] ...], with nil where one has an instruction the other
+  doesn't."
+  [xs ys]
+  (let [rows (vec (reductions (fn [above x] (next-row x ys above)) (first-row ys) xs))
+        score (fn [i j] (nth (nth rows i) j))
+        [_ i j] (reduce (fn [best i]
+                          (reduce (fn [[top :as best] j]
+                                    (if (> (score i j) top) [(score i j) i j] best))
+                                  best (range (inc (count ys)))))
+                        [0 0 0] (range (inc (count xs))))]
+    ;; follow the scores back from the best one to where it started
+    (loop [i i j j pairs ()]
+      (let [here (score i j)]
+        (cond (zero? here) (vec pairs)
+              (= here (+ (score (dec i) (dec j)) (pair-score (nth xs (dec i)) (nth ys (dec j)))))
+              (recur (dec i) (dec j) (conj pairs [(dec i) (dec j)]))
+              (= here (- (score (dec i) j) gap)) (recur (dec i) j (conj pairs [(dec i) nil]))
+              :else (recur i (dec j) (conj pairs [nil (dec j)])))))))
 
 (defn- self-score [tokens] (reduce + (map #(pair-score % %) tokens)))
 

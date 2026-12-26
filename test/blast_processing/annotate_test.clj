@@ -140,4 +140,12 @@
   (let [tokens (mapv align/token (:listing wait-routine))]
     (is (= 1.0 (align/similarity tokens tokens)))
     (is (< 0.2 (align/similarity tokens (subvec tokens 0 3)) 0.8))
-    (is (zero? (align/similarity [[:nop nil]] [[:rts nil]])))))
+    (is (zero? (align/similarity [[:nop nil]] [[:rts nil]])))
+    (testing "lined up"
+      (is (= (map #(vector % %) (range 6)) (align/alignment tokens tokens)))
+      (is (= [] (align/alignment [[:nop nil]] [[:rts nil]])))
+      (testing "a stretch in the middle"
+        (is (= [[2 0] [3 1] [4 2]] (align/alignment tokens (subvec tokens 2 5)))))
+      (testing "with an instruction missing from one"
+        (is (= [[0 0] [1 1] [2 2] [3 nil] [4 3] [5 4]]
+               (align/alignment tokens (into (subvec tokens 0 3) (subvec tokens 4)))))))))

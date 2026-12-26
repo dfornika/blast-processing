@@ -2,6 +2,8 @@
 *.nes
 *.cdl
 *.code-log.tsv
+# The collection has games' code in it
+/collection/
 /out/
 .cpcache/
 .nrepl-port
