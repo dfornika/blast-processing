@@ -167,8 +167,8 @@ but gets the rest right. With no log at all, only 5 are found.
   addresses, and without a log most of the code can't be found. nes-cljs's and
   FCEUX's logs say where each bank was. Mesen's don't, so it's worked out from
   the calls in the code, and jump tables from the jumps.
-- **Real logs** have only been tried from Mesen 2, for a small game and for
-  *Super Mario Bros. 3*. None from FCEUX itself yet.
+- **Few real logs have been tried**: two from Mesen 2 and one from FCEUX. The big
+  games among them both have the same kind of cartridge (MMC3).
 - **Mesen 1 and BizHawk** logs aren't supported.
 
 ## Tests
