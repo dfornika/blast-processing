@@ -125,8 +125,10 @@ for a routine the other game doesn't have, plain `blastp` still gave 10 a
 A first look at games by other people: *Concentration Room* and *Thwaite*
 have 15 significant hits between them. The strongest pairs a routine of 143
 instructions with one of 161, with an E-value of 10⁻⁹¹. *LJ65* has a version
-of it too. A small E-value isn't proof of a shared ancestor, though: some
-hits line up only a few instructions, so look at how many are the same.
+of it too. It turned out to be a music player, and
+[A family of three](docs/a-family-of-three.md) tells its story. A small
+E-value isn't proof of a shared ancestor, though: some hits line up only a few
+instructions, so look at how many are the same.
 
 To run it, with BLAST+ from `conda env create -f environment.yml`:
 
