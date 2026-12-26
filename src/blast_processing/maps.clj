@@ -115,12 +115,19 @@
 (defn- roms-in [path]
   (filter ines? (when (re-find #"(?i)\.(nes|zip)$" (str path)) (rom/files-in path))))
 
+(defn each-rom
+  "(f path bytes) for every ROM in `folder`, in order."
+  [folder f]
+  (->> (sort (filter #(.isFile ^java.io.File %) (.listFiles (io/file folder))))
+       (pmap (fn [path] (mapv #(f path %) (roms-in path))))
+       (apply concat)
+       vec))
+
 (defn find-roms
   "{checksum path} for the ROMs in `folder`, by each checksum they might be
   known by."
   [folder]
-  (->> (sort (filter #(.isFile ^java.io.File %) (.listFiles (io/file folder))))
-       (pmap (fn [path] (for [file (roms-in path), version (tidied file)] [(sha256 version) path])))
+  (->> (each-rom folder (fn [path file] (mapv #(vector (sha256 %) path) (tidied file))))
        (apply concat)
        (reduce (fn [m [k path]] (if (m k) m (assoc m k path))) {})))
 

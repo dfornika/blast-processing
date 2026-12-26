@@ -95,6 +95,8 @@ little to go on, so only exact copies are listed, with no E-value.
 - `add-metroid METROID.nes DISASSEMBLY` adds *Metroid*, with names, using a copy of
   [this disassembly](https://github.com/nmikstas/metroid-disassembly).
 - Games can be in `.zip` files.
+- `scan 'C9 FF F0 ?? 29 C0' ROMS` looks for some bytes in every ROM in a folder. `??`
+  is any byte. It's cruder than `search`, but it needs no log or map.
 - The collection is a folder with one text file for each game. **It has the
   games' machine code in it, so don't share it.** Git ignores the usual
   folder, `collection/`, but not one you choose with `--collection`.
@@ -105,6 +107,8 @@ little to go on, so only exact copies are listed, with no E-value.
   through three homebrew games.
 - [A Nintendo heirloom](docs/a-nintendo-heirloom.md): what *Super Mario Bros. 2*
   and *3* share, and how far back it goes.
+- [The player behind *Metroid*](docs/the-player-behind-metroid.md): one music player
+  in 14 Nintendo games, from *Duck Hunt* to *Dr. Mario*.
 - [Scoring instructions](docs/scoring-instructions.md): a table like BLOSUM62, but
   learned from 6502 code.
 
