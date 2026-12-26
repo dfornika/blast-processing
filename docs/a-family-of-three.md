@@ -13,13 +13,13 @@ What is it? And can we tell how it changed from one game to the next?
 ```
 $ clojure -M:run search lj65:01155
 lj65:01155, 141 instructions
-  croom:0145C              141 of 143 the same (of 141 and 143), E = 7e-97
-  thwaite:00609            137 of 154 the same (of 141 and 161), E = 7e-88
+  croom:0145C              141 of 143 the same (of 141 and 143), E = 9e-66
+  thwaite:00609            137 of 154 the same (of 141 and 161), E = 2e-60
 ```
 
-The E-value is BLAST's estimate of how many matches this good would turn up by
+The E-value estimates how many matches this good would turn up by
 chance in a collection this size (12 games, here). For the first, that's a
-decimal point with 96 zeros after it. These routines are related.
+decimal point with 65 zeros after it. These routines are related.
 
 None of them is a byte-for-byte copy, though. Each game keeps its variables at
 different places in memory, so nearly every address differs. That's why we
@@ -147,17 +147,19 @@ BLAST distrusts sequences like that, because in proteins they often match by
 accident. With that caution turned off it finds both relatives easily, along
 with a lot of nonsense (see the [benchmark](../README.md#does-blast-work-on-this)).
 
-So now the search does both. It asks BLAST a second time without the caution,
-and keeps only the matches that our own alignment agrees with:
+So the search doesn't use BLAST any more. It has
+[scores learned from 6502 code](scoring-instructions.md), and it knows one sound
+register from another, which the letters don't. Writing to the same registers in
+the same order is no accident:
 
 ```
 $ clojure -M:run search croom:01302
 croom:01302, 24 instructions
-  thwaite:0049C            24 of 26 the same (of 24 and 26)
-  lj65:01001               21 of 24 the same (of 24 and 21)
+  thwaite:0049C            24 of 26 the same (of 24 and 26), E = 4e-08
+  lj65:01001               21 of 24 the same (of 24 and 21), E = 5e-07
 ```
 
-There's no E-value, because BLAST's can't be trusted here.
+*Catch*'s `move-player` isn't listed for these games any more, either.
 
 **And we never showed it one.** *LJ65* must have a routine to start a song. Its
 bytes are in the ROM, and they look like the one the other two games share. But

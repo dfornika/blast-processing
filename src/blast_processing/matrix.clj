@@ -110,6 +110,17 @@
   (into {} (for [[[x y] share] (shares counts)]
              [[x y] (log-odds share (* (background x) (background y)))])))
 
+(defn scorer
+  "A function giving the score of any two kinds, even ones that weren't in
+  the games the counts came from."
+  [counts]
+  (let [known (scores counts)
+        odds (relation-odds counts)
+        ;; a kind that never came up is at least as rare as the rarest that did
+        rarest (reduce min (vals (:background counts)))
+        guess (memoize (fn [r] (if (= r :same) (log-odds (odds :same) rarest) (log-odds (odds r) 1))))]
+    (fn [x y] (or (known [x y]) (guess (relation x y))))))
+
 ;; ---------------------------------------------------------------------------
 ;; Scores for letters
 

@@ -1,6 +1,5 @@
 (ns blast-processing.collection-test
   (:require [blast-processing.annotate-test :as sample]
-            [blast-processing.blast :as blast]
             [blast-processing.collection :as collection]
             [blast-processing.rom :as rom]
             [blast-processing.search :as search]
@@ -68,8 +67,8 @@
   (add! (edited "cousin" {0x31 0x44}) nil)  ; another address in the code
   (add! (edited "stranger" {0x15 0xAD}) nil) ; LDA without the ,X
   (let [games (collection/games *dir*)
-        ;; these are too short for BLAST, so it mustn't be needed
-        hits (search/search "/no/blast/here" (search/pick games "tiny:wait") (mapcat :routines games) 0.001)
+        ;; these are too short for anything but exact copies
+        hits (search/search (search/pick games "tiny:wait") (mapcat :routines games) 0.001)
         [_ cousin] hits]
     (is (= [["twin|00010" :same-bytes] ["cousin|00010" :same-instructions]]
            (map (juxt (comp :id :found) :kind) hits)))
@@ -82,40 +81,34 @@
             "  C032  RTS                          =  C032  RTS"]
            (search/side-by-side cousin {"tiny" {0xC010 "wait"}})))))
 
-(deftest relatives
-  (testing "BLAST finds them, and the alignment says how they compare"
-    (let [routine (fn [id listing] {:id id :game "g" :listing (vec listing)})
-          lda {:mnemonic :lda :mode :imm :operand 1 :bytes [0xA9 1] :addr 0}
-          kinds (map #(assoc lda :mnemonic %) [:lda :sta :inc :lsr :and :cmp :jsr :tax :adc :rts])
-          query (routine "g|1" kinds)
-          bigger (routine "g|2" (concat (repeat 3 (assoc lda :mnemonic :nop)) kinds))
-          asked (atom nil)
-          hits (with-redefs [blast/search (fn [_ queries _ & options]
-                                            (when-not (some #{"-comp_based_stats"} options)
-                                              (reset! asked [queries options])
-                                              [{:query "g|1" :subject "g|1" :evalue 1e-9}
-                                               {:query "g|1" :subject "g|2" :evalue 1e-3}
-                                               {:query "g|1" :subject "g|2" :evalue 1e-5}]))]
-                 (search/search nil [query] [query bigger] 0.01))]
-      (is (str/starts-with? (first @asked) ">g|1"))
-      (is (= ["-evalue" "0.01"] (second @asked)))
-      (is (= ["g|2"] (map (comp :id :found) hits)) "not itself, and once")
-      (is (= "10 of 10 the same (of 10 and 13), E = 1e-05" (search/describe (first hits))))
-      (is (= "                                        3 more before"
-             (second (search/side-by-side (first hits) {})))))))
+(defn- made-up
+  "`n` routines of 20 to 60 instructions in random order, as unrelated as can
+  be. The first two have 20."
+  [n]
+  (let [random (java.util.Random. 1)
+        choices [[:lda :imm 1] [:lda :zp 0x10] [:sta :zp 0x11] [:sta :abx 0x300] [:lda :aby 0x9000] [:clc :imp nil]
+                 [:adc :imm 4] [:tax :imp nil] [:inx :imp nil] [:bne :rel 5] [:beq :rel 7] [:cmp :imm 9]
+                 [:jsr :abs 0xC000] [:dey :imp nil] [:lsr :acc nil] [:and :imm 15]]]
+    (for [i (range n)]
+      {:id (str "g|" i) :game "g"
+       :listing (vec (for [_ (range (+ 20 (if (< i 2) 0 (mod i 41))))
+                           :let [[mnemonic mode operand] (choices (.nextInt random (count choices)))]]
+                       {:mnemonic mnemonic :mode mode :operand operand :addr 0
+                        ;; not the real bytes, but different ones for each
+                        :bytes [(bit-and 255 (hash [mnemonic mode])) (or operand 0)]}))})))
 
-(deftest repetitive-relatives
-  (testing "what only the less cautious search finds has to line up well"
-    (let [sta (fn [register] {:mnemonic :sta :mode :abs :operand register :bytes [0x8D (bit-and register 255) 0x40] :addr 0})
-          routine (fn [id listing] {:id id :game "g" :listing (vec listing)})
-          registers (map sta (range 0x4000 0x400A))
-          query (routine "g|1" registers)
-          longer (routine "g|2" (concat registers [(sta 0x4011) (sta 0x4015)]))
-          backwards (routine "g|3" (reverse registers))
-          indexed (routine "g|4" (map #(-> % (assoc :mode :abx) (assoc-in [:bytes 0] 0x9D)) registers))
-          hits (with-redefs [blast/search (fn [_ _ _ & options]
-                                            (when (some #{"-comp_based_stats"} options)
-                                              (for [s ["g|1" "g|2" "g|3" "g|4"]] {:query "g|1" :subject s :evalue 1e-9})))]
-                 (search/search nil [query] [query longer backwards indexed] 0.01))]
-      (is (= ["g|2"] (map (comp :id :found) hits)))
-      (is (= "10 of 10 the same (of 10 and 12)" (search/describe (first hits))) "with no E-value"))))
+(deftest relatives
+  (let [[query stranger & others :as routines] (made-up 300)
+        change (fn [listing at] (assoc-in listing [at :mnemonic] :eor))
+        ;; pasted into something bigger, with two instructions changed
+        relative {:id "h|1" :game "h"
+                  :listing (vec (concat (:listing (first others)) (-> (:listing query) (change 6) (change 13)) [(nth (:listing query) 3)]))}
+        hits (search/search [query] (conj routines relative) 0.001)]
+    (is (= ["h|1"] (map (comp :id :found) hits)) "the relative, and nothing else, not even itself")
+    (is (str/starts-with? (search/describe (first hits)) "18 of 20 the same (of 20 and 43), E = "))
+    (is (= "                                        22 more before"
+           (second (search/side-by-side (first hits) {}))))
+    (testing "a stranger has no relatives"
+      (is (= [] (search/search [stranger] (conj routines relative) 0.001))))
+    (testing "in a small collection, too"
+      (is (= ["h|1"] (map (comp :id :found) (search/search [query] (conj (take 20 routines) relative) 0.001)))))))

@@ -1,50 +1,42 @@
 (ns blast-processing.search
   "Where else does this subroutine appear?
 
-  It takes two steps. BLAST goes through the whole collection quickly and
-  picks out the likely relatives. Then our own alignment, which is slower
-  but sees whole instructions, lines each one up with the original.
+  Every routine in the collection is lined up with it, using the scores in
+  blast-processing.matrix, and blast-processing.chance says which matches are
+  too good to be luck. BLAST isn't needed: it saves time by skipping most of
+  the work, and there's little enough here to do it all.
 
-  That misses two kinds of relative, so each gets a look of its own:
-
-  - Short routines. With so few letters, a match could be chance. Copies
-    with exactly the same instructions always count.
-  - Repetitive routines, like one that writes to every sound register in
-    turn. BLAST plays down matches between sequences made of the same few
-    letters. Told not to, it finds these, and a lot of nonsense too, so our
-    own alignment has to agree (see `alike-enough`). They have no E-value,
-    as BLAST's can't be trusted there."
-  (:require [blast-processing.align :as align]
-            [blast-processing.blast :as blast]
-            [blast-processing.formats :as formats]
+  Short routines are a problem, as there's too little to go on. So copies
+  with exactly the same instructions are looked for separately, and always
+  count."
+  (:require [blast-processing.chance :as chance]
+            [blast-processing.fast-align :as fast]
+            [blast-processing.matrix :as matrix]
+            [blast-processing.spelling :as spelling]
+            [blast-processing.swaps :as swaps]
             [clojure.string :as str]
             [zeropage.disasm :as disasm]))
 
 (def shortest
-  "BLAST isn't given routines with fewer instructions than this."
+  "Routines with fewer instructions than this only match exact copies."
   8)
 
-(def alike-enough
-  "How alike (align/similarity) two routines have to be when only the less
-  cautious search found them.
-
-  Measured on 252 routines from 12 games, and 2,520 shuffled ones. At 0.6
-  it adds 18 pairs, like the routines that switch the sound chip on in
-  three games by one author. No shuffled routine matched any but the one it
-  was made from. Just below, at 0.56, come routines that only share a
-  style, like one game's title-enter and another's game-over-enter."
-  0.6)
+(def gap
+  "What leaving out an instruction costs, in the same units as the scores."
+  8)
 
 (defn- long-enough? [routine] (>= (count (:listing routine)) shortest))
 
 (defn- code [routine] (mapcat :bytes (:listing routine)))
-(defn- tokens [routine] (mapv align/token (:listing routine)))
 
-(defn- shapes
-  "A routine's instructions with only the addresses and constants taken
-  out. Pickier than tokens: LDA $C020 and LDA $C020,X are different."
-  [routine]
-  (mapv (juxt align/token :mode) (:listing routine)))
+(defn- shape
+  "An instruction with only its address or constant taken out. Pickier than
+  a kind: hardware registers stay as they are."
+  [{:keys [operand] :as instruction}]
+  [(matrix/kind instruction)
+   (when (spelling/hardware instruction) (if (< operand 0x4000) (bit-and operand 7) operand))])
+
+(defn- shapes [routine] (mapv shape (:listing routine)))
 
 (defn pick
   "The routines `text` asks for: GAME for all of a game's, or GAME:ROUTINE
@@ -60,34 +52,41 @@
           (seq (filter #(= (str id "|" (str/upper-case wanted)) (:id %)) routines))
           (throw (ex-info (str id " has no routine called " wanted ".") {}))))))
 
-(defn- blast-hits
-  "{[query-id subject-id] evalue}, with the best where BLAST found several
-  matching parts. `options` are more arguments for blastp."
-  [bin queries subjects evalue & options]
-  (if (and (seq queries) (seq subjects))
-    (reduce (fn [best {:keys [query subject evalue]}]
-              (update best [query subject] (fnil min ##Inf) evalue))
-            {}
-            (apply blast/search bin (formats/protein-fasta queries) (formats/protein-fasta subjects)
-                   "-evalue" (str evalue) options))
-    {}))
+(def ^:private score-kinds (delay (matrix/scorer (matrix/learned))))
 
-(defn- repetitive-hits
-  "[query-id subject-id] pairs that BLAST finds only when it's told not to
-  allow for repetitive sequences, and that our own alignment agrees with."
-  [bin queries subjects evalue]
-  (let [tokens-of (into {} (map (fn [r] [(:id r) (delay (tokens r))])) (concat queries subjects))]
-    (->> (keys (blast-hits bin queries subjects evalue "-comp_based_stats" "0"))
-         (pmap (fn [[q s :as pair]]
-                 (when (align/alike? @(tokens-of q) @(tokens-of s) alike-enough) pair)))
-         (remove nil?))))
+(defn- score-shapes
+  "The learned scores don't tell one hardware register from another. Here,
+  the same instruction on another register scores like the same instruction
+  somewhere else altogether. Otherwise, a routine that sets up one register
+  after another would match any that does, in any order."
+  [[x register-x] [y register-y]]
+  (if (and (= x y) (not= register-x register-y))
+    (@score-kinds x (assoc x 2 :another-register))
+    (@score-kinds x y)))
+
+(defn prepare
+  "Routines ready to search: {:shapes :scores :routines}. Each routine has
+  :codes, the shapes of its instructions as numbers, :masked, the same with repeats blanked
+  out, and :log-length, how long it is without them."
+  [routines]
+  (let [all (vec (distinct (mapcat shapes routines)))
+        number (zipmap all (range))
+        blank (count all)]
+    {:shapes (conj all nil)
+     :scores (swaps/table (conj all nil) (fn [x y] (if (and x y) (score-shapes x y) 0)))
+     :routines (vec (pmap (fn [r]
+                            (let [codes (int-array (map number (shapes r)))
+                                  masked (chance/mask codes blank)]
+                              (assoc r :codes codes :masked masked :shapes (shapes r)
+                                     :log-length (Math/log (max 4 (count (remove #{blank} masked)))))))
+                          routines))}))
 
 (defn- compare-routines
   "A hit: how `found` compares with `query`."
-  [query found evalue]
-  (let [a (shapes query)
-        b (shapes found)
-        pairs (align/alignment (tokens query) (tokens found))]
+  [{:keys [shapes scores]} query found evalue]
+  (let [a (:shapes query)
+        b (:shapes found)
+        pairs (fast/alignment (:codes query) (:codes found) scores (count shapes) gap)]
     {:query query :found found :evalue evalue :pairs pairs
      :same (count (filter (fn [[i j]] (and i j (= (a i) (b j)))) pairs))
      :lined-up (count pairs)
@@ -96,14 +95,24 @@
                  (= a b) :same-instructions
                  :else :related)}))
 
-(defn- convincing?
-  "A match without an E-value has nothing else to vouch for it, so enough of
-  its instructions have to be the same, addressing modes and all. (The
-  alignment's score overlooks those: INC $20 and INC $0320 look alike.)"
-  [{:keys [kind evalue same lengths]}]
-  (or evalue
-      (not= :related kind)
-      (>= same (* alike-enough (apply max lengths)))))
+(defn- e-values
+  "{subject-id evalue} for those at or under `limit`. A match has to be
+  better than chance by both of the ways in blast-processing.chance, and
+  gets the worse E-value of the two."
+  [{:keys [shapes scores]} query subjects limit]
+  (let [longest (reduce max 0 (map #(alength ^ints (:masked %)) subjects))
+        row (int-array (inc longest))
+        score (fn [codes subject] (fast/score codes (:masked subject) scores (count shapes) gap row))
+        points (mapv (fn [s] [(:log-length s) (score (:masked query) s)]) subjects)
+        usual (chance/usual (:log-length query) points)
+        size (count subjects)
+        shuffled (delay (chance/shuffles (:masked query) 50))]
+    (into {} (keep (fn [[subject [_ s :as point]]]
+                     (let [e (chance/e-value usual size point)]
+                       (when (<= e limit)
+                         (let [e (max e (chance/e-value-shuffled (map #(score % subject) @shuffled) size s))]
+                           (when (<= e limit) [(:id subject) e]))))))
+          (map vector subjects points))))
 
 (defn- closest-first [hits]
   (sort-by (juxt #(.indexOf [:same-bytes :same-instructions :related] (:kind %))
@@ -116,23 +125,21 @@
   "Hits for each of `queries` among `subjects`, closest first. `evalue` is
   the most chance to allow: how many matches this good you'd expect from
   a collection this size if nothing in it was related."
-  [bin queries subjects evalue]
-  (let [by-id (into {} (map (juxt :id identity)) subjects)
-        by-shapes (group-by shapes subjects)
-        long-queries (filter long-enough? queries)
-        long-subjects (filter long-enough? subjects)
-        repetitive (future (doall (repetitive-hits bin long-queries long-subjects evalue)))
-        blast (blast-hits bin long-queries long-subjects evalue)
-        related (reduce (fn [m [q s]] (update m q (fnil conj #{}) s)) {} (concat (keys blast) @repetitive))]
+  [queries subjects evalue]
+  (let [prepared (prepare (vals (into {} (map (juxt :id identity)) (concat queries subjects))))
+        by-id (into {} (map (juxt :id identity)) (:routines prepared))
+        subjects (mapv (comp by-id :id) subjects)
+        long-subjects (filterv long-enough? subjects)
+        by-shapes (group-by :shapes subjects)]
     (->> queries
-         (pmap (fn [{:keys [id] :as query}]
-                 (closest-first
-                  (for [found (-> (get related id #{})
-                                  (into (map :id) (by-shapes (shapes query)))
-                                  (disj id))
-                        :let [hit (compare-routines query (by-id found) (blast [id found]))]
-                        :when (convincing? hit)]
-                    hit))))
+         (pmap (fn [{:keys [id]}]
+                 (let [query (by-id id)
+                       close (when (long-enough? query) (e-values prepared query long-subjects evalue))]
+                   (closest-first
+                    (for [found (-> (set (keys close))
+                                    (into (map :id) (by-shapes (:shapes query)))
+                                    (disj id))]
+                      (compare-routines prepared query (by-id found) (get close found)))))))
          (apply concat)
          vec)))
 
@@ -145,8 +152,8 @@
 (defn describe
   "A hit in a few words. \"15 of 15 the same (of 16 and 74)\" is a stretch of
   15 instructions, all the same, in routines of 16 and 74: code that was
-  pasted into something bigger. No E-value means BLAST couldn't vouch for it:
-  the routine is short, or repetitive."
+  pasted into something bigger. No E-value means it's an exact copy too short
+  or repetitive to be sure of."
   [{:keys [kind same lined-up lengths evalue]}]
   (str (case kind
          :same-bytes "same bytes"
@@ -165,8 +172,8 @@
                        named (when (#{:jsr :jmp} (:mnemonic instruction)) (names (:game routine)))]
                    (format "%04X  %s" (:addr instruction)
                            (disasm/text instruction (fn [_ address] (get named address)))))))
-        a (shapes query)
-        b (shapes found)
+        a (:shapes query)
+        b (:shapes found)
         mark (fn [i j]
                (cond (not (and i j)) " "
                      (= (:bytes (nth (:listing query) i)) (:bytes (nth (:listing found) j))) "="

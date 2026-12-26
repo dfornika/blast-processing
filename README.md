@@ -6,8 +6,8 @@ A game's ROM is a long string of bytes, and somewhere in it are the
 subroutines: read the controller, move the player, play the next note.
 Programmers copied them, tweaked them and carried them from one game to the
 next, a bit like genes. This project turns ROMs into the files
-bioinformatics tools read, so that BLAST can look for the family
-resemblances.
+bioinformatics tools read, and searches a collection of games for the family
+resemblances, the way BLAST searches for related proteins.
 
 ## What it does
 
@@ -44,11 +44,11 @@ clojure -M:run search hopper:read-pad
 
 ```
 hopper:00889 read-pad, 16 instructions
-  alienscape:008C5 read-pad                same bytes, E = 4e-08
-  catch:00804 read-pad                     same bytes, E = 4e-08
-  star-run:012C5 read-pad                  same bytes, E = 4e-08
-  tower:009F6 read-pad                     same bytes, E = 4e-08
-  ladder-sprite:00000 reset                15 of 15 the same (of 16 and 74), E = 1e-07
+  alienscape:008C5 read-pad                same bytes, E = 3e-05
+  catch:00804 read-pad                     same bytes, E = 3e-05
+  star-run:012C5 read-pad                  same bytes, E = 3e-05
+  tower:009F6 read-pad                     same bytes, E = 3e-05
+  ladder-sprite:00000 reset                15 of 15 the same (of 16 and 74), E = 9e-05
 ```
 
 The last one is a surprise: that game has no `read-pad`, but its start-up code
@@ -64,17 +64,21 @@ exactly, and `~` is the same but for an address or a constant:
   C611  CLC                          =  D464  CLC
 ```
 
-BLAST picks out the likely relatives, and then our own alignment, which sees
-whole instructions, lines them up. A match with no E-value is one BLAST can't
-vouch for:
+The search lines the routine up with every other one in the collection, using
+[scores learned from 6502 code](docs/scoring-instructions.md). Then it asks if the
+match is any better than luck. The **E-value** is how many matches this good
+you'd expect by chance in a collection this size, so smaller is better. "Chance"
+is measured in two ways, and a match has to pass both:
 
-- **Short routines**, of fewer than 8 instructions. Only exact copies are
-  listed.
-- **Repetitive routines**, like one that writes to every sound register in
-  turn. BLAST plays these down, so the search asks again with that caution
-  turned off, and keeps what our own alignment agrees with. How strict to be
-  was set by trying it on 2,520 shuffled routines: none matched anything but
-  the routine it was made from.
+- **Against ordinary code.** How does this routine score with everything else in
+  the collection? Programmers everywhere used the same idioms, so some likeness
+  is normal.
+- **Against itself, shuffled.** If the same instructions in any old order match
+  just as well, the two routines only do the same sort of job.
+
+A small E-value means a match is hard to put down to luck. Look at how many
+instructions are the same, too. Routines of fewer than 8 instructions have too
+little to go on, so only exact copies are listed, with no E-value.
 
 - `search GAME` compares a whole game with each of the others.
 - A routine with no name goes by its place in the ROM, as in `thwaite:00609`.
@@ -87,9 +91,6 @@ vouch for:
 - The collection is a folder with one text file for each game. **It has the
   games' machine code in it, so don't share it.** Git ignores the usual
   folder, `collection/`, but not one you choose with `--collection`.
-
-Searching needs BLAST+: `conda env create -f environment.yml`, then activate
-it, or say where it is with `--blast-bin`.
 
 ## What we've found
 
@@ -126,6 +127,7 @@ out.)
 
 | Method | Best hit is right | Shuffled routines with a "significant" hit |
 |---|---|---|
+| our search | 261 (89%) | 0 of 89 |
 | `blastp`, as it comes | 243 (83%) | 0 of 89 |
 | `blastp`, no composition adjustment | 269 (91%) | 57 of 89 |
 | `blastp`, short-query settings | 272 (93%) | 50 of 89 |
@@ -135,7 +137,21 @@ out.)
 the real ones with their letters in random order, so they should find
 nothing. BLAST allows for sequences that use some letters far more than
 others, as code does. Turning that off finds more, but its E-values stop
-meaning anything.
+meaning anything. That's why `search` stopped using BLAST. It gives up a few
+right answers here, and in return its E-values can be believed.
+
+The bigger test is 26 games by many companies. We searched them for 400 routines,
+picked at random, first with BLAST and our own alignment together, as `search`
+used to, and then the new way:
+
+| | With BLAST | Now |
+|---|---|---|
+| matches between companies with nothing to do with each other | 227 | 17 |
+| known distant relatives found, of 148 | 67 | 86 |
+
+The relatives come from the families in
+[Scoring instructions](docs/scoring-instructions.md), which the scores were
+learned from, so the second row flatters the new search a little.
 
 This is an easy test: the games share a library and an author. Most of the
 misses are routines that share a name but not a job. And of the 62 searches
@@ -143,7 +159,7 @@ for a routine the other game doesn't have, plain `blastp` still gave 10 a
 "significant" hit: related code, perhaps, but not the same routine.
 
 A first look at games by other people: *Concentration Room* and *Thwaite*
-have 15 significant hits between them. The strongest pairs a routine of 143
+had 15 significant hits between them with BLAST. The strongest pairs a routine of 143
 instructions with one of 161, with an E-value of 10⁻⁹¹. *LJ65* has a version
 of it too. It turned out to be a music player, and
 [A family of three](docs/a-family-of-three.md) tells its story. A small
