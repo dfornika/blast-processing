@@ -152,8 +152,8 @@ clojure -M:run benchmark ../nes-cljs/resources/public/roms/cartridj/{hopper,towe
   addresses, and without a log most of the code can't be found. nes-cljs's and
   FCEUX's logs help with that. Mesen's don't say where a bank was, so there
   it's a guess.
-- **Mesen's format** is read as its source code describes it. It hasn't been
-  tried on a file from Mesen itself yet.
+- **Real logs** have hardly been tried: one from Mesen 2, of a small game, reads
+  correctly. None from FCEUX yet, and none from a game that swaps banks.
 - **Mesen 1 and BizHawk** logs aren't supported.
 
 ## Tests
