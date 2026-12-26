@@ -35,6 +35,7 @@
 
 (def mesen-magic (mapv int "CDLv2"))
 (def mesen-header-size 9)
+(def mesen-jump-target 0x04)
 (def mesen-subroutine 0x08)
 (def mesen-sample 0x80)
 
@@ -50,23 +51,8 @@
 ;; ---------------------------------------------------------------------------
 ;; Filling in what each kind of file leaves out
 
-(defn- guess-window
-  "Which 8 KB window (0-3, from $8000) PRG offset `i` is seen in. Mesen's
-  file doesn't say. For games of 32 KB or less there's only one sensible
-  answer. For bigger ones this is a guess: the last bank at the top of
-  memory, and every other bank at $8000."
-  [prg-size bank-size i]
-  (cond
-    (= prg-size 16384) (+ 2 (quot i 8192))
-    (<= prg-size 32768) (quot i 8192)
-    :else (let [within (quot (mod i bank-size) 8192)
-                last-bank? (>= i (- prg-size bank-size))]
-            (if last-bank?
-              (+ (- 4 (quot bank-size 8192)) within)
-              within))))
-
-(defn- instruction-size [prg i]
-  (:size (disasm/decode (fn [a] (when (< a (bytes/size prg)) (bytes/at prg a))) i)))
+(defn- instruction-at [prg i]
+  (disasm/decode (fn [a] (let [j (+ i a)] (when (< j (bytes/size prg)) (bytes/at prg j)))) 0))
 
 (defn- instruction-starts
   "Where instructions start, as a set of PRG offsets. Neither file says so,
@@ -77,28 +63,98 @@
         code? #(flag? (bytes/at flags %) cl/flag-code)]
     (loop [i 0 starts (transient #{})]
       (cond (>= i n) (persistent! starts)
-            (code? i) (recur (long (+ i (instruction-size prg i))) (conj! starts i))
+            (code? i) (recur (long (+ i (:size (instruction-at prg i)))) (conj! starts i))
             :else (recur (inc i) starts)))))
+
+(defn bank-places
+  "Where in CPU memory each bank of a big game was: a vector of places,
+  counted in banks from $8000. Mesen's file doesn't say, but the code gives
+  it away. The log marks where every called subroutine starts, and
+  something had to call it, by an address in the place where the bank
+  really was. So a bank goes where the most of its subroutines have a JSR
+  somewhere in the log naming that address.
+
+  When that doesn't settle it (the bank only had data in it, say), it goes
+  where most of the others went. The last bank goes at the top, as on most
+  cartridges."
+  [prg bank-size raw starts]
+  (let [places (quot 32768 bank-size)
+        banks (quot (bytes/size prg) bank-size)
+        called (into #{} (comp (map #(instruction-at prg %))
+                               (filter #(= :jsr (:mnemonic %)))
+                               (map :operand))
+                     starts)
+        subroutines (group-by #(quot % bank-size) (filter #(flag? (bytes/at raw %) mesen-subroutine) starts))
+        found (vec (for [bank (range banks)
+                         :let [votes (for [place (range places)]
+                                       (count (filter #(called (+ 0x8000 (* place bank-size) (mod % bank-size)))
+                                                      (subroutines bank))))
+                               most (apply max votes)]]
+                     (when (and (pos? most) (= 1 (count (filter #{most} votes))))
+                       (.indexOf ^java.util.List votes most))))
+        usual (if-let [known (seq (remove nil? (butlast found)))]
+                (key (apply max-key val (sort (frequencies known))))
+                0)]
+    (vec (for [bank (range banks)]
+           (or (found bank)
+               (if (= bank (dec banks)) (dec places) usual))))))
+
+(defn- mesen-windows
+  "A function from a PRG offset to the 8 KB window (0-3, from $8000) it was
+  seen in. Games of 32 KB or less always have the same ROM in the same
+  place."
+  [prg bank-size raw starts]
+  (let [size (bytes/size prg)]
+    (cond
+      (= size 16384) #(+ 2 (quot % 8192))
+      (<= size 32768) #(quot % 8192)
+      :else (let [places (bank-places prg bank-size raw starts)
+                  windows (quot bank-size 8192)]
+              #(+ (* windows (places (quot % bank-size))) (quot (mod % bank-size) 8192))))))
+
+(defn- jumped-to-indirectly
+  "The PRG offsets reached through a jump table, or some other address
+  worked out by the game. Mesen marks everywhere that was jumped to, but
+  doesn't say how. So it's the marked places that no branch or JMP in the
+  log names."
+  [prg raw starts window-of]
+  (let [jumps (map #(assoc (instruction-at prg %) :at %) starts)
+        branched-to (into #{} (comp (filter #(= :rel (:mode %)))
+                                    (map (fn [{:keys [at operand]}]
+                                           (+ at 2 (if (< operand 128) operand (- operand 256))))))
+                          jumps)
+        jumped-to (into #{} (comp (filter #(and (= :jmp (:mnemonic %)) (= :abs (:mode %))))
+                                  (map :operand))
+                        jumps)
+        address #(+ 0x8000 (* 8192 (window-of %)) (mod % 8192))]
+    (into #{} (filter #(and (= mesen-jump-target
+                               (bit-and (bytes/at raw %) (bit-or mesen-jump-target mesen-subroutine)))
+                            (not (branched-to %))
+                            (not (jumped-to (address %)))))
+          starts)))
 
 (defn- ->log
   "The two arrays nes.inspect.routines wants (see nes.code-log)."
   [{:keys [prg bank-size]} raw kind]
   (let [n (bytes/size prg)
         starts (instruction-starts prg raw)
+        window-of (when (= kind :mesen) (mesen-windows prg bank-size raw starts))
+        indirect? (if (= kind :mesen) (jumped-to-indirectly prg raw starts window-of) #{})
         flags (bytes/make n)
         extra (bytes/make n)]
     (dotimes [i n]
       (let [b (bytes/at raw i)
             start? (contains? starts i)
             window (if (= kind :mesen)
-                     (bit-shift-left (guess-window n bank-size i) 2)
+                     (bit-shift-left (window-of i) 2)
                      (bit-and b 0x0C))]
         (when (flag? b (bit-or cl/flag-code cl/flag-data))
           (bytes/put! flags i
                       (bit-or (bit-and b (bit-or cl/flag-code cl/flag-data))
                               window
                               (if (= kind :mesen)
-                                (if (flag? b mesen-sample) cl/flag-sample 0)
+                                (bit-or (if (flag? b mesen-sample) cl/flag-sample 0)
+                                        (if (indirect? i) cl/flag-indirect-code 0))
                                 (bit-or (bit-and b (bit-or cl/flag-indirect-data cl/flag-sample))
                                         ;; FCEUX puts this on every byte of the
                                         ;; instruction: only the first is a target

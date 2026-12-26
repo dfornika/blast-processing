@@ -71,6 +71,31 @@
     (bytes/put! file (+ 9 0x20) 0x82)
     (is (pos? (bit-and cl/flag-sample (bytes/at (:flags (cdl/parse file game)) 0x20))))))
 
+(deftest mesen-jump-tables
+  (let [file (mesen-file (files/crc32 prg))
+        mark! (fn [i] (bytes/put! file (+ 9 i) (bit-or 4 (bytes/at file (+ 9 i)))))]
+    (run! mark! [0x00     ; the JMP at 3 goes here
+                 0x10     ; the BPL at 13 goes here, and it's a subroutine
+                 0x18])   ; nothing says it goes here
+    (is (= [0x18] (filterv #(pos? (bit-and cl/flag-indirect-code (bytes/at (:flags (cdl/parse file game)) %)))
+                           (range 0x40))))))
+
+(deftest where-mesen-saw-each-bank
+  ;; an MMC3 game of eight 8 KB banks. The last, at $E000, calls the others.
+  (let [prg (bytes/make 65536)
+        raw (bytes/make 65536)
+        put! (fn [at flag bs]
+               (bytes/copy-into! prg (bytes/from bs) at)
+               (dotimes [i (count bs)] (bytes/put! raw (+ at i) (if (zero? i) flag 1))))
+        last-bank (* 7 8192)]
+    (put! last-bank 1 [0x20 0x10 0xA0  0x20 0x20 0xC0  0x20 0x30 0xA0  0x4C 0x00 0xE0])
+    (put! 0x10 9 [0x60])                       ; bank 0, called at $A010
+    (put! (+ 8192 0x20) 9 [0x60])              ; bank 1, called at $C020
+    (put! (+ (* 2 8192) 0x30) 9 [0x60])        ; bank 2, called at $A030
+    (put! (+ (* 3 8192) 0x40) 1 [0x60])        ; bank 3 ran, but nothing says where
+    (is (= [1 2 1 1 1 1 1 3] (cdl/bank-places prg 8192 raw [0x10 (+ 8192 0x20) (+ (* 2 8192) 0x30) (+ (* 3 8192) 0x40)
+                                                            last-bank (+ last-bank 3) (+ last-bank 6) (+ last-bank 9)])))))
+
 (deftest logs-from-other-games
   (is (thrown-with-msg? Exception #"another game" (cdl/parse (bytes/make 32768) game)))
   (is (thrown-with-msg? Exception #"checksum" (cdl/parse (mesen-file 12345) game))))

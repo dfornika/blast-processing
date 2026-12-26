@@ -96,6 +96,15 @@
                  (= a b) :same-instructions
                  :else :related)}))
 
+(defn- convincing?
+  "A match without an E-value has nothing else to vouch for it, so enough of
+  its instructions have to be the same, addressing modes and all. (The
+  alignment's score overlooks those: INC $20 and INC $0320 look alike.)"
+  [{:keys [kind evalue same lengths]}]
+  (or evalue
+      (not= :related kind)
+      (>= same (* alike-enough (apply max lengths)))))
+
 (defn- closest-first [hits]
   (sort-by (juxt #(.indexOf [:same-bytes :same-instructions :related] (:kind %))
                  #(or (:evalue %) ##Inf)
@@ -120,8 +129,10 @@
                  (closest-first
                   (for [found (-> (get related id #{})
                                   (into (map :id) (by-shapes (shapes query)))
-                                  (disj id))]
-                    (compare-routines query (by-id found) (blast [id found]))))))
+                                  (disj id))
+                        :let [hit (compare-routines query (by-id found) (blast [id found]))]
+                        :when (convincing? hit)]
+                    hit))))
          (apply concat)
          vec)))
 
