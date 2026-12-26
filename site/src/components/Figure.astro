@@ -2,14 +2,18 @@
 // The figures an article can ask for, with <!-- figure: name -->
 import Barcodes from './Barcodes.astro';
 import Genes from './Genes.astro';
+import Shared from './Shared.astro';
+import Studios from './Studios.astro';
 import RomMap from './RomMap.astro';
 import Synteny from './Synteny.astro';
 import Tree from './Tree.astro';
 import { trees } from '../lib/data';
 interface Props { name: string }
 const { name } = Astro.props;
-if (!['barcodes', 'genes', 'synteny', 'metroid-map', 'tiles-tree', 'players-tree', 'capcom-tree'].includes(name)) throw new Error(`No figure called ${name}`);
+if (!['studios', 'shared', 'barcodes', 'genes', 'synteny', 'metroid-map', 'tiles-tree', 'players-tree', 'capcom-tree'].includes(name)) throw new Error(`No figure called ${name}`);
 ---
+{name === 'studios' && <Studios />}
+{name === 'shared' && <Shared />}
 {name === 'barcodes' && <Barcodes />}
 {name === 'genes' && <Genes />}
 {name === 'synteny' && <Synteny />}

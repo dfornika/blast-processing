@@ -7,7 +7,7 @@ const pairs = Object.entries(relatives)
   .flatMap(([a, list]) => list.map((r) => ({ a: game(a), b: game(r.game), runs: r.runs })))
   .filter(({ a, b }) => { const k = [a.id, b.id].sort().join('|'); return !seen.has(k) && !!seen.add(k); })
   .filter(({ a, b }) => !sameMaker(a, b))
-  .sort((x, y) => y.runs - x.runs).slice(0, 25);
+  .sort((x, y) => y.runs - x.runs).filter((p) => p.runs >= 150);
 ---
 <Page title="Who shares code" description={`A map of the code that ${games.length} NES games share.`}>
   <div class="wrap">
@@ -15,7 +15,7 @@ const pairs = Object.entries(relatives)
     <Circle />
     <section>
       <h2>Different companies, same code</h2>
-      <p>These pairs share the most, though neither the developer nor the publisher is the same in our list. Often that's a studio the list doesn't name. <a href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/stories/is-there-a-barcode/#when-its-wrong-it-might-be-right`}>We checked a few</a>.</p>
+      <p>These pairs share the most, though they have neither a developer nor a publisher in common. Usually it's a music player that both companies used, or that somebody took along to a new job. <a href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/stories/ghost-writers/`}>We looked into them</a>.</p>
       <div class="table" tabindex="0"><table>
         <thead><tr><th>Game</th><th>Shares code with</th><th>Runs</th></tr></thead>
         <tbody>{pairs.map(({ a, b, runs }) => <tr>{[a, b].map((g) => <td><a href={gameHref(g.id)}>{g.title}</a><br /><span class="soft">{company(g)}</span></td>)}<td>{runs.toLocaleString('en')}</td></tr>)}</tbody>

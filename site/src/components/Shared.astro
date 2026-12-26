@@ -1,0 +1,22 @@
+---
+// Where two games' shared code is, in each cartridge.
+import RomMap from './RomMap.astro';
+import pairs from '../data/shared.json';
+import { game } from '../lib/data';
+const say = ['One studio: little pieces, all over', 'One music player: a single block'];
+---
+<figure class="figure breakout">
+  <ul class="legend"><li><i style="--c:var(--orange)" />Shared with the other game</li><li><i style="--c:var(--grey-2)" />The rest of its code</li><li><i style="--c:var(--faint);box-shadow:inset 0 0 0 1px var(--line)" />Data, or not found</li></ul>
+  <div class="pairs">
+    {pairs.map((pair, i) => (
+      <div><h3>{say[i]}</h3>{pair.map((g) => <p class="ui">{game(g.game).title}</p><RomMap banks={g.banks} />)}</div>
+    ))}
+  </div>
+  <figcaption><strong>Where the shared code is.</strong> Each row is 16 KB of the cartridge.</figcaption>
+</figure>
+<style>
+  .pairs { display: grid; gap: 2rem; }
+  h3 { font-size: 1.05rem; }
+  p { margin: .7rem 0 .3rem; }
+  @media (min-width: 46rem) { .pairs { grid-template-columns: 1fr 1fr; } }
+</style>

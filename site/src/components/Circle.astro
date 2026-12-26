@@ -43,7 +43,7 @@ for (const l of lines) for (const g of [l.a, l.b]) connected.set(g, (connected.g
       <select><option value="">All of them</option>{games.filter((g) => connected.has(g.id)).map((g) => <option value={g.id}>{g.title}</option>)}</select>
     </label>
   </div>
-  <svg viewBox="-40 -40 940 940" role="img" aria-label={`${lines.length} pairs of games that share a lot of code, ${across} of them by different companies`}>
+  <svg viewBox="-80 -40 1020 940" role="img" aria-label={`${lines.length} pairs of games that share a lot of code, ${across} of them by different companies`}>
     <g class="lines">{lines.map((l) => <path class:list={{ across: !l.same }} data-a={l.a} data-b={l.b} d={l.d} stroke-width={l.width.toFixed(1)} data-tip={`${game(l.a).title}\n${game(l.b).title}\n${l.runs.toLocaleString('en')} shared runs`} />)}</g>
     {sectors.map((s) => <path class="arc" d={s.d} />)}
     {sectors.flatMap((s) => s.gs).map((g) => (
