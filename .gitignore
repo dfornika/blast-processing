@@ -2,6 +2,7 @@
 *.nes
 *.cdl
 *.code-log.tsv
+/data/
 # The collection has games' code in it
 /collection/
 /out/

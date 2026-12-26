@@ -112,9 +112,10 @@
           query (routine "g|1" registers)
           longer (routine "g|2" (concat registers [(sta 0x4011) (sta 0x4015)]))
           backwards (routine "g|3" (reverse registers))
+          indexed (routine "g|4" (map #(-> % (assoc :mode :abx) (assoc-in [:bytes 0] 0x9D)) registers))
           hits (with-redefs [blast/search (fn [_ _ _ & options]
                                             (when (some #{"-comp_based_stats"} options)
-                                              (for [s ["g|1" "g|2" "g|3"]] {:query "g|1" :subject s :evalue 1e-9})))]
-                 (search/search nil [query] [query longer backwards] 0.01))]
+                                              (for [s ["g|1" "g|2" "g|3" "g|4"]] {:query "g|1" :subject s :evalue 1e-9})))]
+                 (search/search nil [query] [query longer backwards indexed] 0.01))]
       (is (= ["g|2"] (map (comp :id :found) hits)))
       (is (= "10 of 10 the same (of 10 and 12)" (search/describe (first hits))) "with no E-value"))))

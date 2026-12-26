@@ -144,16 +144,31 @@ To run it, with BLAST+ from `conda env create -f environment.yml`:
 clojure -M:run benchmark ../nes-cljs/resources/public/roms/cartridj/{hopper,tower,star-run,alienscape,catch}.nes
 ```
 
+## How much does the kind of log matter?
+
+We recorded 75 seconds of *Super Mario Bros. 3* on nes-cljs's console, and saved
+it in all three formats. It's a big game, with 32 banks of ROM. The full log
+gives 173 subroutines. From the other two:
+
+| Log | Found | Exactly the same as with the full log |
+|---|---|---|
+| Mesen format | 185 | 165 |
+| FCEUX format | 156 | 156 |
+
+Mesen's marks where each subroutine starts, so little is missed, but some of the
+extra ones may be data mistaken for code. FCEUX's doesn't, so it misses some,
+but gets the rest right. With no log at all, only 5 are found.
+
 ## Limits
 
 - **Logs only know what was played.** The rest is found by following the
   code, which can't see through jump tables.
 - **Big games are harder.** They swap banks of ROM in and out of the same
   addresses, and without a log most of the code can't be found. nes-cljs's and
-  FCEUX's logs help with that. Mesen's don't say where a bank was, so there
-  it's a guess.
-- **Real logs** have hardly been tried: one from Mesen 2, of a small game, reads
-  correctly. None from FCEUX yet, and none from a game that swaps banks.
+  FCEUX's logs say where each bank was. Mesen's don't, so it's worked out from
+  the calls in the code, and jump tables from the jumps.
+- **Few real logs have been tried**: two from Mesen 2 and one from FCEUX. The big
+  games among them both have the same kind of cartridge (MMC3).
 - **Mesen 1 and BizHawk** logs aren't supported.
 
 ## Tests
