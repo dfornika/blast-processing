@@ -169,11 +169,6 @@
     (is (= 1.0 (align/similarity tokens tokens)))
     (is (< 0.2 (align/similarity tokens (subvec tokens 0 3)) 0.8))
     (is (zero? (align/similarity [[:nop nil]] [[:rts nil]])))
-    (testing "alike enough"
-      (is (align/alike? tokens tokens 1.0))
-      (is (align/alike? tokens (subvec tokens 0 5) 0.6))
-      (is (not (align/alike? tokens (subvec tokens 0 3) 0.6)) "too short to be")
-      (is (not (align/alike? tokens (vec (reverse tokens)) 0.6)) "the same instructions, in another order"))
     (testing "lined up"
       (is (= (map #(vector % %) (range 6)) (align/alignment tokens tokens)))
       (is (= [] (align/alignment [[:nop nil]] [[:rts nil]])))

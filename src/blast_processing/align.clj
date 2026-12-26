@@ -89,11 +89,3 @@
   instructions; a short routine inside a long one scores low."
   [a b]
   (/ (best-local-score a b) (double (max 1 (self-score a) (self-score b)))))
-
-(defn alike?
-  "Is `similarity` at least `least`? Quicker than working it out when one
-  routine is so much longer that it can't be."
-  [a b least]
-  (let [[shorter longer] (sort [(self-score a) (self-score b)])]
-    (and (>= shorter (* least longer))
-         (>= (similarity a b) least))))

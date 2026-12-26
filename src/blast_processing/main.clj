@@ -37,11 +37,11 @@
   clojure -M:run remove NAME
       Take a game out of it. The ROM isn't touched.
 
-  clojure -M:run search GAME:ROUTINE [--evalue 0.001] [--show 1] [--blast-bin DIR]
+  clojure -M:run search GAME:ROUTINE [--evalue 0.001] [--show 1]
       Where else does this subroutine appear? ROUTINE is a name, or a place
       in the ROM as in hopper:00010. --show is how many to line up beside it.
 
-  clojure -M:run search GAME [--evalue 0.001] [--blast-bin DIR]
+  clojure -M:run search GAME [--evalue 0.001]
       What does this game share with the others?
 
   The collection is the folder called collection, or say --collection DIR.
@@ -158,9 +158,9 @@
 
 (defn- search-routines
   "Where else do these routines appear? Their own game counts too."
-  [games queries {:keys [bin evalue show]}]
+  [games queries {:keys [evalue show]}]
   (doseq [query queries
-          :let [hits (search/search bin [query] (mapcat :routines games) evalue)
+          :let [hits (search/search [query] (mapcat :routines games) evalue)
                 names (into {} (for [g games]
                                  [(:id g) (into {} (keep #(when (:name %) [(:cpu-addr %) (:name %)])) (:routines g))]))]]
     (println (str (search/label query) ", " (count (:listing query)) " instructions"))
@@ -175,10 +175,10 @@
 
 (defn- search-game
   "What does this game share with each of the others?"
-  [games id {:keys [bin evalue]}]
+  [games id {:keys [evalue]}]
   (let [mine? #(= id (:id %))
         queries (filter #(>= (count (:listing %)) search/shortest) (search/pick games id))
-        hits (search/search bin queries (mapcat :routines (remove mine? games)) evalue)]
+        hits (search/search queries (mapcat :routines (remove mine? games)) evalue)]
     (println id "has" (count queries) "subroutines of" search/shortest "instructions or more.")
     (doseq [{other :id} (remove mine? games)
             ;; hits come closest first, so the first for a routine is its best
@@ -194,11 +194,10 @@
                          (search/describe hit)))))))
 
 (defn search [args]
-  (let [[[wanted & extra] options] (parse-args args #{"--evalue" "--show" "--blast-bin" "--collection"})
+  (let [[[wanted & extra] options] (parse-args args #{"--evalue" "--show" "--collection"})
         _ (when (or (nil? wanted) extra) (throw (ex-info "search takes one GAME or GAME:ROUTINE" {:usage true})))
         games (collection/games (collection-dir options))
-        settings {:bin (options "--blast-bin")
-                  :evalue (number-option options "--evalue" 0.001)
+        settings {:evalue (number-option options "--evalue" 0.001)
                   :show (number-option options "--show" 1)}
         queries (search/pick games wanted)]
     (if (re-find #"[:|]" wanted)
@@ -265,7 +264,7 @@
         (println (format "    right with E <= 0.001: %d; same when the routine isn't there: %d of %d; shuffled routines: %d of %d"
                          right-strong (:strong-without-answer m) (:no-answer m) (:shuffled-strong m) (:shuffled m)))))
     (println "\nWrong (wanted -> found), BLAST as it comes:")
-    (doseq [[wanted found] (take 15 (:misses (second methods)))]
+    (doseq [[wanted found] (take 15 (:misses (first (filter :misses methods))))]
       (println "   " wanted "->" (or found "no hit, or one with no name")))))
 
 (defn -main [& [command & args]]

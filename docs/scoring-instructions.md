@@ -94,7 +94,9 @@ The table is in the layout BLOSUM62 comes in.
 
 ## Limits
 
-- **It isn't used by `search` yet.** That still uses BLAST and the made-up scores.
+- **It can't tell hardware registers apart.** There's too little evidence to learn
+  that, so `search` adds a rule of its own: another register scores like another
+  place.
 - **There isn't much evidence.** After counting copies once, it comes to about
   4,600 lined-up instructions, and 309 different swaps. BLOSUM had far
   more. When a swap hasn't been seen, it gets the average score for its row in
