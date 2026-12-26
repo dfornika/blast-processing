@@ -62,6 +62,9 @@
       (is (= [] (starts f cl/extra-subroutine)))
       (is (= [0x10] (starts m cl/extra-subroutine))))))
 
+(deftest a-game-with-no-graphics-rom
+  (is (= :fceux (:kind (cdl/parse (bytes/make 16384) (assoc game :chr-size 0))))))
+
 (deftest an-indirect-jump-marks-one-start
   (let [log (cdl/parse (flags [0x10 0x13 0x19]) game)]
     (is (= [0x10] (filterv #(pos? (bit-and cl/flag-indirect-code (bytes/at (:flags log) %))) (range 16384))))))
