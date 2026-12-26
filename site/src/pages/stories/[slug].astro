@@ -1,0 +1,39 @@
+---
+import { getEntry } from 'astro:content';
+import Box from '../../components/Box.astro';
+import Figure from '../../components/Figure.astro';
+import Page from '../../layouts/Page.astro';
+import { game, href } from '../../lib/data';
+import { stories, type Story } from '../../lib/stories';
+
+export function getStaticPaths() {
+  return stories.map((story, i) => ({ params: { slug: story.slug }, props: { story, next: stories[(i + 1) % stories.length] } }));
+}
+interface Props { story: Story; next: Story }
+const { story, next } = Astro.props;
+const html = (await getEntry('stories', story.slug))?.rendered?.html;
+if (!html) throw new Error(`docs/${story.slug}.md is missing`);
+// text, figure, text, figure, ..., text
+const parts = html.split(/<!--\s*figure:\s*([\w-]+)\s*-->/);
+---
+<Page title={story.title} description={story.deck}>
+  <article>
+    <header>
+      <div class="prose">
+        <h1>{story.title}</h1>
+        <p class="deck">{story.deck}</p>
+        {story.games.length > 0 && <div class="row">{story.games.map((id) => <Box game={game(id)} width={110} eager />)}</div>}
+      </div>
+    </header>
+    <div class="prose">
+      {parts.map((part, i) => (i % 2 ? <Figure name={part} /> : <Fragment set:html={part} />))}
+      <p class="next ui">Next: <a href={href(`/stories/${next.slug}/`)}>{next.title}</a></p>
+    </div>
+  </article>
+</Page>
+<style>
+  header { padding-block: 2.8rem 1.4rem; }
+  .deck { font-size: 1.25rem; line-height: 1.45; color: var(--soft); margin: .9rem 0 1.5rem; }
+  .row { display: grid; grid-template-columns: repeat(4, minmax(0, 110px)); gap: .7rem; }
+  .next { margin-top: 3.5rem; padding-top: 1.2rem; border-top: 1px solid var(--line); font-size: 1.05rem; }
+</style>

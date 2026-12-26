@@ -1,0 +1,40 @@
+---
+import { game, synteny } from '../lib/data';
+const W = 1000, gap = 74, bar = 14, top = 26;
+const X = (n: number) => (W * n) / synteny.size;
+const where = new Map(synteny.tracks.flatMap((t, i) => t.routines.map((r) => [r.id, { ...r, y: top + i * gap, game: t.game }] as const)));
+const height = top + (synteny.tracks.length - 1) * gap + bar + 6;
+const f = (n: number) => n.toFixed(1);
+const bands = synteny.links.map((l) => {
+  const a = where.get(l.from)!, b = where.get(l.to)!;
+  const y0 = a.y + bar + 1, y1 = b.y - 1, m = (y0 + y1) / 2;
+  const d = `M${f(X(a.from))} ${y0}C${f(X(a.from))} ${m} ${f(X(b.from))} ${m} ${f(X(b.from))} ${y1}H${f(X(b.to))}C${f(X(b.to))} ${m} ${f(X(a.to))} ${m} ${f(X(a.to))} ${y0}Z`;
+  return { ...l, d, tip: `${game(a.game).title} and ${game(b.game).title}\n${l.copy ? 'The same instructions' : `${Math.round(100 * l.likeness)}% of instructions the same`}` };
+});
+---
+<figure class="figure breakout">
+  <ul class="legend">
+    <li><i style="--c:var(--blue)" />The same instructions</li><li><i style="--c:var(--orange)" />A bit different</li><li><i style="--c:var(--ink)" />A routine</li>
+  </ul>
+  <div class="scroll" tabindex="0" role="group" aria-label="The order of sound routines in six Capcom games">
+    <svg viewBox={`0 0 ${W} ${height}`} style="min-width:44rem;width:100%">
+      {bands.map((b) => <path class:list={['band', { changed: !b.copy }]} d={b.d} data-tip={b.tip} />)}
+      {synteny.tracks.map((t, i) => (
+        <g>
+          <text x="0" y={top + i * gap - 7}>{game(t.game).title}, {game(t.game).year ?? '1990'}</text>
+          <line x1="0" x2={W} y1={top + i * gap + bar / 2} y2={top + i * gap + bar / 2} />
+          {t.routines.map((r) => <rect x={f(X(r.from) + .5)} y={top + i * gap} width={f(Math.max(1.5, X(r.to) - X(r.from) - 1))} height={bar} rx="1.5" data-tip={`${game(t.game).title}\nRoutine at ${(t.start + r.from).toString(16).toUpperCase().padStart(5, '0')}`} />)}
+        </g>
+      ))}
+    </svg>
+  </div>
+  <figcaption><strong>The first {synteny.size / 1024} KB of sound code in six games.</strong> Gaps are data, or code that didn't run while we were logging.</figcaption>
+</figure>
+<style>
+  text { font: 640 13px var(--display); fill: var(--ink); paint-order: stroke; stroke: var(--card); stroke-width: 4px; }
+  line { stroke: var(--line); }
+  rect { fill: var(--ink); }
+  .band { fill: var(--blue); fill-opacity: .3; }
+  .band.changed { fill: var(--orange); fill-opacity: .6; }
+  .band:hover { fill-opacity: .85; }
+</style>

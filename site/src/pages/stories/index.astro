@@ -1,0 +1,16 @@
+---
+import StoryCard from '../../components/StoryCard.astro';
+import Page from '../../layouts/Page.astro';
+import { stories } from '../../lib/stories';
+---
+<Page title="Stories" description="What we found by comparing the code of 235 NES games.">
+  <div class="wrap list">
+    <h1>Stories</h1>
+    <div class="grid">{stories.map((s, i) => <StoryCard story={s} lead={i === 0} />)}</div>
+  </div>
+</Page>
+<style>
+  .list { padding-top: 2.6rem; }
+  h1 { margin-bottom: 1.6rem; }
+  .grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); }
+</style>

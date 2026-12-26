@@ -1,0 +1,18 @@
+---
+// A game's box. The title is underneath, in case the picture doesn't come.
+import { artFull, artSmall, type Game } from '../lib/data';
+interface Props { game: Game; width: number; eager?: boolean }
+const { game, width, eager } = Astro.props;
+---
+<span class="box" style={`--w:${width}px`} aria-hidden="true">
+  <span class="name">{game.title}</span>
+  {game.art && (
+    <img src={artSmall(game.art, width * 2)} data-full={artFull(game.art)} alt="" loading={eager ? 'eager' : 'lazy'} decoding="async"
+      onerror="if(this.dataset.full){this.src=this.dataset.full;delete this.dataset.full}else this.remove()" />
+  )}
+</span>
+<style>
+  .box { position: relative; display: grid; place-items: center; width: var(--w); max-width: 100%; aspect-ratio: 5 / 7; background: var(--deck); color: var(--deck-ink); border-radius: 3px; overflow: hidden; flex: none; }
+  .name { font: 700 clamp(.5rem, calc(var(--w) / 10), 1rem)/1.15 var(--display); padding: .3em; text-align: center; overflow-wrap: anywhere; }
+  img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+</style>

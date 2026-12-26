@@ -144,6 +144,8 @@ draws a list of tiles. Fans have
 lined that up with *Dr. Mario*, and the routine is the same, instruction for
 instruction.
 
+<!-- figure: tiles-tree -->
+
 So Nintendo built its heirloom into a machine, and anyone who made disk games
 had a copy to hand. *Zelda* was a disk game first, which fits. We can't say how
 each company got its copy, only that it wasn't a secret.

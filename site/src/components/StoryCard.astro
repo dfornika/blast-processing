@@ -1,0 +1,25 @@
+---
+import Box from './Box.astro';
+import { game, href } from '../lib/data';
+import type { Story } from '../lib/stories';
+interface Props { story: Story; lead?: boolean }
+const { story, lead } = Astro.props;
+---
+<a class:list={['card', { lead }]} href={href(`/stories/${story.slug}/`)}>
+  {story.games.length > 0 && <span class="row">{story.games.map((id) => <Box game={game(id)} width={lead ? 132 : 84} eager={lead} />)}</span>}
+  <span class="words"><h3>{story.title}</h3><p>{story.deck}</p></span>
+</a>
+<style>
+  .card { display: flex; flex-direction: column; gap: 1rem; background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 1.1rem; color: var(--ink); text-decoration: none; }
+  .card:hover { border-color: var(--ink); }
+  .card:hover h3 { text-decoration: underline; text-decoration-thickness: 2px; }
+  .row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5rem; }
+  .row > :global(.box) { width: 100%; }
+  h3 { font-size: 1.3rem; }
+  p { margin: 0; line-height: 1.45; }
+  @media (min-width: 52rem) {
+    .lead { flex-direction: row; align-items: center; gap: 2rem; padding: 1.5rem; grid-column: 1 / -1; }
+    .lead .row { flex: 1.2; } .lead .words { flex: 1; }
+    .lead h3 { font-size: 2rem; } .lead p { font-size: 1.15rem; }
+  }
+</style>

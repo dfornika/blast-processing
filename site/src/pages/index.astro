@@ -1,0 +1,58 @@
+---
+import Barcodes from '../components/Barcodes.astro';
+import Circle from '../components/Circle.astro';
+import StoryCard from '../components/StoryCard.astro';
+import Page from '../layouts/Page.astro';
+import { barcodes, games, href, totalSubroutines } from '../lib/data';
+import { stories } from '../lib/stories';
+const [lead, ...others] = stories.filter((s) => s.games.length);
+const behind = stories.filter((s) => !s.games.length);
+---
+<Page description="Studying NES games the way biologists study genomes: which ones share code, and who passed it on.">
+  <section class="hero">
+    <Barcodes hero />
+    <div class="wrap">
+      <h1>NES games have relatives</h1>
+      <p>Programmers copied code, tweaked it and carried it from one game to the next. So we went looking for family resemblances, with the methods biologists use on genes.</p>
+      <p class="ui key">Above: how {Object.keys(barcodes).length} games read your button presses. Each column is a game. <a href={href('/stories/is-there-a-barcode/')}>What the colours mean</a></p>
+    </div>
+  </section>
+  <section class="wrap">
+    <h2>Start with a story</h2>
+    <div class="grid"><StoryCard story={lead} lead />{others.map((s) => <StoryCard story={s} />)}</div>
+  </section>
+  <section class="wrap">
+    <h2>Who shares code with whom</h2>
+    <p class="intro">Every game sits on the rim, next to others by the same company. A line joins two that share a lot of code. Most lines stay inside a company. The ones that don't are often a studio working for somebody else.</p>
+    <Circle />
+  </section>
+  <section class="wrap how">
+    <div>
+      <h2>How it works</h2>
+      <p>A cartridge is a long string of bytes, and somewhere in it are the subroutines: read the controller, move the player, play the next note. We found {totalSubroutines.toLocaleString('en')} of them in {games.length} games.</p>
+      <p>Then we borrowed from <a href="https://en.wikipedia.org/wiki/BLAST_(biotechnology)">BLAST</a>, the program biologists use to find related genes. It lines two sequences up, scores how alike they are, and asks how likely that is by chance. Ours does the same for 6502 machine code.</p>
+      <p>And yes, <a href="https://en.wikipedia.org/wiki/Blast_processing">that's where the name comes from</a>.</p>
+    </div>
+    <div>
+      <h2>Behind the scenes</h2>
+      <div class="stack">{behind.map((s) => <StoryCard story={s} />)}</div>
+    </div>
+  </section>
+</Page>
+<style>
+  .hero { background: var(--deck); color: var(--deck-ink); --grey-1: #6e6c69; --grey-2: #3e3d40; --orange: #e76624; --blue: #338ced; --aqua: #00a888; }
+  .hero :global(.gel) { height: clamp(11rem, 30vw, 19rem); }
+  .hero .wrap { padding-block: 2rem 2.6rem; }
+  .hero h1 { font-size: clamp(2.3rem, 7.4vw, 5rem); font-stretch: 122%; font-weight: 830; }
+  .hero p { max-width: 38rem; font-size: 1.2rem; line-height: 1.5; margin: 1rem 0 0; }
+  .hero .key { font-size: .9rem; color: var(--deck-soft); }
+  .hero a { color: inherit; }
+  section + section { margin-top: 3.6rem; }
+  .grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); }
+  .intro { max-width: var(--measure); margin: 0; }
+  .how { display: grid; gap: 2.5rem; }
+  .how p { max-width: 36rem; }
+  .how > div > p:first-of-type { margin-top: 0; }
+  .stack { display: grid; gap: 1rem; }
+  @media (min-width: 52rem) { .how { grid-template-columns: 1.1fr 1fr; } }
+</style>

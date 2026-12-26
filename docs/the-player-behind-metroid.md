@@ -109,6 +109,8 @@ same, out of those that line up.
 | ***Metroid*** | 93/166 | 153/159 with *Kid Icarus* | 129/191 |
 | ***Dr. Mario*** | 85/197 | 129 to 131, of about 190 | 248/248 with *Tetris* |
 
+<!-- figure: players-tree -->
+
 - **1984.** Only a scrap is there: the 19 instructions that handle repeats. They're
   the same in all four games. The rest of the player has separate code for each
   channel.
@@ -118,6 +120,11 @@ same, out of those that line up.
   *Metroid* and *Gumshoe* match in 159 places out of 163.
 - **1989.** Phrases, wobbles and changes of speed arrive by *Tetris*. *Dr. Mario*, a
   year later, has the same instructions, all 248.
+
+You can see how *Metroid* carries it around, too. Here's the whole cartridge. The
+music player is at the right of the first six rows:
+
+<!-- figure: metroid-map -->
 
 So *Dr. Mario* didn't get its player from *Metroid*. It got *Tetris*'s, and
 *Metroid*'s is an earlier version of the same thing.

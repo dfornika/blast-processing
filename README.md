@@ -9,6 +9,8 @@ next, a bit like genes. This project turns ROMs into the files
 bioinformatics tools read, and searches a collection of games for the family
 resemblances, the way BLAST searches for related proteins.
 
+**[See what we found on the website](https://dfornika.github.io/blast-processing/).**
+
 ## What it does
 
 An emulator can record a **code/data log** while you play:
@@ -103,6 +105,9 @@ little to go on, so only exact copies are listed, with no E-value.
 
 ## What we've found
 
+- [Is there a barcode?](docs/is-there-a-barcode.md): whether one small routine can
+  tell you who made a game
+- [Two Capcoms](docs/two-capcoms.md): how Capcom seems to have started again in 1990
 - [A family of three](docs/a-family-of-three.md): one music player, followed
   through three homebrew games.
 - [A Nintendo heirloom](docs/a-nintendo-heirloom.md): what *Super Mario Bros. 2*
@@ -219,6 +224,30 @@ but gets the rest right. With no log at all, only 5 are found.
 - **Few real logs have been tried**: two from Mesen 2 and one from FCEUX. The big
   games among them both have the same kind of cartridge (MMC3).
 - **Mesen 1 and BizHawk** logs aren't supported.
+
+## The website
+
+It's in `site/`, made with [Astro](https://astro.build/) and TypeScript. The stories
+come from `docs/`, and the charts from the files in `site/src/data`. Those have
+summaries of the games, but none of their code. To work on it:
+
+```
+cd site
+npm install
+npm run dev
+```
+
+To make the data again from your own collection and ROMs:
+
+```
+clojure -J-Xmx16g -M:run site-data data/roms
+```
+
+`games.json` is the one file there that's kept by hand: titles, companies, years, and
+which picture to show from the
+[libretro thumbnails](https://github.com/libretro-thumbnails/libretro-thumbnails).
+Most of it is from the [libretro database](https://github.com/libretro/libretro-database),
+so that file is shared under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 ## Tests
 

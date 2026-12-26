@@ -1,0 +1,54 @@
+---
+import Box from './Box.astro';
+import { company, game, gameHref, type TreeNode } from '../lib/data';
+interface Props { tree: TreeNode }
+const { tree } = Astro.props;
+
+const row = 46;
+const leaves: { id: string; x: number; y: number }[] = [];
+const lines: string[] = [];
+function place(node: TreeNode, from: number): { x: number; y: number } {
+  const x = from + node.length;
+  if (node.name) {
+    const leaf = { id: node.name, x, y: leaves.length * row + row / 2 };
+    leaves.push(leaf);
+    return leaf;
+  }
+  const kids = node.children!.map((c) => place(c, x));
+  const ys = kids.map((k) => k.y);
+  lines.push(...kids.map((k) => `M${x} ${k.y}H${k.x}`), `M${x} ${Math.min(...ys)}V${Math.max(...ys)}`);
+  return { x, y: (Math.min(...ys) + Math.max(...ys)) / 2 };
+}
+place(tree, 0);
+const deep = Math.max(...leaves.map((l) => l.x));
+const path = lines.join('').replace(/([MH])([\d.e-]+)/g, (_, c, x) => `${c}${((100 * Number(x)) / deep).toFixed(2)}`);
+const guides = leaves.map((l) => `M${((100 * l.x) / deep).toFixed(2)} ${l.y}H100`).join('');
+const height = leaves.length * row;
+---
+<div class="tree" style={`height:${height}px`}>
+  <svg viewBox={`0 0 100 ${height}`} preserveAspectRatio="none" style={`height:${height}px`} aria-hidden="true">
+    <path class="guide" d={guides} /><path class="branch" d={path} />
+  </svg>
+  <ul>
+    {leaves.map(({ id }) => {
+      const g = game(id);
+      const Tag = gameHref(id) ? 'a' : 'span';
+      return <li><Tag class="leaf" href={gameHref(id)}><Box game={g} width={28} /><span><b>{g.title}</b><small>{company(g)}{g.year && `, ${g.year}`}</small></span></Tag></li>;
+    })}
+  </ul>
+</div>
+<style>
+  .tree { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 17rem); gap: .6rem; }
+  svg { width: 100%; }
+  path { fill: none; vector-effect: non-scaling-stroke; }
+  .branch { stroke: var(--ink); stroke-width: 2; stroke-linecap: square; }
+  .guide { stroke: var(--line); stroke-width: 1; }
+  ul { margin: 0; padding: 0; list-style: none; }
+  li { height: 46px; display: flex; align-items: center; }
+  .leaf { display: flex; align-items: center; gap: .55rem; color: var(--ink); text-decoration: none; font: 400 .88rem/1.2 var(--display); min-width: 0; }
+  .leaf > span:last-child { min-width: 0; }
+  a.leaf:hover b { text-decoration: underline; }
+  b { font-weight: 680; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  small { color: var(--soft); font-size: .8rem; }
+  @media (max-width: 34rem) { .tree { grid-template-columns: minmax(0, 1fr) minmax(0, 12.2rem); } }
+</style>
