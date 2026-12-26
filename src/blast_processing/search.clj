@@ -5,9 +5,15 @@
   picks out the likely relatives. Then our own alignment, which is slower
   but sees whole instructions, lines each one up with the original.
 
-  BLAST can't say much about short routines: with so few letters, a match
-  could be chance. So copies with exactly the same instructions are looked
-  for separately, and always count."
+  That misses two kinds of relative, so each gets a look of its own:
+
+  - Short routines. With so few letters, a match could be chance. Copies
+    with exactly the same instructions always count.
+  - Repetitive routines, like one that writes to every sound register in
+    turn. BLAST plays down matches between sequences made of the same few
+    letters. Told not to, it finds these, and a lot of nonsense too, so our
+    own alignment has to agree (see `alike-enough`). They have no E-value,
+    as BLAST's can't be trusted there."
   (:require [blast-processing.align :as align]
             [blast-processing.blast :as blast]
             [blast-processing.formats :as formats]
@@ -17,6 +23,17 @@
 (def shortest
   "BLAST isn't given routines with fewer instructions than this."
   8)
+
+(def alike-enough
+  "How alike (align/similarity) two routines have to be when only the less
+  cautious search found them.
+
+  Measured on 252 routines from 12 games, and 2,520 shuffled ones. At 0.6
+  it adds 18 pairs, like the routines that switch the sound chip on in
+  three games by one author. No shuffled routine matched any but the one it
+  was made from. Just below, at 0.56, come routines that only share a
+  style, like one game's title-enter and another's game-over-enter."
+  0.6)
 
 (defn- long-enough? [routine] (>= (count (:listing routine)) shortest))
 
@@ -45,15 +62,25 @@
 
 (defn- blast-hits
   "{[query-id subject-id] evalue}, with the best where BLAST found several
-  matching parts."
-  [bin queries subjects evalue]
+  matching parts. `options` are more arguments for blastp."
+  [bin queries subjects evalue & options]
   (if (and (seq queries) (seq subjects))
     (reduce (fn [best {:keys [query subject evalue]}]
               (update best [query subject] (fnil min ##Inf) evalue))
             {}
-            (blast/search bin (formats/protein-fasta queries) (formats/protein-fasta subjects)
-                          "-evalue" (str evalue)))
+            (apply blast/search bin (formats/protein-fasta queries) (formats/protein-fasta subjects)
+                   "-evalue" (str evalue) options))
     {}))
+
+(defn- repetitive-hits
+  "[query-id subject-id] pairs that BLAST finds only when it's told not to
+  allow for repetitive sequences, and that our own alignment agrees with."
+  [bin queries subjects evalue]
+  (let [tokens-of (into {} (map (fn [r] [(:id r) (delay (tokens r))])) (concat queries subjects))]
+    (->> (keys (blast-hits bin queries subjects evalue "-comp_based_stats" "0"))
+         (pmap (fn [[q s :as pair]]
+                 (when (align/alike? @(tokens-of q) @(tokens-of s) alike-enough) pair)))
+         (remove nil?))))
 
 (defn- compare-routines
   "A hit: how `found` compares with `query`."
@@ -83,8 +110,11 @@
   [bin queries subjects evalue]
   (let [by-id (into {} (map (juxt :id identity)) subjects)
         by-shapes (group-by shapes subjects)
-        blast (blast-hits bin (filter long-enough? queries) (filter long-enough? subjects) evalue)
-        related (reduce (fn [m [q s]] (update m q (fnil conj #{}) s)) {} (keys blast))]
+        long-queries (filter long-enough? queries)
+        long-subjects (filter long-enough? subjects)
+        repetitive (future (doall (repetitive-hits bin long-queries long-subjects evalue)))
+        blast (blast-hits bin long-queries long-subjects evalue)
+        related (reduce (fn [m [q s]] (update m q (fnil conj #{}) s)) {} (concat (keys blast) @repetitive))]
     (->> queries
          (pmap (fn [{:keys [id] :as query}]
                  (closest-first
@@ -104,7 +134,8 @@
 (defn describe
   "A hit in a few words. \"15 of 15 the same (of 16 and 74)\" is a stretch of
   15 instructions, all the same, in routines of 16 and 74: code that was
-  pasted into something bigger."
+  pasted into something bigger. No E-value means BLAST couldn't vouch for it:
+  the routine is short, or repetitive."
   [{:keys [kind same lined-up lengths evalue]}]
   (str (case kind
          :same-bytes "same bytes"

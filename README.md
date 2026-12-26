@@ -65,8 +65,16 @@ exactly, and `~` is the same but for an address or a constant:
 ```
 
 BLAST picks out the likely relatives, and then our own alignment, which sees
-whole instructions, lines them up. BLAST can't tell much from routines of
-fewer than 8 instructions, so for those only exact copies are listed.
+whole instructions, lines them up. A match with no E-value is one BLAST can't
+vouch for:
+
+- **Short routines**, of fewer than 8 instructions. Only exact copies are
+  listed.
+- **Repetitive routines**, like one that writes to every sound register in
+  turn. BLAST plays these down, so the search asks again with that caution
+  turned off, and keeps what our own alignment agrees with. How strict to be
+  was set by trying it on 2,520 shuffled routines: none matched anything but
+  the routine it was made from.
 
 - `search GAME` compares a whole game with each of the others.
 - A routine with no name goes by its place in the ROM, as in `thwaite:00609`.
@@ -144,8 +152,8 @@ clojure -M:run benchmark ../nes-cljs/resources/public/roms/cartridj/{hopper,towe
   addresses, and without a log most of the code can't be found. nes-cljs's and
   FCEUX's logs help with that. Mesen's don't say where a bank was, so there
   it's a guess.
-- **Mesen's format** is read as its source code describes it. It hasn't been
-  tried on a file from Mesen itself yet.
+- **Real logs** have hardly been tried: one from Mesen 2, of a small game, reads
+  correctly. None from FCEUX yet, and none from a game that swaps banks.
 - **Mesen 1 and BizHawk** logs aren't supported.
 
 ## Tests

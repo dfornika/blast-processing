@@ -133,8 +133,9 @@ that it's family.
 
 **It missed one that is.** The routine that switches the sound chip on is
 plainly the same in all three games: 21 of *LJ65*'s 21 instructions are in
-*Concentration Room*'s 24. BLAST listed nothing. The routine is mostly writes to
-the sound chip, so its spelling is nearly all `H`s, `K`s and `D`s:
+*Concentration Room*'s 24. When we first searched, BLAST listed nothing. The
+routine is mostly writes to the sound chip, so its spelling is nearly all `H`s,
+`K`s and `D`s:
 
 ```
 LJ65                KHKHHHKHHKHHHDDDDDKHP
@@ -145,6 +146,18 @@ Thwaite             KHKHHHDDDKHKHHKHHHDDDDDKHP
 BLAST distrusts sequences like that, because in proteins they often match by
 accident. With that caution turned off it finds both relatives easily, along
 with a lot of nonsense (see the [benchmark](../README.md#does-blast-work-on-this)).
+
+So now the search does both. It asks BLAST a second time without the caution,
+and keeps only the matches that our own alignment agrees with:
+
+```
+$ clojure -M:run search croom:01302
+croom:01302, 24 instructions
+  thwaite:0049C            24 of 26 the same (of 24 and 26)
+  lj65:01001               21 of 24 the same (of 24 and 21)
+```
+
+There's no E-value, because BLAST's can't be trusted here.
 
 **And we never showed it one.** *LJ65* must have a routine to start a song. Its
 bytes are in the ROM, and they look like the one the other two games share. But
