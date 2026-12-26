@@ -1,0 +1,120 @@
+(ns blast-processing.annotate-test
+  (:require [blast-processing.align :as align]
+            [blast-processing.cdl :as cdl]
+            [blast-processing.formats :as formats]
+            [blast-processing.rom :as rom]
+            [blast-processing.spelling :as spelling]
+            [clojure.string :as str]
+            [clojure.test :refer [deftest is testing]]
+            [nes.bytes :as bytes]
+            [nes.code-log :as cl]))
+
+(def program
+  "A 16 KB game at $C000: {offset bytes}."
+  {0x00 [0x20 0x10 0xC0          ; reset: JSR $C010
+         0x4C 0x00 0xC0]         ;        JMP $C000
+   0x10 [0xAD 0x02 0x20          ; wait:  LDA $2002
+         0x10 0xFB               ;        BPL wait
+         0xBD 0x20 0xC0          ;        LDA $C020,X
+         0x4C 0x30 0xC0]         ;        JMP $C030
+   0x20 [1 2 3 4]                ; a table
+   0x30 [0x85 0x10 0x60]         ;        STA $10 / RTS
+   0x40 [0x40]                   ; nmi, irq: RTI
+   0x3FFA [0x40 0xC0 0x00 0xC0 0x40 0xC0]})
+
+(def prg
+  (let [a (bytes/make 16384)]
+    (doseq [[at bs] program] (bytes/copy-into! a (bytes/from bs) at))
+    a))
+
+(def nes-file
+  (let [a (bytes/make (+ 16 16384 8192))]
+    (bytes/copy-into! a (bytes/from [0x4E 0x45 0x53 0x1A 1 1 0 0]) 0)
+    (bytes/copy-into! a prg 16)))
+
+(def game (rom/parse "tiny" nes-file))
+
+(defn- flags [& ranges]
+  (let [a (bytes/make (+ 16384 8192))]
+    (doseq [[start end flag] ranges, i (range start end)] (bytes/put! a i flag))
+    a))
+
+;; the same playthrough, as each emulator would write it (window 2 is $C000)
+(def fceux-file (flags [0x00 0x06 0x09] [0x10 0x1B 0x09] [0x20 0x24 0x0A] [0x30 0x33 0x09]))
+(def mesen-body (flags [0x00 0x06 0x01] [0x10 0x1B 0x01] [0x10 0x11 0x09] [0x20 0x24 0x02] [0x30 0x33 0x01]))
+
+(defn- mesen-file [crc]
+  (let [a (bytes/make (+ 9 (bytes/size mesen-body)))]
+    (bytes/copy-into! a (bytes/from (concat (map int "CDLv2") (for [i (range 4)] (bit-and 0xFF (bit-shift-right crc (* 8 i)))))) 0)
+    (bytes/copy-into! a mesen-body 9)))
+
+(deftest reading-logs
+  (let [f (cdl/parse fceux-file game)
+        m (cdl/parse (mesen-file (cdl/crc32 prg)) game)
+        starts (fn [log bit] (filterv #(pos? (bit-and bit (bytes/at (:extra log) %))) (range 16384)))]
+    (is (= [:fceux :mesen] [(:kind f) (:kind m)]))
+    (testing "both kinds come out as the same flags"
+      (is (= (bytes/->vec (:flags f)) (bytes/->vec (:flags m)))))
+    (testing "instruction starts are worked out from the code"
+      (is (= [0 3 0x10 0x13 0x15 0x18 0x30 0x32] (starts f cl/extra-instruction) (starts m cl/extra-instruction))))
+    (testing "only Mesen's says where subroutines start"
+      (is (= [] (starts f cl/extra-subroutine)))
+      (is (= [0x10] (starts m cl/extra-subroutine))))))
+
+(deftest an-indirect-jump-marks-one-start
+  (let [log (cdl/parse (flags [0x10 0x13 0x19]) game)]
+    (is (= [0x10] (filterv #(pos? (bit-and cl/flag-indirect-code (bytes/at (:flags log) %))) (range 16384))))))
+
+(deftest mesen-samples
+  (let [file (mesen-file (cdl/crc32 prg))]
+    (bytes/put! file (+ 9 0x20) 0x82)
+    (is (pos? (bit-and cl/flag-sample (bytes/at (:flags (cdl/parse file game)) 0x20))))))
+
+(deftest logs-from-other-games
+  (is (thrown-with-msg? Exception #"another game" (cdl/parse (bytes/make 32768) game)))
+  (is (thrown-with-msg? Exception #"checksum" (cdl/parse (mesen-file 12345) game))))
+
+(def log (cdl/parse fceux-file game))
+(def found (rom/find-routines game log {0xC010 "wait; then load"}))
+(def wait-routine (first (filter #(= 0x10 (:prg-offset %)) found)))
+
+(deftest spelling
+  (is (= "WMQGDP" (spelling/protein (:listing wait-routine))))
+  (testing "every letter is one BLAST knows"
+    (is (every? (set "ACDEFGHIKLMNPQRSTVWYX") (keys spelling/alphabet)))
+    (is (= 21 (count spelling/alphabet))))
+  (testing "$4017 is the controllers when read, sound when written"
+    (is (= \C (spelling/letter {:mnemonic :lda :mode :abs :operand 0x4017})))
+    (is (= \H (spelling/letter {:mnemonic :sta :mode :abs :operand 0x4017}))))
+  (testing "a constant that looks like a register isn't one"
+    (is (= \K (spelling/letter {:mnemonic :lda :mode :imm :operand 0x16})))))
+
+(deftest gff3
+  (let [text (formats/gff3 game found log)
+        rows (map #(str/split % #"\t") (remove #(str/starts-with? % "#") (str/split-lines text)))
+        row (first (filter #(str/includes? (last %) "ID=tiny|00010;") rows))]
+    (is (str/starts-with? text "##gff-version 3\n##sequence-region tiny.prg 1 16384\n"))
+    (is (every? #(= 9 (count %)) rows))
+    (testing "counts from 1, and includes the end"
+      (is (= ["17" "51"] (subvec row 3 5))))
+    (is (str/includes? (last row) "Name=wait%3B then load;cpu_address=$C010;instructions=6"))
+    (is (str/includes? (last row) "ran=1.00"))
+    (testing "a routine in two pieces has two blocks"
+      (is (= [["17" "27"] ["49" "51"]]
+             (for [r rows :when (= "code_block" (nth r 2))] (subvec r 3 5)))))
+    (is (= [["33" "36"]] (for [r rows :when (= "data" (nth r 2))] (subvec r 3 5))))))
+
+(deftest fasta
+  (is (= ">a b\nAAA\n" (formats/fasta-entry "a" "b" "AAA")))
+  (is (= [2 60 5] (map count (str/split-lines (formats/fasta-entry "a" "" (repeat 65 \A))))))
+  (is (str/includes? (formats/protein-fasta found) ">tiny|00010 wait; then load $C010\nWMQGDP\n")))
+
+(deftest bedgraph
+  (is (= ["tiny.prg\t0\t6\t1" "tiny.prg\t16\t27\t1" "tiny.prg\t32\t36\t2" "tiny.prg\t48\t51\t1"]
+         (rest (str/split-lines (formats/bedgraph game log))))))
+
+(deftest alignment
+  (let [tokens (mapv align/token (:listing wait-routine))]
+    (is (= 1.0 (align/similarity tokens tokens)))
+    (is (< 0.2 (align/similarity tokens (subvec tokens 0 3)) 0.8))
+    (is (zero? (align/similarity [[:nop nil]] [[:rts nil]])))))

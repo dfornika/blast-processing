@@ -1,0 +1,15 @@
+{:paths ["src"]
+ :deps {org.clojure/clojure {:mvn/version "1.12.0"}
+        ;; nes-cljs has the 6502 disassembler, the iNES reader and the
+        ;; subroutine finder. Only its .cljc files are used, on the JVM, so
+        ;; everything it needs for the browser is left out.
+        io.github.dfornika/nes-cljs
+        {:git/sha "7cf6e37495299ccc9fb1eb177bd2f11f9c09c6a4"
+         :exclusions [org.clojure/clojurescript org.clojure/core.async
+                      cljs-http/cljs-http reagent/reagent
+                      org.babashka/sci io.github.babashka/sci.configs]}}
+ :aliases {:run {:main-opts ["-m" "blast-processing.main"]}
+           :test {:extra-paths ["test"]
+                  :extra-deps {io.github.cognitect-labs/test-runner
+                               {:git/tag "v0.5.1" :git/sha "dfb30dd"}}
+                  :main-opts ["-m" "cognitect.test-runner"]}}}

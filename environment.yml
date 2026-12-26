@@ -1,0 +1,5 @@
+# conda env create -f environment.yml   (makes an environment of its own)
+name: blast-processing
+channels: [conda-forge, bioconda]
+dependencies:
+  - blast=2.17

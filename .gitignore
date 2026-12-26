@@ -1,0 +1,10 @@
+# Never commit games, or logs of them
+*.nes
+*.cdl
+/out/
+.cpcache/
+.nrepl-port
+.lsp/
+.clj-kondo/
+.calva/
+.vscode/
