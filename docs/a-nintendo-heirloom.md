@@ -64,9 +64,12 @@ smb2:1ED0C, 41 instructions
   the-legend-of-zelda:1A0F6                26 of 33 the same
 ```
 
-It's in **all five Nintendo games, and none of the other 21**. The oldest is
+It's in all five Nintendo games, and none of the other 21. The oldest is
 *Tennis*, from 1984, four years before *SMB2* and three before *Doki Doki Panic*.
 So this one, at least, didn't start there. It's a Nintendo heirloom.
+
+(With more games to search, it turned out that the family is bigger, and not
+all Nintendo. See [How it left home](#how-it-left-home).)
 
 ## The family tree
 
@@ -109,6 +112,42 @@ it's all unpacked with a few shifts. Here it is in 1984 and in 1988:
   ORA #$04                           =  ORA #$04
 ```
 
+## How it left home
+
+Later we could search 235 games, thanks to the maps in
+[ROMAtlas](https://github.com/weisserw/romatlas). Here is *Tennis*'s routine
+again, with some of the games it found:
+
+| Game | Published by | Like *Tennis* | Like *Dr. Mario* |
+|---|---|---|---|
+| *Donkey Kong Jr. Math* | Nintendo | **39/39** | 37/50 |
+| *Millipede* | HAL | **39/39** | 37/50 |
+| *Donkey Kong 3* | Nintendo | 36/39 | 35/52 |
+| *Super Mario Bros.* | Nintendo | 36/45 | 34/56 |
+| *1943* | Capcom | 37/50 | **76/76** |
+| *Golgo 13* | Vic Tokai | 37/50 | 53/55 |
+| *Clash at Demonhead* | Vic Tokai | 37/50 | 53/55 |
+| *Gun.Smoke* | Capcom | 27/33 | 41/41 |
+
+*Millipede* is the early version, unchanged. HAL Laboratory
+[made that one](https://tcrf.net/Millipede_(NES,_HAL_Laboratory)), and worked
+closely with Nintendo for years. But how did Capcom come to have the same 76
+instructions as *Dr. Mario*, two years before *Dr. Mario*?
+
+There's a clue in the code. This version understands two extra commands in a
+list of tiles: `$4C` to go and draw another list, and `$60` to come back. That's
+how the **Famicom Disk System** does it. Nintendo's disk drive came out in Japan
+in 1986, with a chip of ready-made routines for games to use, and one of them
+draws a list of tiles. Fans have
+[documented it](https://www.nesdev.org/wiki/FDS_BIOS), and
+[taken it apart](https://archive.nesdev.org/FDS%20technical%20reference.txt). We
+lined that up with *Dr. Mario*, and the routine is the same, instruction for
+instruction.
+
+So Nintendo built its heirloom into a machine, and anyone who made disk games
+had a copy to hand. *Zelda* was a disk game first, which fits. We can't say how
+each company got its copy, only that it wasn't a secret.
+
 ## The other heirlooms
 
 - **The music player** goes back to *Zelda*. 129 of its 249 instructions there
@@ -137,8 +176,8 @@ its entirety" in another bank.
 ## What we can't say
 
 - **We only see what was played.** The Mario logs cover part of each game.
-- **Seven games is a small family.** Nintendo made many more, *Super Mario Bros.*
-  among them.
+- **There are games we haven't searched.** ROMAtlas skips those with a
+  disassembly elsewhere, which includes many of Nintendo's.
 - **Code can travel without a family.** A match says two routines share a past.
   It doesn't say whether a programmer moved, a file was copied, or a manual
   printed an example.

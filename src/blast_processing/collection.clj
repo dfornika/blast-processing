@@ -55,6 +55,12 @@
       (throw (ex-info (str file " isn't a game this version can read. Remove it, and add the game again.") {})))
     game))
 
+(defn- read-heading
+  "Just the :id and :sha1 of a game, from the top of its file."
+  [file]
+  (with-open [in (io/reader file)]
+    (edn/read-string (str (str/join " " (take 3 (line-seq in))) "}"))))
+
 (defn- unpack-game [game]
   (update game :routines
           (partial mapv #(-> % (assoc :game (:id game) :listing (unpack (:code %))) (dissoc :code)))))
@@ -71,7 +77,7 @@
   was there (to use a longer log, say). Returns :added or :replaced."
   [dir {:keys [id sha1 mapper]} log routines]
   (doseq [file (game-files dir)
-          :let [other (read-game file)]]
+          :let [other (read-heading file)]]
     (cond (and (= id (:id other)) (not= sha1 (:sha1 other)))
           (throw (ex-info (str "There's a different game called " id " in the collection. "
                                "Remove it first, or give this one another name with --as.") {}))
