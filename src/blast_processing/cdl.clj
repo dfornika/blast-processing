@@ -1,5 +1,5 @@
 (ns blast-processing.cdl
-  "Reading code/data logs (.cdl files).
+  "Reading code/data logs: .cdl files, and nes-cljs's full log.
 
   An emulator writes one while a game is played: a byte of flags for every
   byte of the ROM, saying whether it ran as code or was read as data. The
@@ -21,11 +21,16 @@
   Mesen's starts with 'CDLv2' and a checksum of the PRG ROM. FCEUX's has no
   header at all, so any other file of the right size is taken to be one.
 
+  The full log from nes-cljs is a table (nes.code-log-files describes it) and
+  has everything either of those does, and more: call counts, and what ran
+  in the NMI handler. Nothing has to be worked out or guessed.
+
   Sources: FCEUX's src/debug.cpp (LogCDData), and Mesen 2's
   Core/Debugger/CodeDataLogger.cpp and DebugTypes.h, and
   Core/NES/NesTypes.h."
   (:require [nes.bytes :as bytes]
             [nes.code-log :as cl]
+            [nes.code-log-files :as files]
             [zeropage.disasm :as disasm]))
 
 (def mesen-magic (mapv int "CDLv2"))
@@ -39,9 +44,6 @@
 
 (defn- checksum-in-header [file]
   (reduce (fn [n i] (bit-or n (bit-shift-left (bytes/at file (+ 5 i)) (* 8 i)))) 0 (range 4)))
-
-(defn crc32 [^bytes array]
-  (.getValue (doto (java.util.zip.CRC32.) (.update array))))
 
 (defn- flag? [byte flag] (pos? (bit-and byte flag)))
 
@@ -108,11 +110,14 @@
                                 cl/extra-subroutine 0))))))
     {:kind kind :flags flags :extra extra}))
 
-(defn parse
-  "Read a .cdl file (`file`, a byte array) that goes with `rom` (from
-  blast-processing.rom). Returns {:kind :flags :extra}, with :kind :fceux
-  or :mesen. Throws if the file can't belong to that ROM."
-  [file {:keys [prg chr-size] :as rom}]
+(defn- parse-table [file {:keys [prg sha1]}]
+  (let [log (files/read-table (String. ^bytes file "UTF-8"))]
+    (when-not (and (= sha1 (:rom-sha1 log)) (= (bytes/size prg) (bytes/size (:flags log))))
+      (throw (ex-info "This log was made from another game, or another version of it."
+                      {:log (:rom-sha1 log) :rom sha1})))
+    (assoc log :kind :nes-cljs)))
+
+(defn- parse-cdl [file {:keys [prg chr-size] :as rom}]
   (let [kind (if (mesen? file) :mesen :fceux)
         body (if (= kind :mesen) (bytes/slice file mesen-header-size) file)
         prg-size (bytes/size prg)
@@ -122,7 +127,18 @@
                            " bytes of program and " chr-size " of graphics. Is it from another game?")
                       {:log-size size :prg-size prg-size :chr-size chr-size})))
     (when (= kind :mesen)
-      (when (not= (checksum-in-header file) (crc32 prg))
+      (when (not= (checksum-in-header file) (files/crc32 prg))
         (throw (ex-info "This log's checksum doesn't match the ROM. It was made from another game, or another version of it."
-                        {:log (checksum-in-header file) :rom (crc32 prg)}))))
+                        {:log (checksum-in-header file) :rom (files/crc32 prg)}))))
     (->log rom body kind)))
+
+(defn- table? [file]
+  (files/table? (String. ^bytes (bytes/slice file 0 (min 64 (bytes/size file))) "UTF-8")))
+
+(defn parse
+  "Read a log (`file`, a byte array) that goes with `rom` (from
+  blast-processing.rom). Returns {:kind :flags :extra}, with :kind :fceux,
+  :mesen or :nes-cljs, and for that last one, :calls and :frames too.
+  Throws if the log can't belong to that ROM."
+  [file rom]
+  (if (table? file) (parse-table file rom) (parse-cdl file rom)))

@@ -4,7 +4,7 @@
         ;; subroutine finder. Only its .cljc files are used, on the JVM, so
         ;; everything it needs for the browser is left out.
         io.github.dfornika/nes-cljs
-        {:git/sha "7cf6e37495299ccc9fb1eb177bd2f11f9c09c6a4"
+        {:git/sha "dd7d1801a2ca3448c6ba055068e51eebb1aa5c83"
          :exclusions [org.clojure/clojurescript org.clojure/core.async
                       cljs-http/cljs-http reagent/reagent
                       org.babashka/sci io.github.babashka/sci.configs]}}

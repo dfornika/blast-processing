@@ -1,6 +1,7 @@
 # Never commit games, or logs of them
 *.nes
 *.cdl
+*.code-log.tsv
 /out/
 .cpcache/
 .nrepl-port

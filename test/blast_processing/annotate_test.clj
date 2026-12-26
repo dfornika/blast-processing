@@ -7,7 +7,8 @@
             [clojure.string :as str]
             [clojure.test :refer [deftest is testing]]
             [nes.bytes :as bytes]
-            [nes.code-log :as cl]))
+            [nes.code-log :as cl]
+            [nes.code-log-files :as files]))
 
 (def program
   "A 16 KB game at $C000: {offset bytes}."
@@ -50,7 +51,7 @@
 
 (deftest reading-logs
   (let [f (cdl/parse fceux-file game)
-        m (cdl/parse (mesen-file (cdl/crc32 prg)) game)
+        m (cdl/parse (mesen-file (files/crc32 prg)) game)
         starts (fn [log bit] (filterv #(pos? (bit-and bit (bytes/at (:extra log) %))) (range 16384)))]
     (is (= [:fceux :mesen] [(:kind f) (:kind m)]))
     (testing "both kinds come out as the same flags"
@@ -66,13 +67,35 @@
     (is (= [0x10] (filterv #(pos? (bit-and cl/flag-indirect-code (bytes/at (:flags log) %))) (range 16384))))))
 
 (deftest mesen-samples
-  (let [file (mesen-file (cdl/crc32 prg))]
+  (let [file (mesen-file (files/crc32 prg))]
     (bytes/put! file (+ 9 0x20) 0x82)
     (is (pos? (bit-and cl/flag-sample (bytes/at (:flags (cdl/parse file game)) 0x20))))))
 
 (deftest logs-from-other-games
   (is (thrown-with-msg? Exception #"another game" (cdl/parse (bytes/make 32768) game)))
   (is (thrown-with-msg? Exception #"checksum" (cdl/parse (mesen-file 12345) game))))
+
+(defn- full-log
+  "The same playthrough again, as nes-cljs would write it."
+  [sha1]
+  (let [calls (bytes/make-words 16384)]
+    (bytes/put-word! calls 0x10 1234)
+    (.getBytes ^String (files/table (assoc (cdl/parse (mesen-file (files/crc32 prg)) game) :calls calls :frames 60)
+                                    {:sha1 sha1 :mapper 0}))))
+
+(deftest the-full-log
+  (let [f (cdl/parse (full-log (:sha1 game)) game)
+        m (cdl/parse (mesen-file (files/crc32 prg)) game)]
+    (is (= :nes-cljs (:kind f)))
+    (is (= (bytes/->vec (:flags m)) (bytes/->vec (:flags f))))
+    (is (= (bytes/->vec (:extra m)) (bytes/->vec (:extra f))))
+    (is (str/includes? (formats/gff3 game (rom/find-routines game f nil) f) "ID=tiny|00010;cpu_address=$C010;instructions=6;found_by=jsr-target;touches=ppu;ran=1.00;calls=1234"))
+    (testing "as BED"
+      (is (= ["tiny.prg\t0\t3\tcode:instruction\t0\t."
+              "tiny.prg\t3\t6\tcode:instruction\t0\t."
+              "tiny.prg\t16\t19\tcode:instruction,subroutine\t1000\t."]
+             (take 3 (str/split-lines (formats/bed game f))))))
+    (is (thrown-with-msg? Exception #"another game" (cdl/parse (full-log "abc") game)))))
 
 (def log (cdl/parse fceux-file game))
 (def found (rom/find-routines game log {0xC010 "wait; then load"}))
