@@ -120,13 +120,39 @@ So we looked for it in all 706 of our ROMs. A piece of it turned up in 18:
 | Atlus, from the late 1980s | *Arkanoid*, *Gotcha!*, *The Karate Kid*, *Major League Baseball*, *T&C Surf Designs*, *Xexyz* |
 | Sculptured, from 1990 on | *MetalMech*, *Monopoly*, *Spot*, *Robin Hood*, *Eliminator Boat Duel*, *Day Dreamin' Davey*, *The Empire Strikes Back*, *Roger Clemens' MVP Baseball*, *Stanley*, *T&C II*, *Tecmo NBA Basketball*, *WWF Steel Cage Challenge* |
 
-Two companies, and nobody else. Look at *T&C Surf Designs*, too: Atlus made the first
-one, and Sculptured made the sequel. The same American publisher, LJN, put out both,
-and several of the others.
+Two companies, and nobody else.
 
-Did LJN pass some code along? Did somebody at Sculptured take apart an Atlus game to
-learn how it worked? Or did both copy an example that we don't have? We don't know.
-If you do, [please tell us](https://github.com/dfornika/blast-processing/issues).
+## So who copied whom?
+
+We lined up all 18 versions, and compared the rest of the music players too.
+
+**It's only this one routine.** Inside each company, most players share hundreds of runs
+of code. Between the two, there's next to nothing. That fits what Sculptured's composer,
+Paul Webb, [has said](https://www.vgmpf.com/Wiki/index.php/Paul_Webb): he mostly worked
+with "audio drivers and tools developed in-house under my supervision".
+
+**The match stops at a telling place.** The 27 instructions only talk to the sound chip.
+The next ones set up the player's own memory, and from there each company goes its own
+way. It's the one part of a music player that you could lift out and use in another.
+
+**It isn't just the obvious way to do it.** A few other games set these addresses in the
+same order. But they don't use the same numbers. These 18 are the only ones we have
+that load `$78` and send it to `$4001`.
+
+**Atlus had it first, and moved on.** By *Friday the 13th*, in 1989, Atlus had tidied it
+up and dropped the lines that do nothing. Sculptured started using the old version in
+1990, and kept it until at least 1992.
+
+So our best guess is that somebody at Sculptured learned how to quieten the chip by
+looking inside an Atlus game, then wrote the rest themselves. We can't tell which game,
+as that part is the same in all six.
+
+It could also have been handed over. One American publisher, LJN, put out games by both:
+Atlus made the first *T&C Surf Designs* for it, and Sculptured made the sequel. But
+Sculptured was already using the routine in *MetalMech* and *Spot*, which weren't for
+LJN. Or both companies might have copied an example that we haven't seen.
+
+If you know, [please tell us](https://github.com/dfornika/blast-processing/issues).
 
 ## What we can't say
 
@@ -135,6 +161,8 @@ If you do, [please tell us](https://github.com/dfornika/blast-processing/issues)
 - **Our sources compare code too.** The research institute lists it among its
   methods, for Tose and Micronics as well. So when we agree, it isn't always from
   separate evidence.
+- **We don't have every game.** Our 706 ROMs are mostly from North America. Another
+  company's game with the same routine would change the story.
 - **"Made by" can mean many things.** A studio might have done everything, or only
   the programming. For some of these, the institute isn't sure.
 - **"Strong" means a likeness of at least 0.7.** We'd picked that number before we saw
